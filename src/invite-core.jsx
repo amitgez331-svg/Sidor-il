@@ -233,6 +233,8 @@ export function InvitePage({ code, guestId }) {
   const [firstName,setFirstName]=useState("");
   const [giftCopied,setGiftCopied]=useState(null); // "bit" / "paybox" אחרי העתקת מספר הטלפון
   const [navOpen,setNavOpen]=useState(false); // בחירת אפליקציית ניווט
+  // מעטפה: false = עוד לא נפתחה בביקור הזה (?env=1 מציג שוב, לבדיקה)
+  const [envOpen,setEnvOpen]=useState(()=>{try{return !/[?&]env=1/.test(window.location.href)&&!!sessionStorage.getItem("sidor_env_"+code);}catch{return false;}});
   const [lastName,setLastName]=useState("");
   const [phoneState,setPhone]=useState("");
   const [guestCount,setGuestCount]=useState(1);
@@ -417,8 +419,11 @@ export function InvitePage({ code, guestId }) {
       {phoneDupInv&&dupGuest&&<PhoneExistsDialog guest={dupGuest} count={guestCount} setCount={setGuestCount} busy={submitting}
         zIndex={450} onBack={()=>setPhoneDupInv(false)} onUpdate={doUpdate}/>}
 
-      {/* אפקט קונפטי */}
-      {(event.settings_json?.confetti??true)&&<InviteConfetti/>}
+      {/* עיצוב מעטפה: האורח פותח את המעטפה לפני ההזמנה (פעם אחת בכל ביקור) */}
+      {envOpen===false&&inviteEnvOf(event)&&<EnvelopeIntro event={event} env={inviteEnvOf(event)} onDone={()=>{setEnvOpen(true);try{sessionStorage.setItem("sidor_env_"+code,"1");}catch{}}}/>}
+
+      {/* אפקט קונפטי (במעטפה — אחרי שנפתחה) */}
+      {(event.settings_json?.confetti??true)&&(!inviteEnvOf(event)||envOpen)&&<InviteConfetti/>}
 
       {/* ספירה לאחור */}
       {(event.settings_json?.countdown??true)&&eventDate&&<IvCountdown target={eventDate.getTime()}/>}
@@ -643,7 +648,67 @@ export const INVITE_STYLES=[
   {id:"evening",name:"ערב",desc:"כהה ואלגנטי עם זהב",bg:"#1E1230",card:"#2A1A3E",ink:"#F3EAD8",accent:"#E8B04A",font:"'Heebo',sans-serif"},
   {id:"minimal",name:"מינימלי",desc:"שחור לבן, נקי ושקט",bg:"#fff",card:"#fff",ink:"#111",accent:"#111",font:"'Heebo',sans-serif"},
   {id:"garden",name:"גן",desc:"ירוק רענן וטבעי",bg:"linear-gradient(160deg,#E6F6EE,#F6FBF3)",card:"#fff",ink:"#173D2F",accent:"#277A5B",font:"'Fredoka','Heebo',sans-serif"},
+  // ─── מעטפות: האורח פותח מעטפה עם חותמת שעווה, והכרטיס יוצא ממנה. env = צבעי המעטפה והחותמת ───
+  {id:"env_blush",name:"מעטפה ורודה",desc:"נפתחת כמו מעטפה, חותמת שעווה",bg:"#F6DCE6",card:"#FFFBF8",ink:"#3A1F2E",accent:"#B0306B",font:"'Heebo',sans-serif",env:{paper:"#F6DCE6",flap:"#EDC3D3",inner:"#FBEAF1",seal:"#B0306B",sealHi:"#D8578F",line:"#C9879F"}},
+  {id:"env_lilac",name:"מעטפה סגולה",desc:"לילך עם חותמת סגולה",bg:"#E7DDF8",card:"#FDFBFF",ink:"#2B1D3F",accent:"#5B3FD0",font:"'Heebo',sans-serif",env:{paper:"#E7DDF8",flap:"#D6C7F2",inner:"#F3EDFD",seal:"#5B3FD0",sealHi:"#8C6FF0",line:"#A894D8"}},
+  {id:"env_ivory",name:"מעטפת שנהב",desc:"שמנת עם חותמת וזהב",bg:"#F3EBDD",card:"#FFFDF8",ink:"#3B2F22",accent:"#A87B2D",font:"'Heebo',sans-serif",env:{paper:"#F3EBDD",flap:"#E8DCC6",inner:"#FBF6EC",seal:"#8E2F3C",sealHi:"#B9505E",line:"#C9A86A"}},
 ];
+export const inviteEnvOf=event=>INVITE_STYLES.find(x=>x.id===inviteStyleOf(event))?.env||null;
+// ראשי תיבות לחותמת: "נ & א" לזוג, אות אחת לשם אחד
+export const sealInitials=event=>{const a=String(event?.groom_name||"").trim()[0],b=String(event?.bride_name||"").trim()[0];return a&&b?`${a}·${b}`:(a||b||String(event?.name||"").trim()[0]||"♥");};
+// ─── פתיחת המעטפה: לוחצים על החותמת → הדש נפתח → הכרטיס יוצא → ההזמנה ───
+const ENV_CSS=`
+.ev-ov{position:fixed;inset:0;z-index:500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:24px;background:radial-gradient(120% 90% at 50% 30%,var(--inner),var(--paper));font-family:'Heebo',sans-serif;transition:opacity .5s ease,visibility .5s}
+.ev-ov.gone{opacity:0;visibility:hidden}
+.ev-env{position:relative;width:min(86vw,420px);aspect-ratio:1.45;perspective:1200px;filter:drop-shadow(0 30px 40px rgba(60,30,60,.25))}
+.ev-back{position:absolute;inset:0;border-radius:10px;background:var(--flap)}
+.ev-card{position:absolute;inset:7% 6% 5%;z-index:2;border-radius:6px;background:#FFFDF9;box-shadow:inset 0 0 0 1.5px var(--line),inset 0 0 0 6px #FFFDF9,inset 0 0 0 7px var(--line);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:9% 8% 0;text-align:center;color:#3A2A34;transition:transform 1s cubic-bezier(.23,1,.32,1) .75s}
+.ev-card b{font-size:clamp(18px,5vw,26px);font-weight:800;line-height:1.2}
+.ev-card small{margin-top:6px;font-size:13px;color:#6E5A66;letter-spacing:.04em}
+.ev-front{position:absolute;inset:0;z-index:3;border-radius:10px;background:var(--paper);clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%);box-shadow:inset 0 -1px 0 rgba(0,0,0,.04)}
+.ev-front::before{content:"";position:absolute;inset:0;background:linear-gradient(155deg,rgba(255,255,255,.35),rgba(255,255,255,0) 40%),linear-gradient(205deg,rgba(0,0,0,.05),rgba(0,0,0,0) 45%)}
+.ev-flap{position:absolute;inset:0 0 auto;height:62%;z-index:4;transform-origin:50% 0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.65,0,.35,1) .25s,z-index 0s linear .6s}
+.ev-flap i{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%);background:var(--flap);backface-visibility:hidden;border-radius:10px 10px 0 0}
+.ev-flap i+i{background:var(--inner);transform:rotateX(180deg)}
+.ev-flap i::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(0,0,0,.04))}
+.ev-seal{position:absolute;z-index:5;left:50%;top:62%;width:clamp(64px,17vw,86px);aspect-ratio:1;transform:translate(-50%,-50%);border:none;border-radius:50%;cursor:pointer;padding:0;color:#fff;font:800 clamp(16px,4.4vw,22px)/1 'Heebo',sans-serif;letter-spacing:.02em;
+  background:radial-gradient(circle at 35% 30%,var(--sealHi),var(--seal) 62%);box-shadow:0 6px 14px rgba(40,10,30,.35),inset 0 2px 4px rgba(255,255,255,.35),inset 0 -4px 8px rgba(0,0,0,.25);transition:transform .3s cubic-bezier(.23,1,.32,1),opacity .3s ease}
+.ev-seal::before{content:"";position:absolute;inset:-6px;border-radius:47% 53% 50% 50%/52% 48% 52% 48%;background:var(--seal);z-index:-1;box-shadow:0 4px 10px rgba(40,10,30,.3)}
+.ev-seal span{position:relative;display:grid;place-items:center;width:100%;height:100%;border-radius:50%;box-shadow:inset 0 0 0 3px rgba(255,255,255,.22)}
+.ev-seal:focus-visible{outline:3px solid #fff;outline-offset:6px}
+.ev-hint{margin:0;font-size:16px;font-weight:700;color:#4A3542;text-align:center}
+.ev-hint small{display:block;margin-top:4px;font-size:13px;font-weight:500;color:#7A6572}
+.ev-skip{border:none;background:none;font:600 14px 'Heebo',sans-serif;color:#6E5A66;text-decoration:underline;cursor:pointer;padding:8px}
+@media (prefers-reduced-motion:no-preference){.ev-ov:not(.open) .ev-seal{animation:evPulse 2.2s ease-in-out 1s infinite}}
+@keyframes evPulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.07)}}
+.ev-ov.open .ev-seal{transform:translate(-50%,-50%) scale(1.25);opacity:0;pointer-events:none}
+.ev-ov.open .ev-flap{transform:rotateX(180deg);z-index:1}
+.ev-ov.open .ev-card{transform:translateY(-58%)}
+.ev-ov.open .ev-hint,.ev-ov.open .ev-skip{opacity:0;transition:opacity .3s}
+@media (prefers-reduced-motion:reduce){.ev-flap,.ev-card,.ev-seal{transition:none}}
+`;
+export function EnvelopeIntro({ event, env, onDone }) {
+  const [st,setSt]=useState("closed"); // closed → open → gone
+  const reduce=typeof window!=="undefined"&&window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  const open=()=>{if(st!=="closed")return;if(reduce){onDone();return;}setSt("open");setTimeout(()=>setSt("gone"),2000);setTimeout(onDone,2500);};
+  const names=event.bride_name&&event.groom_name?`${event.groom_name} & ${event.bride_name}`:event.name;
+  const d=event.date?new Date(event.date).toLocaleDateString("he-IL",{day:"numeric",month:"long",year:"numeric"}):"";
+  return(
+    <div className={`ev-ov${st==="open"||st==="gone"?" open":""}${st==="gone"?" gone":""}`} role="dialog" aria-label="הזמנה במעטפה"
+      style={{"--paper":env.paper,"--flap":env.flap,"--inner":env.inner,"--seal":env.seal,"--sealHi":env.sealHi,"--line":env.line}}>
+      <style>{ENV_CSS}</style>
+      <div className="ev-env">
+        <div className="ev-back"/>
+        <div className="ev-card" aria-hidden="true"><b>{names}</b>{d&&<small>{d}</small>}</div>
+        <div className="ev-front"/>
+        <div className="ev-flap" aria-hidden="true"><i/><i/></div>
+        <button type="button" className="ev-seal" onClick={open} aria-label="פתיחת ההזמנה"><span>{sealInitials(event)}</span></button>
+      </div>
+      <p className="ev-hint">יש לכם הזמנה 💌<small>לחצו על החותמת כדי לפתוח</small></p>
+      <button type="button" className="ev-skip" onClick={onDone}>דילוג ישר להזמנה</button>
+    </div>
+  );
+}
 export const inviteStyleOf=event=>INVITE_STYLES.find(x=>x.id===event?.settings_json?.inviteStyle)?.id||"classic";
 // בורר עם תצוגה מוקטנת של כל סגנון
 export const INVITE_STYLE_CSS=`
@@ -707,6 +772,23 @@ export const INVITE_STYLE_CSS=`
 .iv-garden .iv-rsvp input{border-radius:14px!important;border-color:#BFE3D2!important}
 .iv-garden .iv-yes,.iv-garden .iv-no{border-radius:100px!important}
 .iv-garden .iv-send:not(:disabled){background:#277A5B!important;border-radius:100px!important}
+/* ─── מעטפות: נייר מכתבים — רקע בצבע המעטפה, כרטיס שמנת עם מסגרת כפולה ודקה, כפתורים בצבע החותמת ─── */
+.iv-env_blush{--p:#F6DCE6;--ink:#3A1F2E;--ac:#B0306B;--ln:#C9879F;--soft:#FBEAF1}
+.iv-env_lilac{--p:#E7DDF8;--ink:#2B1D3F;--ac:#5B3FD0;--ln:#A894D8;--soft:#F3EDFD}
+.iv-env_ivory{--p:#F3EBDD;--ink:#3B2F22;--ac:#8E2F3C;--ln:#C9A86A;--soft:#FBF6EC}
+.iv[class*="iv-env_"]{background:var(--p)!important;background-image:radial-gradient(rgba(255,255,255,.5) 1px,transparent 1.2px)!important;background-size:7px 7px!important;color:var(--ink)}
+.iv[class*="iv-env_"] .iv-card{background:#FFFDF9!important;max-width:500px!important;width:calc(100% - 24px)!important;margin-top:-34px!important;border-radius:6px!important;padding:34px 26px 30px!important;
+  box-shadow:inset 0 0 0 1.5px var(--ln),inset 0 0 0 8px #FFFDF9,inset 0 0 0 9px var(--ln),0 24px 50px -24px rgba(60,30,60,.45)!important}
+.iv[class*="iv-env_"] .iv-title{font-weight:800!important;letter-spacing:.01em!important}
+.iv[class*="iv-env_"] .iv-cd{background:var(--ac)!important}
+.iv[class*="iv-env_"] .iv-info{border:none!important;border-top:1px solid var(--ln)!important;border-bottom:1px solid var(--ln)!important;border-radius:0!important;padding:18px 6px!important}
+.iv[class*="iv-env_"] .iv-info div,.iv[class*="iv-env_"] .iv-welcome{color:var(--ink)!important}
+.iv[class*="iv-env_"] .iv-act{border:1px solid var(--ln)!important;border-radius:14px!important;background:#FFFDF9!important}
+.iv[class*="iv-env_"] .iv-rsvp{background:var(--soft)!important;border-radius:18px!important;box-shadow:inset 0 0 0 1px var(--ln)}
+.iv[class*="iv-env_"] .iv-rsvp h3{color:var(--ac)!important}
+.iv[class*="iv-env_"] .iv-rsvp input{border-color:var(--ln)!important;border-radius:12px!important}
+.iv[class*="iv-env_"] .iv-yes,.iv[class*="iv-env_"] .iv-no{border-radius:100px!important}
+.iv[class*="iv-env_"] .iv-send:not(:disabled){background:var(--ac)!important;border-radius:100px!important;box-shadow:0 12px 24px -14px var(--ac)}
 `;
 
 // ─── INVITE SETTINGS (inside app) ─────────────────────────────────────────────

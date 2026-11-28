@@ -10130,8 +10130,24 @@ export function AddTableModal({ onConfirm, onClose }) {
 // ─── INVITE PAGE ──────────────────────────────────────────────────────────────
 export function InviteStylePicker({ value, onChange, title, img }) {
   return(
-    <div role="radiogroup" aria-label="סגנון ההזמנה" style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(132px,1fr))",gap:12}}>
-      {INVITE_STYLES.map(st=>{const on=value===st.id;return(
+    <div role="radiogroup" aria-label="סגנון ההזמנה" style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(150px,1fr))",gap:14}}>
+      {INVITE_STYLES.map(st=>{const on=value===st.id;
+        // מעטפה: תצוגה מוקטנת של מעטפה סגורה עם חותמת
+        if(st.env)return(
+        <button key={st.id} type="button" role="radio" aria-checked={on} aria-label={`${st.name}: ${st.desc}`} onClick={()=>onChange(st.id)} className="iv-pick"
+          style={{border:"none",padding:0,background:"none",cursor:"pointer",textAlign:"center",borderRadius:22,boxShadow:on?"0 0 0 3px #F0609E, 0 16px 30px -18px rgba(240,96,158,.8)":"0 12px 26px -20px rgba(43,29,63,.6)",overflow:"hidden",fontFamily:"'Heebo',sans-serif"}}>
+          <div style={{position:"relative",height:118,background:`radial-gradient(120% 90% at 50% 30%,${st.env.inner},${st.env.paper})`,display:"grid",placeItems:"center"}}>
+            <div style={{position:"relative",width:"78%",aspectRatio:"1.45",borderRadius:6,background:st.env.paper,boxShadow:"0 10px 18px -10px rgba(60,30,60,.45)",overflow:"hidden"}}>
+              <div style={{position:"absolute",inset:"0 0 auto",height:"62%",background:st.env.flap,clipPath:"polygon(0 0,100% 0,50% 100%)"}}/>
+              <div style={{position:"absolute",left:"50%",top:"62%",width:30,height:30,transform:"translate(-50%,-50%)",borderRadius:"50%",background:`radial-gradient(circle at 35% 30%,${st.env.sealHi},${st.env.seal} 62%)`,boxShadow:"0 3px 6px rgba(40,10,30,.35)",color:"#fff",fontSize:11,fontWeight:800,display:"grid",placeItems:"center"}}>{String(title||"נ").trim()[0]}</div>
+            </div>
+          </div>
+          <div style={{background:on?"#FFE9F2":"#fff",padding:"8px 16px 16px"}}>
+            <div style={{fontFamily:"'Fredoka','Heebo',sans-serif",fontSize:15,fontWeight:700,color:"#2B1D3F"}}>{on?"✓ ":""}{st.name}</div>
+            <div style={{fontSize:12,color:"#5E5470",lineHeight:1.4}}>{st.desc}</div>
+          </div>
+        </button>);
+        return(
         <button key={st.id} type="button" role="radio" aria-checked={on} aria-label={`${st.name}: ${st.desc}`} onClick={()=>onChange(st.id)} className="iv-pick"
           style={{border:"none",padding:0,background:"none",cursor:"pointer",textAlign:"center",borderRadius:22,boxShadow:on?"0 0 0 3px #F0609E, 0 16px 30px -18px rgba(240,96,158,.8)":"0 12px 26px -20px rgba(43,29,63,.6)",transition:"box-shadow 200ms cubic-bezier(0.23,1,0.32,1), translate 200ms cubic-bezier(0.23,1,0.32,1)",overflow:"hidden",fontFamily:"'Heebo',sans-serif"}}>
           {/* תמונת הפתיחה שנבחרה, כמו בראש ההזמנה, עם שכבה בהירה */}

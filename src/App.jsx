@@ -100,9 +100,9 @@ function VenuePage({ onBack, onOpenAuth }) {
   const wa=contactUrl("שלום, אני מעוניין לשמוע על שיתוף פעולה עם Sidor-IL","שיתוף פעולה עם Sidor-IL");
   const offers=[
     {icon:"🪑",bg:"#FFEFF5",title:"מערכת הושבה מתקדמת",desc:"ניהול מלא של סידורי הושבה לכל אירוע: ממשק גרירה, מפה אינטראקטיבית ופתק הושבה."},
-    {icon:"✅",bg:"#E9FBF4",title:"אישורי הגעה דיגיטליים",desc:"שליחת הזמנות דיגיטליות ואישורי הגעה בוואטסאפ וב-SMS לכל האורחים."},
+    {icon:"✅",bg:"#F1EAFF",title:"אישורי הגעה דיגיטליים",desc:"שליחת הזמנות דיגיטליות ואישורי הגעה בוואטסאפ וב-SMS לכל האורחים."},
     {icon:"📟",bg:"#F1EAFF",title:"כניסה בלי תורים",desc:"עמדת טאבלט שבה האורח מקליד את השם ומקבל פתק שולחן, או צוות הושבה מקצועי ביום האירוע."},
-    {icon:"📊",bg:"#FFF6E5",title:"כמה אירועים במקביל",desc:"מפיקים מנהלים את כל האירועים שלהם מחשבון אחד."},
+    {icon:"📊",bg:"#FFEFF5",title:"כמה אירועים במקביל",desc:"מפיקים מנהלים את כל האירועים שלהם מחשבון אחד."},
     {icon:"🏷️",bg:"#EAF4FF",title:"המותג שלכם בהזמנה",desc:"הלוגו, השם והטלפון שלכם מופיעים בדף ההזמנה של כל האורחים."},
   ];
   const steps=[["1","מקבלים קישור אישי","קישור עם הקוד שלכם, למשל sidoril.com/?ref=השם-שלכם"],["2","שולחים ללקוחות","בוואטסאפ, במייל אחרי סגירת האירוע, או כ-QR על דלפק הקבלה"],["3","מקבלים תגמול","כל לקוח שנרשם דרך הקישור נרשם על שמכם, והתגמול לפי מה שנסכם איתכם"]];
@@ -760,10 +760,10 @@ const LANDING_CSS=`
   /* רקעים פסטליים צבעוניים יותר לכרטיסי היכולות */
   .lp-bento .lp-card:nth-child(1) .lp-bart{background:linear-gradient(150deg,#FFE3EF,#EBDFFF)!important}
   .lp-bento .lp-card:nth-child(2) .lp-bart{background:linear-gradient(150deg,#EBDFFF,#DDC7FF)!important}
-  .lp-bento .lp-card:nth-child(3) .lp-bart{background:linear-gradient(160deg,#DDF2FF,#BFE3FA)!important}
-  .lp-bento .lp-card:nth-child(4) .lp-bart{background:linear-gradient(160deg,#E7F5EC,#C9E9D8)!important}
-  .lp-bento .lp-card:nth-child(5) .lp-bart{background:linear-gradient(160deg,#E9FBF0,#FFEFD9)!important}
-  .lp-bento .lp-card:nth-child(6) .lp-bart{background:linear-gradient(160deg,#FFF4DC,#FFE1C2)!important}
+  .lp-bento .lp-card:nth-child(3) .lp-bart{background:linear-gradient(160deg,#EEE6FF,#DCCBFF)!important}
+  .lp-bento .lp-card:nth-child(4) .lp-bart{background:linear-gradient(160deg,#FFE6F1,#FFCFE3)!important}
+  .lp-bento .lp-card:nth-child(5) .lp-bart{background:linear-gradient(160deg,#F1E6FF,#FFDCEB)!important}
+  .lp-bento .lp-card:nth-child(6) .lp-bart{background:linear-gradient(160deg,#FFE9F2,#EBDDFF)!important}
   .lp-cta-tint{background:linear-gradient(120deg,rgba(196,58,130,.78),rgba(110,70,200,.78))}
   /* ─── v6: רקע בהיר, גופן Fredoka, כל מקטע בצבע משלו ומשחק צבעים ─── */
   .lp{font-synthesis-weight:none}
@@ -771,7 +771,7 @@ const LANDING_CSS=`
   .lp h1,.lp h2{font-weight:700;letter-spacing:-.01em}
   .lp-sheet{margin:0 2vw 28px}
   .lp-hero6{position:relative;z-index:1;overflow:hidden;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:132px 6vw 110px;color:#2B1D3F;
-    background:radial-gradient(760px 520px at 92% 8%,#EFE4FF 0%,rgba(239,228,255,0) 62%),radial-gradient(680px 520px at 4% 40%,#FFE4F0 0%,rgba(255,228,240,0) 62%),radial-gradient(640px 440px at 50% 100%,#E2F6EE 0%,rgba(226,246,238,0) 60%),#FFFBF7}
+    background:radial-gradient(760px 520px at 92% 8%,#EFE4FF 0%,rgba(239,228,255,0) 62%),radial-gradient(680px 520px at 4% 40%,#FFE4F0 0%,rgba(255,228,240,0) 62%),radial-gradient(640px 440px at 50% 100%,#F1E6FF 0%,rgba(241,230,255,0) 60%),#FFFBF7}
   .lp-blobs{position:absolute;inset:0;pointer-events:none;z-index:0}
   .lp-hero6-photo{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
   .lp-hero6-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.2;filter:saturate(.75) brightness(1.35)}
@@ -836,9 +836,13 @@ const LANDING_CSS=`
   .lp-hero7 .lp-btn.lp-ghost:hover{background:rgba(255,255,255,.24)}
   .lp-hero7 .lp-hero>div:first-child{max-width:640px}
   /* הפס העליון מעל הסרט (לפני גלילה): לבן על כהה */
-  .lp-nav2:not(.is-scrolled){color:#fff;background:linear-gradient(180deg,rgba(20,12,36,.55) 0%,rgba(20,12,36,0) 100%)}
-  .lp-nav2:not(.is-scrolled) a,.lp-nav2:not(.is-scrolled) .lp-nav-link{color:#fff!important;text-shadow:0 1px 8px rgba(10,5,25,.6)}
-  .lp-nav2 .lp-nav-link{font-weight:700;font-size:16px}
+  /* פס מודגש: מעל הסרט — פס כהה שקוף-למחצה עם טשטוש; אחרי גלילה — לבן עם טקסט כהה ועבה */
+  .lp-nav2:not(.is-scrolled){color:#fff;background:rgba(22,13,38,.62);border-bottom-color:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(12px) saturate(1.3);backdrop-filter:blur(12px) saturate(1.3)}
+  .lp-nav2:not(.is-scrolled) a,.lp-nav2:not(.is-scrolled) .lp-nav-link{color:#fff!important}
+  .lp-nav2 .lp-nav-link{font-weight:800!important;font-size:16.5px!important;color:#2B1D3F!important;letter-spacing:.005em}
+  .lp-nav2 .lp-nav-link:hover{color:#C2397A!important}
+  .lp-nav2:not(.is-scrolled) .lp-nav-link:hover{color:#FFD1E5!important}
+  .lp-nav2 a[href="#top"] span{font-size:23px!important}
   .lp-nav2:not(.is-scrolled) .lp-nav-link::after{background:#fff}
   .lp-nav2:not(.is-scrolled) .lp-navcta{background:#fff;color:#2B1D3F}
   .lp-nav2:not(.is-scrolled) .lp-ghost{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.5)}
@@ -863,7 +867,7 @@ const LANDING_CSS=`
   @media(max-width:700px){.lp-chiprow{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;margin:0 -5vw 18px;padding:2px 5vw;scrollbar-width:none}.lp-chiprow::-webkit-scrollbar{display:none}.lp-chiprow span{flex:0 0 auto}}
   /* דפים פנימיים: אותה פתיחה בהירה וצבעונית של דף הבית */
   .lp-phero{border-radius:0;color:#2B1D3F;
-    background:radial-gradient(760px 520px at 92% 8%,#EFE4FF 0%,rgba(239,228,255,0) 62%),radial-gradient(680px 520px at 4% 40%,#FFE4F0 0%,rgba(255,228,240,0) 62%),radial-gradient(640px 440px at 50% 100%,#E2F6EE 0%,rgba(226,246,238,0) 60%),#FFFBF7}
+    background:radial-gradient(760px 520px at 92% 8%,#EFE4FF 0%,rgba(239,228,255,0) 62%),radial-gradient(680px 520px at 4% 40%,#FFE4F0 0%,rgba(255,228,240,0) 62%),radial-gradient(640px 440px at 50% 100%,#F1E6FF 0%,rgba(241,230,255,0) 60%),#FFFBF7}
   .lp-phero .lp-phero-h1{color:#2B1D3F}
   .lp-phero-lead{color:#3E3555}
   .lp-crumbs{color:#5F5675}
@@ -1364,9 +1368,9 @@ const LP_TOUR=[
 const STK_TONES=[
   {a:"#FFE8F1",b:"#FCCFE2",t:"#B0306B"},
   {a:"#EFE7FF",b:"#DCCBFF",t:"#6339CC"},
-  {a:"#FFEDE4",b:"#FFD3BF",t:"#A8441C"},
-  {a:"#E0F6EC",b:"#C2EBD8",t:"#1A6F4C"},
-  {a:"#FFF3DA",b:"#FBE0A8",t:"#835500"},
+  {a:"#FDE8F4",b:"#F7C9E2",t:"#9B2C6E"},
+  {a:"#F1EAFF",b:"#D9C6FF",t:"#4A2C8F"},
+  {a:"#FFE6F0",b:"#FFB8D6",t:"#A3245E"},
 ];
 // "ככה זה נראה מבפנים": 2 שורות של קוביות, בכל שורה קוביה אחת גדלה ומציגה את המסך, ובתורות הבאה בתור גדלה
 const TOUR_IC={home:"🏠",guests:"👥",seating:"🪑",sms:"📱",whatsapp:"💬",budget:"💰",gifts:"🎁",tasks:"✅",details:"📋",vendors:"💡"};
@@ -1667,24 +1671,24 @@ function FeatureArc({onStart}){
             <div className="lp-fa-bub" style={{justifySelf:"start"}}>"סבתא ליד הרחבה"</div>
             <div className="lp-fa-slot"><span className="lp-fa-typing"><i/><i/><i/></span><span className="lp-fa-rep"><LpIcon name="ai" color="#fff" size={13}/>סודר! 214 אורחים</span></div>
           </div>)}
-        {card("p2","users","#1F62B5","linear-gradient(150deg,#E2F1FF,#C7E3FA)","קבוצות וצבעים","מי עם מי, במבט אחד","כל קבוצה בצבע משלה, ורואים במבט אחד מי יושב עם מי.",
+        {card("p2","users","#5B3FD0","linear-gradient(150deg,#EEE6FF,#DCCBFF)","קבוצות וצבעים","מי עם מי, במבט אחד","כל קבוצה בצבע משלה, ורואים במבט אחד מי יושב עם מי.",
           <div style={{display:"flex",flexWrap:"wrap",gap:6,justifyContent:"center",padding:"0 14px"}}>
             {[["משפחה",LP.rose],["חברים",LP.sky],["עבודה",LP.mint],["שכנים",LP.gold],["צבא",LP.violet]].map(([l,c],i)=><span key={l} className="lp-fa-chip" style={{"--c":c,"--d":`${(i*.28).toFixed(2)}s`}}><i/>{l}</span>)}
           </div>)}
-        {card("p3","check","#1F7A4D","linear-gradient(160deg,#E5F7EE,#C7EBD9)","אישורי הגעה מחוברים","מתעדכן לבד","מי שאישר נכנס לסידור, ומי שביטל משחרר מקום.",
+        {card("p3","check","#6339CC","linear-gradient(160deg,#F1E8FF,#DCCBFF)","אישורי הגעה מחוברים","מתעדכן לבד","מי שאישר נכנס לסידור, ומי שביטל משחרר מקום.",
           <div style={{display:"flex",alignItems:"center",gap:12}}>
             <svg width="70" height="70" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="#fff" strokeWidth="7"/><circle className="lp-fa-ring" cx="32" cy="32" r="26" fill="none" stroke={LP.mint} strokeWidth="7" strokeLinecap="round" strokeDasharray="163" strokeDashoffset="41" transform="rotate(-90 32 32)"/><text x="32" y="37" textAnchor="middle" fontSize="14" fontWeight="900" fill={LP.ink} fontFamily="Heebo">75%</text></svg>
             <div style={{fontSize:12.5,fontWeight:800,color:"#1F7A4D",lineHeight:1.7}}>✓ 168 מגיעים<br/><span style={{color:"#6B5F80"}}>⏳ 46 ממתינים</span></div>
           </div>)}
-        {card("p4","msg","#B4471F","linear-gradient(140deg,#E9F8EF,#FFF0E2)","מספר שולחן לכל אורח","ב-SMS או WhatsApp","הודעה אישית עם שם האורח ומספר השולחן שלו. בלי תורים בכניסה.",
+        {card("p4","msg","#B0306B","linear-gradient(140deg,#FFE8F1,#F3E6FF)","מספר שולחן לכל אורח","ב-SMS או WhatsApp","הודעה אישית עם שם האורח ומספר השולחן שלו. בלי תורים בכניסה.",
           <div className="lp-fa-wa"><b style={{color:"#167A3E",fontSize:11}}>Sidor-IL · WhatsApp</b><br/>שלום דנה! מחכים לך הערב.<br/><b>השולחן שלך: מספר 7</b><em>19:02 ✓✓</em></div>)}
-        {card("p5","print","#835500","linear-gradient(160deg,#FFF4DC,#FFE2BE)","כרטיסי הושבה וקבלה","מוכנים להדפסה","רשימות לכל שולחן וכרטיסים מוכנים להדפסה, לעמדת הקבלה באולם.",
+        {card("p5","print","#A3245E","linear-gradient(160deg,#FFE9F2,#FFD3E5)","כרטיסי הושבה וקבלה","מוכנים להדפסה","רשימות לכל שולחן וכרטיסים מוכנים להדפסה, לעמדת הקבלה באולם.",
           <div style={{display:"flex",gap:14}}>
             {[["7","משפחת הכלה","#B8306F",-6],["12","חברים מהצבא","#1F62B5",5]].map(([n,l,c,r],i)=>(
               <div key={n} className="lp-fa-sc" style={{"--r":`${r}deg`,"--c":c,"--d":`${(-i*1.4).toFixed(1)}s`}}><span>שולחן</span><b className="lp-num">{n}</b><small>{l}</small></div>
             ))}
           </div>)}
-        {card("p6","sheet","#1F7A4D","linear-gradient(150deg,#E8F7EE,#F3F0FF)","ייבוא מאקסל","רשימה מוכנה בדקה","מעלים את קובץ המוזמנים שכבר יש לכם, וכל האורחים נכנסים לרשימה.",
+        {card("p6","sheet","#5B3FD0","linear-gradient(150deg,#F6EEFF,#FFE8F2)","ייבוא מאקסל","רשימה מוכנה בדקה","מעלים את קובץ המוזמנים שכבר יש לכם, וכל האורחים נכנסים לרשימה.",
           <div className="lp-fa-xl">
             <div className="lp-fa-sheet"><i/><i/><i/><i/></div>
             <div className="lp-fa-rows">{["דנה כהן","יוסי לוי","משפחת אברהם"].map((n,i)=><span key={n} style={{"--d":`${(.3+i*.45).toFixed(2)}s`}}>{n}</span>)}</div>
@@ -1822,7 +1826,7 @@ const SA_CSS=`
   .lp-sa-cnt{position:relative;display:inline-block;width:28px;height:14px}
   .lp-sa-cnt span{position:absolute;inset:0;text-align:center}
   .lp-sa-cnt .b{opacity:0}
-  .lp-sa-ch{background:#F4FAF7}
+  .lp-sa-ch{background:#FAF6FD}
   .lp-sa-ch .lp-sa-hd{color:#167A3E}
   .lp-sa-msg{margin:8px 2px 0;max-width:86%;background:#fff;border-radius:14px 14px 14px 4px;padding:8px 10px;font-size:12px;line-height:1.5;color:#2B1D3F;box-shadow:0 6px 16px -10px rgba(31,122,77,.6)}
   .lp-sa-msg em{font-style:normal;display:block;text-align:left;font-size:10px;color:#57506A}
@@ -2269,13 +2273,13 @@ function LandingPage({ onOpenAuth, onLogout, loggedIn=false }) {
       {/* (המקטע "מאקסל מבולגן למפה ברורה" הוסר — "איך זה עובד" מספר את אותו הדבר) */}
 
       {/* ─── HOW: 3 שלבים בשורה אחת, כל אחד עם המסך שלו ─── */}
-      <section id="how" className="lp-sheet" style={{background:"#EEF9F4",marginTop:28}}>
+      <section id="how" className="lp-sheet" style={{background:"#FBF0F8",marginTop:28}}>
         <div className="lp-wrap">
           {sectionTitle("","מהרשימה לאולם","ב-3 צעדים","בלי לשבור את הראש מי יושב ליד מי. אתם מחליטים, המערכת עושה את העבודה.",{plain:true})}
           <div className="lp-steprow">
             {LP_STORY.map((s,i)=>(
               <div key={i} className="lp-stepcard lp-lift" data-reveal style={{"--d":`${(i*.08).toFixed(2)}s`,"--c":s.c}}>
-                <div className="lp-stepart lp-sa" role="img" aria-label={s.alt} style={{background:["linear-gradient(160deg,#FFE3EF,#FFC9DF)","linear-gradient(160deg,#EBDFFF,#DDC7FF)","linear-gradient(160deg,#E7F5EC,#C9E9D8)"][i]}}>
+                <div className="lp-stepart lp-sa" role="img" aria-label={s.alt} style={{background:["linear-gradient(160deg,#FFE3EF,#FFC9DF)","linear-gradient(160deg,#EBDFFF,#DDC7FF)","linear-gradient(160deg,#F1E6FF,#E2D0FF)"][i]}}>
                   {i===0&&<style>{SA_CSS}</style>}
                   <HowStepArt i={i}/>
                 </div>
@@ -2314,7 +2318,7 @@ function LandingPage({ onOpenAuth, onLogout, loggedIn=false }) {
       </section>
 
       {/* ─── EVENTS ──────────────────────────────────────────────── */}
-      <section id="events" className="lp-sheet" style={{background:"#FFF2E6"}}>
+      <section id="events" className="lp-sheet" style={{background:"#F4EEFF"}}>
         <div className="lp-wrap">
           {sectionTitle("לכל אירוע","איזה רגע מיוחד","אתם מושיבים?","מ-50 אורחים בברית ועד 600 בחתונה, Sidor-IL מסדרת את כולם.",{plain:true})}
           <div className="lp-ev-grid">
@@ -2376,7 +2380,7 @@ function LandingPage({ onOpenAuth, onLogout, loggedIn=false }) {
       </section>
 
       {/* ─── שאלות נפוצות (מה שזוגות שואלים לפני שנרשמים) ─── */}
-      <section id="faq" className="lp-sheet" style={{background:"#FFF9E6"}}>
+      <section id="faq" className="lp-sheet" style={{background:"#FFF0F6"}}>
         <div className="lp-faq-wrap">
           {sectionTitle("שאלות נפוצות","יש שאלות?","יש תשובות.","כל מה שכדאי לדעת לפני שמתחילים לסדר את האולם.",{mb:0,plain:true})}
           <div>
@@ -2404,9 +2408,9 @@ function LandingPage({ onOpenAuth, onLogout, loggedIn=false }) {
       <section aria-label="למה לסמוך עלינו" style={{padding:"10px 6vw 70px"}}>
         <div className="lp-wrap" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(230px,1fr))",gap:16}}>
           {[
-            ["check","#1F7A4D","#E9FBF4","₪0 להתחלה",`בלי כרטיס אשראי, והושבה חינם עד ${FREE_SEATING_LIMIT} מוזמנים.`],
+            ["check","#6339CC","#F1EAFF","₪0 להתחלה",`בלי כרטיס אשראי, והושבה חינם עד ${FREE_SEATING_LIMIT} מוזמנים.`],
             ["users","#B8306F","#FFEFF5","בנוי לאירועים בישראל","עברית מלאה, חתונות, בריתות ובר/בת מצווה."],
-            ["msg","#167A3E","#EAF8EF",SUPPORT_WA?"תמיכה בוואטסאפ":"תמיכה אישית","שואלים ומקבלים תשובה מאדם אמיתי."],
+            ["msg","#B0306B","#FFE8F1",SUPPORT_WA?"תמיכה בוואטסאפ":"תמיכה אישית","שואלים ומקבלים תשובה מאדם אמיתי."],
             ["map","#6A3FCF","#F1EAFF","הפרטים שלכם מוגנים","תקשורת מוצפנת, ורק אתם רואים את האורחים."],
           ].map(([ic,c,bg,t,d],i)=>(
             <div key={t} className="lp-lift" data-reveal style={{"--d":`${(i*.07).toFixed(2)}s`,background:bg,borderRadius:28,padding:"22px 22px 24px"}}>
@@ -3211,7 +3215,7 @@ const GUIDES=[
 ];
 // זמן קריאה משוער (כ-180 מילים לדקה)
 const guideMinutes=g=>Math.max(2,Math.round(g.sections.reduce((n,s)=>n+(s.h+" "+s.p).split(/\s+/).length,0)/180));
-const LP_TINTS=["#FFEFF5","#F1EAFF","#E9FBF4","#FFF6E5","#EAF4FF","#FFF0E8","#F4EEFF"];
+const LP_TINTS=["#FFEFF5","#F1EAFF","#FBF0F8","#FFEFF8","#EFE9FF","#FDEDF6","#F4EEFF"];
 function GuideCard({ g, i=0, feat=false, H="h2" }) {
   return(
     <a href={`/guides/${g.slug}`} className={`lp-gcard lp-lift${feat?" lp-gfeat":""}`} data-reveal style={{"--d":`${(i%4*.07).toFixed(2)}s`}}>
@@ -3346,12 +3350,12 @@ function EventLandingPage({ slug }) {
           <a href="#ev-what" className="lp-btn lp-ghost" style={{padding:"13px 30px",fontSize:18,minHeight:58}}>מה מקבלים</a>
         </div>
         <div className="lp-facts lp-facts6">
-          {[["₪0",`עד ${FREE_SEATING_LIMIT} מוזמנים`,"#E3F8EF","#9FE6CB","#156B4A"],["בלי","כרטיס אשראי","#F1EAFF","#D9C6FF","#4A2C8F"],["WhatsApp","ו-SMS לאישורים","#FFE6F0","#FFB8D6","#A3245E"],["2 דקות","ופותחים אירוע","#FFF4D6","#FFD796","#7A4E00"]].map(([v,l,bg,bd,fg])=>(
+          {[["₪0",`עד ${FREE_SEATING_LIMIT} מוזמנים`,"#FFE6F0","#FFB8D6","#A3245E"],["בלי","כרטיס אשראי","#F1EAFF","#D9C6FF","#4A2C8F"],["WhatsApp","ו-SMS לאישורים","#FFE6F0","#FFB8D6","#A3245E"],["2 דקות","ופותחים אירוע","#F4EEFF","#D9C6FF","#5B3FD0"]].map(([v,l,bg,bd,fg])=>(
             <div key={l} className="lp-fact" style={{"--bg":bg,"--bd":bd,"--fg":fg}}><b>{v}</b><span>{l}</span></div>
           ))}
         </div>
       </PageHero>
-      <section id="ev-what" className="lp-sheet" style={{background:"#EEF9F4",marginTop:28}}>
+      <section id="ev-what" className="lp-sheet" style={{background:"#FBF0F8",marginTop:28}}>
         <div className="lp-wrap">
           <LpTitle title="כל מה שצריך" accent={LP_EVENT_FOR[p.slug]} sub={p.desc}/>
           <div className="lp-cards">
@@ -3371,7 +3375,7 @@ function EventLandingPage({ slug }) {
           <ExcelToMap/>
         </div>
       </section>
-      <section className="lp-sheet" style={{background:"#FFF9E6"}}>
+      <section className="lp-sheet" style={{background:"#FFF0F6"}}>
         <div className="lp-faq-wrap">
           <LpTitle title="שאלות" accent="ותשובות" sub="מה שכדאי לדעת לפני שמתחילים." mb={0}/>
           <div>
