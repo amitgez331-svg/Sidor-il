@@ -836,8 +836,9 @@ const LANDING_CSS=`
   .lp-hero7 .lp-btn.lp-ghost:hover{background:rgba(255,255,255,.24)}
   .lp-hero7 .lp-hero>div:first-child{max-width:640px}
   /* הפס העליון מעל הסרט (לפני גלילה): לבן על כהה */
-  .lp-nav2:not(.is-scrolled){color:#fff}
-  .lp-nav2:not(.is-scrolled) a,.lp-nav2:not(.is-scrolled) .lp-nav-link{color:#fff!important}
+  .lp-nav2:not(.is-scrolled){color:#fff;background:linear-gradient(180deg,rgba(20,12,36,.55) 0%,rgba(20,12,36,0) 100%)}
+  .lp-nav2:not(.is-scrolled) a,.lp-nav2:not(.is-scrolled) .lp-nav-link{color:#fff!important;text-shadow:0 1px 8px rgba(10,5,25,.6)}
+  .lp-nav2 .lp-nav-link{font-weight:700;font-size:16px}
   .lp-nav2:not(.is-scrolled) .lp-nav-link::after{background:#fff}
   .lp-nav2:not(.is-scrolled) .lp-navcta{background:#fff;color:#2B1D3F}
   .lp-nav2:not(.is-scrolled) .lp-ghost{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.5)}
@@ -2527,7 +2528,6 @@ function AuthDrawer({ mode:initMode, onClose, onAuth }) {
 
   const title=mode==="register"?["בואו נושיב את","כולם"]:mode==="reset"?["שחזור","סיסמה"]:["ברוכים","השבים"];
   const sub=mode==="register"?"פותחים חשבון בחינם ומתחילים לסדר את האולם":mode==="reset"?"נשלח לכם קישור לאיפוס הסיסמה":"אותה כניסה לאירועים, למפיקים ולספקים";
-  const icon="🪑";
   const okMsg=err.startsWith("✅");
   return(<>
     <style>{`
@@ -2569,8 +2569,7 @@ function AuthDrawer({ mode:initMode, onClose, onAuth }) {
     <div className="ad" ref={boxRef} role="dialog" aria-modal="true" aria-label={title.join(" ")}>
       <button type="button" className="ad-x" aria-label="סגירה" onClick={onClose}>✕</button>
       <div style={{textAlign:"center",marginBottom:20,paddingTop:6}}>
-        <span className="ad-ic" aria-hidden="true">{icon}</span>
-        <h2>{title[0]} <mark>{title[1]}</mark></h2>
+        <h2>{title[0]} {title[1]}</h2>
         <div style={{fontSize:15,color:"#5F5675",marginTop:6}}>{sub}</div>
       </div>
       {signupSent?(
