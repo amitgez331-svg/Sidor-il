@@ -835,19 +835,57 @@ const LANDING_CSS=`
   .lp-hero7 .lp-btn.lp-ghost{background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
   .lp-hero7 .lp-btn.lp-ghost:hover{background:rgba(255,255,255,.24)}
   .lp-hero7 .lp-hero>div:first-child{max-width:640px}
-  /* הפס העליון מעל הסרט (לפני גלילה): לבן על כהה */
-  /* פס מודגש: מעל הסרט — פס כהה שקוף-למחצה עם טשטוש; אחרי גלילה — לבן עם טקסט כהה ועבה */
-  .lp-nav2:not(.is-scrolled){color:#fff;background:rgba(22,13,38,.62);border-bottom-color:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(12px) saturate(1.3);backdrop-filter:blur(12px) saturate(1.3)}
-  .lp-nav2:not(.is-scrolled) a,.lp-nav2:not(.is-scrolled) .lp-nav-link{color:#fff!important}
+  /* ─── פתיחה בהירה: התמונות בלי שכבה כהה; רק הילה בהירה רכה בצד הטקסט, והטקסט בצבע כהה ─── */
+  .lp-hero7{background:#FFFBF7;color:#2B1D3F}
+  .lp-hero7 .lp-h1-6{color:#2B1D3F;text-shadow:0 1px 24px rgba(255,251,247,.9)}
+  .lp-hero7 p{color:#3E3555!important}
+  .lp-hero7 p b{color:#2B1D3F!important}
+  .lp-hero7 .lp-hfacts{color:#2B1D3F}
+  .lp-hero7 .lp-hfacts li::before{background-color:#1F7A4D}
+  #top.lp-hero7 .lp-hero-link,.lp-hero7 .lp-hero-cta button[style]{color:#4A2C8F!important}
+  .lp-hero7 .lp-btn.lp-ghost{background:rgba(255,255,255,.85);color:#2B1D3F;border:1.5px solid #E2D6EE}
+  .lp-hero7 .lp-btn.lp-ghost:hover{background:#fff}
+  .lp-hero7 .rl{background:#FFFBF7}
+  .lp-hero7 .rl::after{background:linear-gradient(270deg,rgba(255,251,247,.93) 0%,rgba(255,251,247,.82) 30%,rgba(255,251,247,.35) 52%,rgba(255,251,247,0) 66%),linear-gradient(0deg,rgba(255,251,247,.85) 0%,rgba(255,251,247,0) 24%)}
+  .lp-hero7 .rl-cap{color:#2B1D3F}
+  .lp-hero7 .rl-step{color:#5F5675}
+  .lp-hero7 .rl-step.on{color:#2B1D3F}
+  .lp-hero7 .rl-bar{background:rgba(43,29,63,.16)}
+  .lp-hero7 .rl-bar i{background:#2B1D3F}
+  @media(max-width:760px){.lp-hero7 .rl::after{background:linear-gradient(0deg,rgba(255,251,247,.9) 0%,rgba(255,251,247,.66) 55%,rgba(255,251,247,.38) 100%)}.lp-hero7 .lp-h1-6,.lp-hero7 p{text-shadow:0 0 18px rgba(255,251,247,.95)}}
+  /* פס בהיר תמיד (גם מעל הסרט): לבן עם טקסט כהה ועבה */
+  .lp-nav2,.lp-nav2:not(.is-scrolled){color:#2B1D3F;background:rgba(255,251,247,.96);border-bottom-color:#EDE4F3;-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);box-shadow:0 10px 30px -24px rgba(43,29,63,.5)}
+  .lp-nav2:not(.is-scrolled) a,.lp-nav2:not(.is-scrolled) .lp-nav-link{color:#2B1D3F!important;text-shadow:none}
+  .lp-nav2:not(.is-scrolled) .lp-nav-link::after{background:#2B1D3F}
+  .lp-nav2:not(.is-scrolled) .lp-navcta{background:#2B1D3F;color:#fff}
+  .lp-nav2:not(.is-scrolled) .lp-ghost{background:#fff;color:#2B1D3F;border-color:#E2D6EE}
+  .lp-nav2:not(.is-scrolled) .lp-burger span{background:#2B1D3F}
   .lp-nav2 .lp-nav-link{font-weight:800!important;font-size:16.5px!important;color:#2B1D3F!important;letter-spacing:.005em}
   .lp-nav2 .lp-nav-link:hover{color:#C2397A!important}
-  .lp-nav2:not(.is-scrolled) .lp-nav-link:hover{color:#FFD1E5!important}
   .lp-nav2 a[href="#top"] span{font-size:23px!important}
-  .lp-nav2:not(.is-scrolled) .lp-nav-link::after{background:#fff}
-  .lp-nav2:not(.is-scrolled) .lp-navcta{background:#fff;color:#2B1D3F}
-  .lp-nav2:not(.is-scrolled) .lp-ghost{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.5)}
-  .lp-nav2:not(.is-scrolled) .lp-burger span{background:#fff}
   @media(max-width:960px){.lp-hero7{padding-bottom:170px}.lp-hero7 .lp-hero>div:first-child{max-width:none}}
+  /* ─── v8: שפה של מפת אולם במקום "גיליונות פסטל עם כרטיסים וצל" ───
+     מקטעים = רצועות ישרות לכל הרוחב עם קו דק ביניהן; כרטיסים = כרטיסי מקום עם מסגרת כפולה דקה (כמו כרטיס הושבה מודפס), בלי צל;
+     השלבים = שביל מקווקו (באמת רצף); שאלות = רשימה עם קווים; רק החבילה המומלצת בולטת */
+  .lp .lp-sheet{margin:0!important;border-radius:0!important;padding-top:clamp(72px,8vw,112px)!important;padding-bottom:clamp(72px,8vw,112px)!important}
+  .lp .lp-sheet+.lp-sheet{border-top:1px solid #EADFF2}
+  .lp .lp-lift{box-shadow:none!important}
+  .lp .lp-lift:hover{transform:none!important;box-shadow:none!important}
+  /* איך זה עובד: שביל מקווקו שמחבר את 3 השלבים */
+  #how .lp-stepcard{background:transparent!important;border:none!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important;border-top:2px dashed #D9C6EE!important;padding-top:26px!important}
+  #how .lp-stepcard>*:first-child{border-radius:20px!important}
+  /* יכולות: כרטיסי מקום */
+  #features .lp-fa-card{background:#fff!important;border:1px solid #E6DCF0!important;border-radius:14px!important;box-shadow:inset 0 0 0 5px #fff,inset 0 0 0 6px #F1E8F8!important}
+  #features .lp-fa-map{box-shadow:none!important;border:1px solid #E6DCF0!important}
+  #features .lp-fa-wa{box-shadow:none!important}
+  /* מחירים: שטוח, רק המומלצת בולטת */
+  #pricing .lp-pcard{box-shadow:none!important;border:1px solid #E6DCF0!important;border-radius:18px!important;background:#fff!important}
+  /* שאלות: רשימה עם קווים */
+  #faq .lp-faq{background:transparent!important;box-shadow:none!important;border:none!important;border-radius:0!important;border-bottom:1px solid #E3D3EC!important;padding-inline:4px!important}
+  #faq .lp-faq:first-of-type{border-top:1px solid #E3D3EC!important}
+  /* במספרים: בלי כרטיס צף */
+  #reviews .lp-nums{box-shadow:none!important;background:transparent!important;border:none!important;border-top:1px solid #E3D3EC!important;border-bottom:1px solid #E3D3EC!important;border-radius:0!important}
+  @media(max-width:760px){#how .lp-stepcard{padding-top:18px!important}}
   /* ─── ליטוש: טיפוגרפיה, פתיחה פחות עמוסה, עובדות בפס אחד ─── */
   .lp h1,.lp h2,.lp h3{text-wrap:balance}
   .lp p,.lp li{text-wrap:pretty}
