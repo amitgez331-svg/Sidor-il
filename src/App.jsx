@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useRef, useLayoutEffect, Fragment, lazy, Suspense } from "react";
 import { createClient } from "@supabase/supabase-js";
+import { createPortal } from "react-dom";
 import { SUPABASE_URL, SUPABASE_KEY, sb, C, GRAD, ini, EVENT_KINDS, childOf, eventWords, normPhone, formatPhone, parseGuestLine, splitNamePhone, PhoneExistsDialog, Spinner, cdParts, useTick, IvCountdown, DEFAULT_MEALS, rsvpQOf, anyRsvpQ, GuestQR, INVITE_TEMPLATES, InviteConfetti, InvitePage, INVITE_STYLES, inviteStyleOf, INVITE_STYLE_CSS, ShortLinkRedirect, InviteRoute, inviteRouteMatch, shortRouteMatch } from "./invite-core.jsx";
 
 const REF_KEY="sidor_ref";
@@ -879,7 +880,7 @@ const LANDING_CSS=`
   #features .lp-fa-map{box-shadow:none!important;border:1px solid #E6DCF0!important}
   #features .lp-fa-wa{box-shadow:none!important}
   /* מחירים: שטוח, רק המומלצת בולטת */
-  #pricing .lp-pcard{box-shadow:none!important;border:1px solid #E6DCF0!important;border-radius:18px!important;background:#fff!important}
+  #pricing .lp-pwrap:not(.lp-glow) .lp-pcard{box-shadow:none!important;border:1px solid #E6DCF0!important;border-radius:18px!important;background:#fff!important}
   /* שאלות: רשימה עם קווים */
   #faq .lp-faq{background:transparent!important;box-shadow:none!important;border:none!important;border-radius:0!important;border-bottom:1px solid #E3D3EC!important;padding-inline:4px!important}
   #faq .lp-faq:first-of-type{border-top:1px solid #E3D3EC!important}
@@ -2965,15 +2966,14 @@ function FeaturedSuppliers({ onJoin }) {
 export function SupplierCard({ v, onOpen, compact=false }) {
   const cat=SUPPLIER_CAT[v.category]||SUPPLIER_CAT.other;
   return(
-    <button onClick={()=>onOpen?.(v)} className="sx-btn" style={{all:"unset",cursor:"pointer",display:"flex",flexDirection:"column",background:"#fff",borderRadius:18,overflow:"hidden",border:`1.5px solid ${isFeatured(v)?"#F3D08A":"#F0E8F8"}`,boxShadow:isFeatured(v)?"0 10px 28px -14px rgba(232,176,74,.6)":"0 2px 12px rgba(155,107,255,.08)",fontFamily:"'Heebo',sans-serif",direction:"rtl",textAlign:"right"}}>
-      <div style={{position:"relative",height:compact?110:140,background:v.photos?.[0]?`#F6F0FF url("${v.photos[0]}") center/cover`:"linear-gradient(135deg,#FFF4EE,#F6F0FF)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:40}}>
-        {!v.photos?.[0]&&cat.icon}
-        <div style={{position:"absolute",top:8,right:8,display:"flex",gap:5}}>
-          {/* "מקודם": מיקום מוביל ניתן בתשלום, ולכן מסומן כקידום (שקיפות כלפי הגולשים) */}
-          {isFeatured(v)&&<span title="ספק מוביל — מקום בולט בתשלום" style={{background:"#FFF4DC",color:"#7A4E00",border:"1px solid #E8B04A",borderRadius:100,padding:"3px 9px",fontSize:12,fontWeight:900}}>⭐ מוביל · מקודם</span>}
-          {isNewVendor(v)&&<span style={{background:"#E3F8F1",color:"#14614A",border:"1px solid #3CC8A0",borderRadius:100,padding:"3px 9px",fontSize:12,fontWeight:900}}>חדש</span>}
-        </div>
-      </div>
+    <button onClick={()=>onOpen?.(v)} className="sx-btn sup-card" style={{all:"unset",cursor:"pointer",display:"flex",flexDirection:"column",alignSelf:"start",background:"#fff",borderRadius:18,overflow:"hidden",border:`1.5px solid ${isFeatured(v)?"#F3D08A":"#F0E8F8"}`,boxShadow:isFeatured(v)?"0 10px 28px -14px rgba(232,176,74,.6)":"0 2px 12px rgba(155,107,255,.08)",fontFamily:"'Heebo',sans-serif",direction:"rtl",textAlign:"right"}}>
+      {/* תמונה רק אם העסק העלה תמונה אמיתית — בלי תמונה ממלאת */}
+      {v.photos?.[0]&&<div style={{position:"relative",height:compact?110:140,background:`#F6F0FF url("${v.photos[0]}") center/cover`}}/>}
+      {(isFeatured(v)||isNewVendor(v))&&<div style={{display:"flex",gap:5,padding:"10px 14px 0"}}>
+        {/* "מקודם": מיקום מוביל ניתן בתשלום, ולכן מסומן כקידום (שקיפות כלפי הגולשים) */}
+        {isFeatured(v)&&<span title="ספק מוביל — מקום בולט בתשלום" style={{background:"#FFF4DC",color:"#7A4E00",border:"1px solid #E8B04A",borderRadius:100,padding:"3px 9px",fontSize:12,fontWeight:900}}>⭐ מוביל · מקודם</span>}
+        {isNewVendor(v)&&<span style={{background:"#F1EAFF",color:"#4A2C8F",border:"1px solid #D9C6FF",borderRadius:100,padding:"3px 9px",fontSize:12,fontWeight:900}}>חדש</span>}
+      </div>}
       <div style={{padding:"12px 14px",display:"flex",gap:10,alignItems:"center"}}>
         {v.logo_url?<img src={v.logo_url} alt="" style={{width:44,height:44,borderRadius:12,objectFit:"cover",border:"1px solid #F0E8F8",flexShrink:0}}/>
           :<span style={{width:44,height:44,borderRadius:12,background:"#F6F0FF",display:"inline-flex",alignItems:"center",justifyContent:"center",fontSize:22,flexShrink:0}}>{cat.icon}</span>}
@@ -2993,18 +2993,20 @@ export function SupplierDetails({ v, onClose, user, event, own=false }) {
   if(!v)return null;
   const cat=SUPPLIER_CAT[v.category]||SUPPLIER_CAT.other,photos=v.photos||[];
   const b={display:"inline-flex",alignItems:"center",gap:6,borderRadius:12,padding:"10px 14px",fontSize:14,fontWeight:800,textDecoration:"none",fontFamily:"inherit"};
-  return(
+  // נפתח ישירות על הדף (portal): בתוך מקטע עם הנפשה, position:fixed נמדד ביחס למקטע והחלון נפתח במקום הלא נכון
+  return createPortal(
     <div onClick={onClose} style={{position:"fixed",inset:0,zIndex:400,background:"rgba(43,29,63,.55)",display:"flex",alignItems:"center",justifyContent:"center",padding:14}}>
       <div onClick={e=>e.stopPropagation()} dir="rtl" role="dialog" aria-label={v.business_name} style={{background:"#fff",borderRadius:22,width:"100%",maxWidth:620,maxHeight:"92vh",overflowY:"auto",fontFamily:"'Heebo',sans-serif"}}>
-        {photos.length>0&&<div style={{position:"relative",background:"#111"}}>
+        {photos.length>0&&<div style={{position:"relative",background:"#F7F2FB",borderRadius:"22px 22px 0 0",overflow:"hidden"}}>
           <img src={photos[img]} alt={`${v.business_name} · תמונה ${img+1}`} style={{width:"100%",maxHeight:380,objectFit:"contain",display:"block"}}/>
-          {photos.length>1&&<div style={{display:"flex",gap:6,padding:8,overflowX:"auto",background:"#1a1a1a"}}>
+          {photos.length>1&&<div style={{display:"flex",gap:6,padding:8,overflowX:"auto",background:"#F1EAF8"}}>
             {photos.map((p,i)=><img key={p} src={p} alt="" onClick={()=>setImg(i)} style={{width:64,height:48,objectFit:"cover",borderRadius:8,cursor:"pointer",outline:i===img?"2px solid #F0609E":"none"}}/>)}
           </div>}
         </div>}
         <div style={{padding:"18px 20px 22px"}}>
           <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:10}}>
-            {v.logo_url&&<img src={v.logo_url} alt="" style={{width:56,height:56,borderRadius:14,objectFit:"cover",border:"1px solid #F0E8F8"}}/>}
+            {v.logo_url?<img src={v.logo_url} alt="" style={{width:56,height:56,borderRadius:14,objectFit:"cover",border:"1px solid #F0E8F8",flexShrink:0}}/>
+              :<span aria-hidden="true" style={{width:56,height:56,borderRadius:14,background:"#F4EEFF",color:"#4A2C8F",display:"grid",placeItems:"center",fontSize:24,fontWeight:900,flexShrink:0,fontFamily:"'Fredoka','Heebo',sans-serif"}}>{String(v.business_name||"?").trim()[0]}</span>}
             <div style={{flex:1}}>
               <div style={{fontSize:20,fontWeight:900,color:"#2B1D3F"}}>{v.business_name}</div>
               <div style={{fontSize:13,color:"#7A6F8C"}}>{cat.icon} {cat.label}{v.region?` · ${SUPPLIER_REGION[v.region]}`:""}{v.city?` · ${v.city}`:""}</div>
@@ -3029,7 +3031,8 @@ export function SupplierDetails({ v, onClose, user, event, own=false }) {
             :user&&v.status==="approved"&&v.user_id!==user.id&&<VendorLeadForm key={v.user_id} v={v} user={user} event={event}/>}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
 
