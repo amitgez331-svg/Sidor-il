@@ -1068,7 +1068,41 @@ const LP_PRO_CSS=`
   .lp .lp-stage{gap:clamp(28px,4vw,64px)}
   .lp .lp-stage .lp-dev-laptop{width:min(600px,50%);margin:0}
   .lp .lp-stage .lp-dev-phone{width:210px}
-  @media(max-width:900px){.lp .lp-stage{gap:40px 8%}.lp .lp-stage .lp-dev-laptop{width:100%}.lp .lp-stage .lp-dev-phone{width:42%}}
+  /* טלפון: התמונה בפתיחה נראית יותר (שכבה בהירה דקה יותר; הטקסט נשאר קריא עם הצל הבהיר שלו) */
+  @media(max-width:760px){.lp .lp-hero7 .rl::after{background:linear-gradient(0deg,rgba(255,251,247,.86) 0%,rgba(255,251,247,.5) 52%,rgba(255,251,247,.16) 100%)!important}}
+  .lp .lp-st3-m{display:none}
+  @media(max-width:900px){
+    .lp .lp-stage{display:none}
+    .lp .lp-st3-m{display:block;margin:20px auto 34px}
+    .lp .lp-st3-m.lp-dev-phone{width:62%;max-width:240px}
+    .lp .lp-st3-m.lp-dev-laptop{width:94%}
+    .lp .lp-st3-m .lp-dev-scr{border-width:7px}
+    .lp .lp-st3-m.lp-dev-phone .lp-dev-scr{border-radius:28px}
+    .lp .lp-st3{gap:30px}
+  }
+  /* טלפון: "איזה רגע מיוחד" כרשת קטנה של תמונות עם שם מתחת, כמו בספקים */
+  @media(max-width:700px){
+    .lp .lp-ev-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-flow:row!important;overflow:visible!important;margin:0!important;padding:0!important;gap:10px!important}
+    .lp .lp-ev-card{min-height:0!important;border-radius:18px!important;background:rgba(255,255,255,.8)!important;color:var(--pro-ink)!important;border:1px solid rgba(155,107,255,.18)!important;box-shadow:0 16px 34px -26px rgba(60,35,110,.5)}
+    .lp .lp-ev-card::after,.lp .lp-ev-card .lp-ev-chip{display:none!important}
+    .lp .lp-ev-card img{position:static!important;width:100%;height:auto!important;aspect-ratio:1/.82;display:block}
+    .lp .lp-ev-card>span{padding:9px 11px 11px!important}
+    .lp .lp-ev-card>span>span:first-child{font-size:15px!important;margin-bottom:2px!important}
+    .lp .lp-ev-card>span>span:last-child{font-size:12px!important;line-height:1.45!important;color:#5F5675}
+  }
+  /* טלפון: החבילות בשורה שנגללת לצד, קטנות וקומפקטיות */
+  @media(max-width:640px){
+    .lp .lp-price4{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -5vw;padding:6px 5vw 14px;scrollbar-width:none}
+    .lp .lp-price4::-webkit-scrollbar{display:none}
+    .lp .lp-price4>.lp-pwrap{flex:0 0 74%;scroll-snap-align:center}
+    .lp .lp-price4 .lp-pcard{padding:18px 16px!important}
+    .lp .lp-price4 .lp-pcard h3{font-size:16px!important;margin-bottom:4px!important}
+    .lp .lp-price4 .lp-num{font-size:36px!important}
+    .lp .lp-price4 .lp-pcard>div:nth-of-type(1){margin-bottom:14px!important}
+    .lp .lp-price4 .lp-pcard>div:nth-of-type(2){gap:7px!important;margin-bottom:16px!important}
+    .lp .lp-price4 .lp-pcard>div:nth-of-type(2)>div{font-size:13.5px!important}
+    .lp .lp-price4 .lp-btn{padding:11px!important;font-size:14.5px!important}
+  }
   .lp .lp-stage .lp-dev-laptop .lp-dev-n{right:auto;left:50%;transform:translateX(-50%);top:-22px}
   .lp-motion .lp .lp-stage[data-reveal],.lp-motion.lp .lp-stage[data-reveal]{transform:none}
   .lp.lp-motion .lp-stage .lp-dev{opacity:0;transform:translateY(46px);transition:opacity 700ms ease-out,transform 900ms var(--pro-ease)}
@@ -2639,7 +2673,7 @@ function HeroFilm() {
 // ─── רקע הפתיחה: "סרט" שעובר בין סוגי האירועים (חתונה → בר מצווה → ברית → אירוע חברה) ───
 // כל סצנה: תמונה עם תנועת מצלמה איטית (זום והזזה) ומעבר רך. video: קליפ (למשל סרטון AI) שמחליף את התמונה כשהקובץ קיים ב-public/video
 const REEL=[
-  {t:"חתונות",s:"צד חתן, צד כלה, חברים והורים",img:"1775476793931-cb484f197760",video:null,pos:"50% 45%"},
+  {t:"חתונות",s:"צד חתן, צד כלה, חברים והורים",img:"1775476793931-cb484f197760",mob:"1100",video:null,pos:"50% 45%"},
   {t:"בר ובת מצווה",s:"משפחה, חברים ושולחן ילדים",img:"1792587545791-dbff25ac7905",video:null,pos:"50% 40%"},
   {t:"בריתות",s:"מתארגנים תוך כמה ימים",img:"1510154221590-ff63e90a136f",video:null,pos:"50% 50%"},
   {t:"אירועי חברה",s:"לפי מחלקות, VIP ולקוחות",img:"1511578314322-379afb476865",video:null,pos:"50% 50%"},
@@ -2691,7 +2725,7 @@ function HeroReel() {
         <div key={s.img} className={`rl-l${n===i?" on":""}`} aria-hidden="true">
           {s.video&&n===i&&!reduce
             ?<video src={s.video} poster={`/img/u/${s.img}_1800.webp`} autoPlay muted playsInline loop/>
-            :<picture key={n===i?run:"x"}><source media="(max-width:900px)" srcSet={`/img/u/${s.img}_800.webp`}/>
+            :<picture key={n===i?run:"x"}><source media="(max-width:900px)" srcSet={`/img/u/${s.img}_${s.mob||"800"}.webp`}/>
               <img src={`/img/u/${s.img}_1800.webp`} alt="" style={{"--o":s.pos}} decoding="async" fetchpriority={n===0?"high":"low"} loading={n===0?"eager":"lazy"}/></picture>}
         </div>))}
       <div className="rl-cap">
@@ -2869,6 +2903,12 @@ function LandingPage({ onOpenAuth, onLogout, loggedIn=false }) {
                 <div className="lp-st3-top"><span className="lp-st3-n" aria-hidden="true">{i+1}</span></div>
                 <h3>{s.t}</h3>
                 <p>{s.d}</p>
+                {/* בטלפון: המסך של השלב מופיע מתחת למספר שלו (במחשב הם על במה אחת למטה) */}
+                <figure className={`lp-dev lp-st3-m ${i===1?"lp-dev-laptop":"lp-dev-phone"}`} aria-hidden="true">
+                  <span className="lp-dev-scr"><img src={["/landing/rsvp-v2-780.jpg","/landing/tour/seating-800.jpg","/landing/invite-v2.jpg"][i]} alt="" loading="lazy" decoding="async"/></span>
+                  {i===1&&<span className="lp-dev-base"/>}
+                  <figcaption>{s.chip}</figcaption>
+                </figure>
               </li>
             ))}
           </ol>
