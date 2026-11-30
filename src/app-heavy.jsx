@@ -1755,6 +1755,8 @@ export const MNAV_GROUPS={
   ],
 };
 // העיצוב של התפריט נמצא כאן (ולא בעיצוב של דף הבית), כי התפריט נפתח מכל מסך — גם כשדף הבית לא מוצג
+// רקע אחד רציף למסכי האפליקציה (כמו בדף הבית): כתמי צבע רכים בגודל המסך, בלי אזורים בצבעים שונים
+const APP_BG="radial-gradient(60vw 46vh at 92% 4%,rgba(155,107,255,.13),rgba(155,107,255,0) 70%),radial-gradient(56vw 46vh at 4% 46%,rgba(240,96,158,.10),rgba(240,96,158,0) 70%),radial-gradient(54vw 42vh at 70% 100%,rgba(255,138,101,.08),rgba(255,138,101,0) 70%),linear-gradient(180deg,#FFFBFD,#FBF7FF)";
 const MNAV_CSS=`
 .mnav-sheet{background:#fff;width:100%;box-sizing:border-box;border-radius:24px 24px 0 0;padding:10px 16px calc(16px + env(safe-area-inset-bottom));max-height:82vh;max-height:82dvh;overflow-y:auto;direction:rtl;font-family:'Heebo',sans-serif;box-shadow:0 -20px 40px -20px rgba(43,29,63,.35)}
 .mnav-grp{font-size:13px;font-weight:800;color:#6E6585;margin:14px 4px 6px}
@@ -4774,7 +4776,7 @@ export function SeatingApp({ user, event, onBack, onUpdate, onLogout, onHome }) 
       const checksPct=Math.round(checksDone/checks.length*100);
 
       return(
-      <div className={`hm${hmFirst()?" hm-anim":""}`} style={{direction:"rtl",fontFamily:"'Heebo',sans-serif",background:"radial-gradient(760px 520px at 92% 0%,#F8F3FF 0%,rgba(248,243,255,0) 62%),radial-gradient(680px 520px at 4% 40%,#FFF4F9 0%,rgba(255,244,249,0) 62%),#FFFEFC",minHeight:"100vh",paddingBottom:80}}>
+      <div className={`hm${hmFirst()?" hm-anim":""}`} style={{direction:"rtl",fontFamily:"'Heebo',sans-serif",background:APP_BG,backgroundAttachment:"fixed",minHeight:"100vh",paddingBottom:80}}>
 
         <style>{HOME_CSS}</style>
         <div style={{padding:"12px 14px 0"}}><EventHomeHero event={event} inviteUrl={inviteUrl} checksPct={checksPct} onGo={setScreen} noGuests={!allG.length}/></div>
@@ -5092,10 +5094,10 @@ export function SeatingApp({ user, event, onBack, onUpdate, onLogout, onHome }) 
       })()}
 
       {/* תוכן ראשי — רקע בהיר עם הילות בצבעי המותג, כמו מסך הבית */}
-      <div className={["whatsapp","gifts","tasks","checkin","vendors","packages","user_settings","invite","import","contacts","add"].includes(screen)?"ap":undefined} style={{flex:1,overflow:"auto",display:"flex",flexDirection:"column",minWidth:0,background:"radial-gradient(760px 520px at 92% 0%,#F3EAFF 0%,rgba(243,234,255,0) 62%),radial-gradient(680px 520px at 4% 50%,#FFEAF3 0%,rgba(255,234,243,0) 62%),#FFFBF7"}}>
+      <div className={["whatsapp","gifts","tasks","checkin","vendors","packages","user_settings","invite","import","contacts","add"].includes(screen)?"ap":undefined} style={{flex:1,overflow:"auto",display:"flex",flexDirection:"column",minWidth:0,background:APP_BG}}>
 
       {screen==="home"&&(
-      <div className={`hm${hmFirst()?" hm-anim":""}`} style={{flex:1,overflowY:"auto",background:"radial-gradient(760px 520px at 92% 0%,#F8F3FF 0%,rgba(248,243,255,0) 62%),radial-gradient(680px 520px at 4% 40%,#FFF4F9 0%,rgba(255,244,249,0) 62%),#FFFEFC",padding:"24px 28px 40px",direction:"rtl"}}>
+      <div className={`hm${hmFirst()?" hm-anim":""}`} style={{flex:1,overflowY:"auto",background:APP_BG,padding:"24px 28px 40px",direction:"rtl"}}>
         {(()=>{
           const allG=[...guests,...tables.flatMap(t=>t.guests||[])];
           const confirmed=allG.filter(g=>g.rsvp==="confirmed").reduce((s,g)=>s+(g.guest_count||1),0);
@@ -10589,14 +10591,15 @@ export function CreateEventScreen({ user, onSelect, onLogout, onBackToLanding, o
 
   return(
     <div dir="rtl" className="evs" style={{minHeight:"100vh",fontFamily:"'Heebo',sans-serif",position:"relative",overflowX:"hidden",
-      background:"radial-gradient(760px 520px at 92% 0%,#F7F2FF 0%,rgba(247,242,255,0) 62%),radial-gradient(680px 520px at 4% 30%,#FFF4F9 0%,rgba(255,244,249,0) 62%),radial-gradient(640px 440px at 50% 100%,#F1FBF6 0%,rgba(241,251,246,0) 60%),#FFFEFC"}}>
+      background:APP_BG,backgroundAttachment:"fixed"}}>
       <style>{`*{box-sizing:border-box;margin:0;padding:0} @keyframes spin{to{transform:rotate(360deg)}} @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
         @media(max-width:600px){.ev-top{right:8px!important;left:8px!important;padding:0 10px!important}.ev-wrap{padding:96px 14px 20px!important}.ev-hero{flex-direction:column;align-items:stretch!important;gap:18px;padding:26px 20px!important}.ev-hero button{width:100%;justify-content:center}}
         /* שפת העיצוב של דף הבית: גופן מעוגל, גלולות, כרטיסים רכים וצבע לכל סוג אירוע */
         .evs h1,.evs h2,.evs button,.evs .ev-f{font-family:'Fredoka','Heebo',sans-serif}
         .evs{font-synthesis-weight:none}
         .evs h1 mark{color:inherit;padding:0 .12em;border-radius:.22em;background:linear-gradient(120deg,#FFD1E5,#FFB2D3)}
-        .evs .ev-blobs i{position:absolute;border-radius:50%;pointer-events:none}
+        .evs .ev-blobs{display:none}
+        .evs h1 mark{background:none!important;padding:0!important}
         .evs .ev-live{background:linear-gradient(135deg,#2B1D3F,#4A2C8F 60%,#7A3FBF);color:#fff;border-radius:26px;padding:18px 20px;margin-bottom:16px;box-shadow:0 26px 50px -28px rgba(43,29,63,.75)}
         .evs .ev-live-h{display:flex;align-items:center;gap:9px;font:700 15px 'Fredoka','Heebo',sans-serif;margin-bottom:10px;color:#FFE3EE}
         .evs .ev-live-h .dot{width:10px;height:10px;border-radius:50%;background:#FF5C8A;box-shadow:0 0 0 0 rgba(255,92,138,.7)}

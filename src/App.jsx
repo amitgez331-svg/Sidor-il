@@ -80,7 +80,7 @@ export function CountUp({ value, ms=900 }) {
   const useComma=m[2].includes(",")||target>=1000;
   return <span ref={ref} aria-label={str}>{m[1]}{useComma?shown.toLocaleString("he-IL"):shown}{m[3]}</span>;
 }
-const FX_SEL=".sx-btn-primary,.lp-btn.lp-primary,.lp-btn.lp-white,.hm-pill.p,.pk-buy,.pk-btn,.ad-go,.vd-wa,.ev-live-go,.lp-btn.lp-ghost,.hm-pill";
+const FX_SEL=".sx-btn-primary,.hm-pill.p,.pk-buy,.pk-btn,.ad-go,.vd-wa,.ev-live-go,.hm-pill";
 function installFxRipple(){
   if(typeof window==="undefined"||window.__fxRipple)return;window.__fxRipple=true;
   document.addEventListener("pointerdown",e=>{
@@ -924,6 +924,308 @@ const LANDING_CSS=`
   .lp-phero-in.has-aside .lp-phero-h1{font-size:clamp(32px,4vw,54px)}
 `;
 
+// ─── v9: שכבה אחרונה בדף הבית (נטענת אחרי כל ה-CSS של הרכיבים) ───
+// כפתורים בצבע אחיד בלי מעבר צבע וזוהר, כרטיסים עם קו דק במקום צל רך, בלי תמונות באלכסון,
+// בלי אימוג'י ואייקונים בעיגולים צבעוניים, וכרטיסי היכולות בטור מסודר במקום "מפוזרים" סביב המפה
+const HOW_SHOTS=["/landing/rsvp-v2-780.jpg","/landing/seating-v2-1440.jpg","/landing/invite-v2.jpg"];
+const LP_PRO_CSS=`
+  .lp{--pro-rose:#D63F7B;--pro-rose-h:#BF3069;--pro-ink:#2B1D3F;--pro-line:#E4D8EE;--pro-ease:cubic-bezier(0.23,1,0.32,1)}
+  /* כפתורים */
+  .lp .lp-btn{border-radius:14px!important;box-shadow:none!important;background-image:none;transition:background-color 180ms ease,border-color 180ms ease,color 180ms ease,transform 140ms var(--pro-ease)!important;letter-spacing:.005em}
+  .lp .lp-btn:hover{transform:none!important}
+  .lp .lp-btn:active{transform:scale(.97)!important}
+  .lp .lp-btn .lp-go{width:28px;height:28px;border-radius:9px;transition:transform 200ms var(--pro-ease)}
+  @media(hover:hover) and (pointer:fine){.lp .lp-btn:hover .lp-go{transform:translateX(-3px)!important}}
+  .lp .lp-primary{background:var(--pro-rose)!important;color:#fff!important}
+  .lp .lp-primary .lp-go{background:rgba(255,255,255,.22)!important}
+  @media(hover:hover) and (pointer:fine){.lp .lp-primary:hover{background:var(--pro-rose-h)!important}}
+  .lp .lp-ghost,.lp .lp-hero7 .lp-btn.lp-ghost,.lp .lp-nav2:not(.is-scrolled) .lp-ghost{background:#fff!important;color:var(--pro-ink)!important;border:1.5px solid #CDBEDD!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  @media(hover:hover) and (pointer:fine){.lp .lp-ghost:hover{border-color:var(--pro-ink)!important}}
+  .lp .lp-navcta{background:var(--pro-ink)!important;color:#fff!important}
+  @media(hover:hover) and (pointer:fine){.lp .lp-navcta:hover{background:#46306A!important}}
+  .lp .lp-white{background:#fff!important;color:var(--pro-ink)!important}
+  .lp .lp-white .lp-go{background:#F3ECF8!important}
+  .lp .lp-glass-btn{background:transparent!important;border:1.5px solid rgba(255,255,255,.7)!important;color:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  @media(hover:hover) and (pointer:fine){.lp .lp-glass-btn:hover{background:rgba(255,255,255,.12)!important}}
+  .lp .lp-btn:focus-visible{outline:3px solid #9B6BFF!important;outline-offset:3px}
+  .lp .lp-sticky .lp-btn{box-shadow:0 -1px 0 var(--pro-line)!important}
+  /* טקסט בצבע מדורג → צבע אחיד */
+  .lp .lp-vr-hall-mid b,.lp .lp-vr-price b{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:var(--pro-rose)!important}
+  .lp .lp-fa-rep{background:var(--pro-ink)!important}
+  /* צללים רכים → קו דק */
+  .lp .lp-vr-hall,.lp .lp-vr-price,.lp .lp-devstrip,.lp .lp-fa-map{box-shadow:none!important;border:1px solid var(--pro-line)!important}
+  .lp .lp-pk-t{box-shadow:inset 0 0 0 1px var(--pro-line)!important}
+  .lp .lp-fa-bub,.lp .lp-fa-chip,.lp .lp-fa-wa,.lp .lp-fa-sc,.lp .lp-fa-rows span,.lp .lp-fa-sheet{box-shadow:none!important}
+  /* סיור במערכת: מספר ושם במקום אימוג'י בריבוע צבעוני */
+  .lp .lp-pk-face{justify-content:flex-end;align-items:flex-start;text-align:right;padding:20px}
+  .lp .lp-pk-face em{font:600 13px/1 'Fredoka','Heebo',sans-serif;font-style:normal;color:#8A7FA0;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+  .lp .lp-pk-face b{font-size:17px}
+  @media(max-width:700px){.lp .lp-pk-face{align-items:center;justify-content:flex-start;padding:0 18px;gap:14px}}
+  /* מחירים: החבילה המומלצת בצבע כהה אחיד, בלי מסגרת מסתובבת */
+  .lp .lp-glow{padding:0!important;box-shadow:none!important;border-radius:18px;overflow:hidden}
+  .lp .lp-glow::before{display:none!important}
+  .lp .lp-glow .lp-pcard{background:var(--pro-ink)!important;border-radius:18px!important;box-shadow:inset 0 5px 0 var(--pro-rose)!important}
+  /* נקודות אמון: עמודות עם קו עליון בצבע, בלי כרטיס ובלי אייקון בעיגול */
+  .lp .lp-trust{border-top:3px solid var(--c);padding:18px 2px 4px}
+  /* פס הצטרפות לספקים: לבן עם קו, בלי מעבר צבע ואימוג'י */
+  .lp .lp-join{background:#fff!important;border:1px solid var(--pro-line)!important;box-shadow:none!important;color:var(--pro-ink)!important}
+  .lp .lp-join::before,.lp .lp-join::after{display:none!important}
+  .lp .lp-join-txt b{color:var(--pro-ink)!important}
+  .lp .lp-join-txt span{color:#5F5675!important}
+  .lp .lp-join-btn{background:var(--pro-ink)!important;color:#fff!important;border:none!important;border-radius:14px!important;box-shadow:none!important}
+  @media(hover:hover) and (pointer:fine){.lp .lp-join-btn:hover{background:#46306A!important}}
+  /* מהרשימה לאולם: שלושה שלבים לרוחב, מספרים על קו מקווקו, ומסך אמיתי מתחת לכל שלב */
+  .lp .lp-st3{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto auto 1fr;gap:0 44px}
+  .lp .lp-st3-step{display:grid;grid-row:span 4;grid-template-rows:subgrid;min-width:0}
+  .lp .lp-st3-top{position:relative;height:56px;margin-bottom:22px}
+  .lp .lp-st3-step:not(:last-child) .lp-st3-top::after{content:"";position:absolute;top:27px;right:74px;left:-26px;height:2px;background:repeating-linear-gradient(to left,#C9B8DB 0 8px,transparent 8px 15px)}
+  .lp .lp-st3-n{width:56px;height:56px;border-radius:50%;background:var(--pro-ink);color:#fff;display:grid;place-items:center;font:600 23px/1 'Fredoka','Heebo',sans-serif}
+  .lp .lp-st3-step h3{font:800 clamp(22px,2vw,27px)/1.2 'Fredoka','Heebo',sans-serif;color:var(--pro-ink);margin:0 0 10px}
+  .lp .lp-st3-step p{font-size:16.5px;line-height:1.65;color:#3E3555;margin:0}
+  .lp .lp-st3-shot{position:relative;margin:26px 0 0;height:330px;border-radius:18px;overflow:hidden;border:1px solid var(--pro-line);background:#F3EAF8;display:flex;justify-content:center;align-items:flex-end;padding:30px 22px 0}
+  .lp .lp-st3-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top;border:7px solid #1C1430;border-bottom:0;background:#fff}
+  .lp .lp-st3-shot.k-phone img{width:215px;border-radius:30px 30px 0 0}
+  .lp .lp-st3-shot.k-laptop img{border-radius:14px 14px 0 0;object-position:38% top}
+  .lp .lp-st3-shot figcaption{position:absolute;bottom:14px;right:14px;left:auto;max-width:calc(100% - 28px);background:#fff;border:1px solid var(--pro-line);border-radius:10px;padding:7px 12px;font-size:13.5px;font-weight:700;color:var(--pro-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  @media(max-width:900px){
+    .lp .lp-st3{grid-template-columns:1fr;grid-template-rows:none;gap:48px}
+    .lp .lp-st3-step{display:block;grid-row:auto}
+    .lp .lp-st3-top{height:48px;margin-bottom:14px}
+    .lp .lp-st3-step .lp-st3-top::after{display:none}
+    .lp .lp-st3-n{width:48px;height:48px;font-size:20px}
+    .lp .lp-st3-shot{height:300px;margin-top:20px}
+  }
+  /* ─── רקע אחד רציף לכל הדף (כמו משטח אחד): כתמי צבע רכים וקבועים מאחורי הכל, והמקטעים שקופים ─── */
+  .lp{background:#FFF9FC!important;isolation:isolate}
+  .lp-bd{position:fixed;inset:0;z-index:-1;pointer-events:none}
+  .lp-bd svg{display:block;width:100%;height:100%}
+  /* ─── זכוכית: כרטיסים לבנים שקופים עם טשטוש, קו בהיר וצל סגלגל רך ─── */
+  .lp{--glass:rgba(255,255,255,.7);--glass-line:rgba(155,107,255,.18);--glass-shadow:0 18px 44px -26px rgba(91,60,140,.32),inset 0 1px 0 rgba(255,255,255,.9)}
+  .lp .lp-fa-card,.lp .lp-vr-hall,.lp .lp-vr-price,.lp .lp-join,.lp #pricing .lp-pwrap:not(.lp-glow) .lp-pcard,.lp .lp-st3-shot,.lp .lp-trust{
+    background:var(--glass)!important;border:1px solid var(--glass-line)!important;box-shadow:var(--glass-shadow)!important;-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%)}
+  .lp .lp-fa-card{border-radius:20px!important}
+  .lp .lp-trust{border-radius:18px;border-top:3px solid var(--c)!important;padding:18px 18px 16px!important}
+  .lp #pricing .lp-pwrap:not(.lp-glow) .lp-pcard{border-radius:20px!important}
+  .lp .lp-glow,.lp .lp-glow .lp-pcard{border-radius:20px!important}
+  .lp .lp-glow{box-shadow:0 30px 60px -30px rgba(43,29,63,.55)!important}
+  /* שאלות נפוצות: שורות זכוכית לבנות עם + עגול */
+  .lp #faq .lp-faq{background:var(--glass)!important;border:1px solid var(--glass-line)!important;border-radius:16px!important;box-shadow:0 10px 26px -22px rgba(91,60,140,.4)!important;margin-bottom:10px;padding-inline:18px!important}
+  .lp #faq .lp-faq:first-of-type{border-top:1px solid var(--glass-line)!important}
+  .lp #faq .lp-faq-ic{width:30px;height:30px;border-radius:50%;background:#F3ECFF;color:#7C4DDB;display:inline-grid;place-items:center}
+
+  /* ─── מבט מבפנים: כפתורי זכוכית + חלון אתר עם זרקור ─── */
+  .lp .lp-sc{display:grid;grid-template-columns:300px minmax(0,1fr);gap:26px;align-items:start}
+  .lp .lp-sc-tabs{display:grid;gap:12px}
+  .lp .lp-sc-tab{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:78px;padding:14px 16px;border-radius:18px;text-align:right;cursor:pointer;font-family:inherit;color:var(--pro-ink);
+    background:rgba(255,255,255,.6);border:1.5px solid rgba(155,107,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);overflow:hidden;
+    transition:border-color 200ms ease,box-shadow 250ms ease,background-color 200ms ease}
+  @media(hover:hover) and (pointer:fine){.lp .lp-sc-tab:not(.on):hover{background:rgba(255,255,255,.82);border-color:rgba(155,107,255,.32)}}
+  .lp .lp-sc-tab.on{background:#fff;border:2px solid #9B6BFF;box-shadow:0 12px 30px -12px rgba(155,107,255,.38),0 0 0 4px rgba(155,107,255,.12)}
+  .lp .lp-sc-tab:focus-visible{outline:3px solid #9B6BFF;outline-offset:3px}
+  .lp .lp-sc-ic{flex-shrink:0;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:#F4EEFF;border:1px solid #E7DBFF;transition:background-color 200ms ease}
+  .lp .lp-sc-tab.on .lp-sc-ic{background:linear-gradient(140deg,#9B6BFF,#F0609E);border-color:transparent}
+  .lp .lp-sc-tx{min-width:0}
+  .lp .lp-sc-tx b{display:block;font:700 17px/1.25 'Fredoka','Heebo',sans-serif}
+  .lp .lp-sc-tx small{display:block;margin-top:3px;font-size:13.5px;line-height:1.45;color:#5F5675}
+  .lp .lp-sc-prog{position:absolute;inset:auto 0 0 0;height:3px;background:linear-gradient(90deg,#F0609E,#9B6BFF);transform-origin:right;animation:lpScProg 4800ms linear both}
+  @keyframes lpScProg{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .lp .lp-sc-win{border-radius:20px;overflow:hidden;background:rgba(255,255,255,.75);border:1px solid rgba(155,107,255,.2);box-shadow:0 40px 80px -40px rgba(60,35,110,.45),inset 0 1px 0 #fff;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  .lp .lp-sc-top{display:flex;align-items:center;gap:12px;height:40px;padding:0 16px;border-bottom:1px solid rgba(155,107,255,.14);direction:ltr}
+  .lp .lp-sc-dots{display:flex;gap:6px}.lp .lp-sc-dots i{width:10px;height:10px;border-radius:50%;background:#E4DAF0}
+  .lp .lp-sc-url{flex:1;max-width:360px;margin:0 auto;height:24px;border-radius:12px;background:#F5F0FA;font:600 12px/24px 'Heebo',sans-serif;color:#7A6F8C;text-align:center}
+  .lp .lp-sc-view{position:relative;aspect-ratio:16/10;overflow:hidden;background:#fff}
+  .lp .lp-sc-view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity 450ms ease-out}
+  .lp .lp-sc-view img.on{opacity:1}
+  .lp .lp-sc-ring{position:absolute;border:2px solid #9B6BFF;border-radius:14px;box-shadow:0 0 0 4px rgba(155,107,255,.16),0 0 0 2000px rgba(43,29,63,.16);pointer-events:none;transition:left 520ms var(--pro-ease),top 520ms var(--pro-ease),width 520ms var(--pro-ease),height 520ms var(--pro-ease)}
+  .lp .lp-sc-tip{position:absolute;transform:translateX(-50%);max-width:min(300px,70%);background:rgba(255,255,255,.94);border:1px solid rgba(155,107,255,.2);border-radius:14px;padding:10px 14px;box-shadow:0 16px 34px -16px rgba(60,35,110,.45);font-size:13px;line-height:1.5;color:#4A3D60;text-align:right;animation:lpScTip 380ms var(--pro-ease) 260ms both}
+  .lp .lp-sc-tip b{display:block;font:700 14.5px/1.3 'Fredoka','Heebo',sans-serif;color:var(--pro-ink);margin-bottom:2px}
+  .lp .lp-sc-tip.up{transform:translate(-50%,-100%)}
+  @keyframes lpScTip{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+  @media(max-width:900px){
+    .lp .lp-sc{grid-template-columns:1fr;gap:16px}
+    .lp .lp-sc-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .lp .lp-sc-tab{min-height:0;padding:10px 12px;gap:10px;border-radius:14px}
+    .lp .lp-sc-ic{width:36px;height:36px;border-radius:11px}
+    .lp .lp-sc-tx b{font-size:14.5px}.lp .lp-sc-tx small{display:none}
+    .lp .lp-sc-top{height:30px}.lp .lp-sc-dots i{width:8px;height:8px}.lp .lp-sc-url{height:18px;line-height:18px;font-size:10.5px}
+    .lp .lp-sc-tip{font-size:11.5px;padding:7px 10px;max-width:72%}.lp .lp-sc-tip b{font-size:12.5px}
+  }
+
+  /* ─── מכשירים (טלפון/מחשב נייד) עם צילום מסך מלא, בלי חיתוך ─── */
+  .lp .lp-dev{position:relative;margin:0}
+  .lp .lp-dev-scr{display:block;overflow:hidden;background:#fff}
+  .lp .lp-dev-scr img{display:block;width:100%;height:auto}
+  .lp .lp-dev-phone{width:230px;flex-shrink:0;z-index:2}
+  .lp .lp-dev-phone .lp-dev-scr{border:9px solid #1C1430;border-radius:38px;box-shadow:0 40px 70px -34px rgba(43,29,63,.6)}
+  .lp .lp-dev-laptop{z-index:1}
+  .lp .lp-dev-laptop .lp-dev-scr{border:10px solid #1C1430;border-bottom-width:14px;border-radius:16px 16px 6px 6px;box-shadow:0 40px 80px -40px rgba(43,29,63,.55)}
+  .lp .lp-dev-base{display:block;height:13px;margin:0 -7%;background:linear-gradient(180deg,#EEEAF4,#CFC6DC);border-radius:0 0 18px 18px;box-shadow:0 16px 26px -16px rgba(43,29,63,.5)}
+  .lp .lp-dev-n{position:absolute;top:-16px;right:-12px;z-index:3;width:46px;height:46px;border-radius:50%;background:var(--pro-ink);color:#fff;display:grid;place-items:center;font:600 20px/1 'Fredoka','Heebo',sans-serif;border:3px solid #fff;box-shadow:0 10px 22px -8px rgba(43,29,63,.5)}
+  .lp .lp-dev figcaption{position:absolute;z-index:3;bottom:-20px;left:50%;transform:translateX(-50%);white-space:nowrap;background:rgba(255,255,255,.95);border:1px solid rgba(155,107,255,.22);border-radius:12px;padding:8px 14px;font-size:13.5px;font-weight:700;color:var(--pro-ink);box-shadow:0 14px 30px -16px rgba(60,35,110,.45)}
+  /* 3 השלבים: במה אחת לשלושת המכשירים */
+  .lp .lp-stage{position:relative;display:flex;justify-content:center;align-items:flex-end;margin-top:46px;padding:24px 0 44px}
+  .lp .lp-stage::before{content:"";position:absolute;bottom:6px;right:4%;left:4%;height:90px;border-radius:50%;background:radial-gradient(closest-side,rgba(155,107,255,.24),rgba(240,96,158,.08) 60%,transparent);pointer-events:none}
+  .lp .lp-stage{gap:clamp(28px,4vw,64px)}
+  .lp .lp-stage .lp-dev-laptop{width:min(600px,50%);margin:0}
+  .lp .lp-stage .lp-dev-phone{width:210px}
+  @media(max-width:900px){.lp .lp-stage{gap:40px 8%}.lp .lp-stage .lp-dev-laptop{width:100%}.lp .lp-stage .lp-dev-phone{width:42%}}
+  .lp .lp-stage .lp-dev-laptop .lp-dev-n{right:auto;left:50%;transform:translateX(-50%);top:-22px}
+  .lp-motion .lp .lp-stage[data-reveal],.lp-motion.lp .lp-stage[data-reveal]{transform:none}
+  .lp.lp-motion .lp-stage .lp-dev{opacity:0;transform:translateY(46px);transition:opacity 700ms ease-out,transform 900ms var(--pro-ease)}
+  .lp.lp-motion .lp-stage.in .lp-dev{opacity:1;transform:none}
+  .lp.lp-motion .lp-stage .lp-stage-2{transition-delay:120ms}.lp.lp-motion .lp-stage .lp-stage-3{transition-delay:240ms}
+  @media(max-width:900px){
+    .lp .lp-stage{flex-wrap:wrap;gap:40px 5%;margin-top:30px}
+    .lp .lp-stage .lp-dev-laptop{order:-1;width:100%;margin:0}
+    .lp .lp-stage .lp-dev-phone{width:44%}
+    .lp .lp-dev-phone .lp-dev-scr{border-width:6px;border-radius:26px}
+    .lp .lp-dev figcaption{font-size:11.5px;padding:6px 10px;white-space:normal;width:max-content;max-width:110%;text-align:center}
+    .lp .lp-dev-n{width:38px;height:38px;font-size:17px}
+  }
+  /* ─── האירוע שלכם. שלב אחרי שלב ─── */
+  .lp .lp-ej-head{text-align:center;max-width:760px;margin:0 auto 30px}
+  .lp .lp-ej-head .lp-sec-sub{margin-inline:auto}
+  .lp .lp-ej-kinds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+  .lp .lp-ej-kind{cursor:pointer;font-family:inherit;text-align:right;padding:16px 18px;border-radius:18px;color:var(--pro-ink);background:rgba(255,255,255,.6);border:1.5px solid rgba(155,107,255,.16);box-shadow:inset 0 1px 0 #fff;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:border-color 200ms ease,box-shadow 250ms ease,background-color 200ms ease}
+  .lp .lp-ej-kind b{display:block;font:700 18px/1.25 'Fredoka','Heebo',sans-serif}
+  .lp .lp-ej-kind small{display:block;margin-top:3px;font-size:13.5px;color:#5F5675}
+  .lp .lp-ej-kind.on{background:#fff;border:2px solid #9B6BFF;box-shadow:0 12px 30px -12px rgba(155,107,255,.38),0 0 0 4px rgba(155,107,255,.12)}
+  @media(hover:hover) and (pointer:fine){.lp .lp-ej-kind:not(.on):hover{background:rgba(255,255,255,.85)}}
+  .lp .lp-ej-panel{border-radius:26px;padding:34px 26px 30px;background:linear-gradient(160deg,rgba(255,244,250,.82),rgba(246,239,255,.82));border:1px solid rgba(155,107,255,.18);box-shadow:0 30px 60px -36px rgba(60,35,110,.45),inset 0 1px 0 #fff;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  .lp .lp-ej-line{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px 10px;position:relative}
+  .lp .lp-ej-line::before{content:"";position:absolute;top:68px;right:8%;left:8%;height:2px;background:repeating-linear-gradient(to left,#C9B8DB 0 7px,transparent 7px 13px)}
+  .lp .lp-ej-step{grid-row:1;min-width:0}
+  .lp .lp-ej-step button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;text-align:center;border-radius:14px;padding:0 2px 4px}
+  .lp .lp-ej-step button:focus-visible{outline:3px solid #9B6BFF;outline-offset:3px}
+  .lp .lp-ej-when{height:28px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;background:#fff;border:1px solid rgba(155,107,255,.2);font:700 13px 'Fredoka','Heebo',sans-serif;color:#5F5675;white-space:nowrap;transition:background-color 200ms ease,color 200ms ease}
+  .lp .lp-ej-step.on .lp-ej-when{background:var(--pro-ink);color:#fff;border-color:var(--pro-ink)}
+  .lp .lp-ej-ic{position:relative;z-index:1;width:56px;height:56px;border-radius:18px;background:#fff;border:1.5px solid #E2D4FA;display:grid;place-items:center;transition:transform 300ms var(--pro-ease),box-shadow 300ms ease,background-color 200ms ease}
+  .lp .lp-ej-step.done .lp-ej-ic{border-color:#C7AEF5}
+  .lp .lp-ej-step.on .lp-ej-ic{background:linear-gradient(140deg,#9B6BFF,#F0609E);border-color:transparent;box-shadow:0 14px 26px -10px rgba(155,107,255,.6);transform:translateY(-3px)}
+  .lp .lp-ej-t{font:700 15px/1.3 'Fredoka','Heebo',sans-serif;color:var(--pro-ink)}
+  .lp .lp-ej-card-slot{grid-row:2;display:flex;justify-content:center;min-height:118px}
+  .lp .lp-ej-card{width:100%;max-width:330px;align-self:flex-start;background:#fff;border:1px solid rgba(155,107,255,.2);border-radius:16px;padding:14px 16px;box-shadow:0 18px 40px -22px rgba(60,35,110,.45);text-align:right;animation:lpEjIn 380ms var(--pro-ease) both}
+  @keyframes lpEjIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .lp .lp-ej-card b{display:block;font:700 15.5px/1.35 'Fredoka','Heebo',sans-serif;color:var(--pro-ink)}
+  .lp .lp-ej-card small{display:block;margin-top:6px;font-size:13px;color:#5F5675}
+  .lp .lp-ej-card ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+  .lp .lp-ej-card li{display:flex;justify-content:space-between;align-items:center;background:#F8F4FD;border-radius:9px;padding:5px 10px;font-size:13px;font-weight:700;color:#3E3555}
+  .lp .lp-ej-bar{display:block;height:8px;border-radius:99px;background:#EFE8F6;overflow:hidden;margin-top:10px}
+  .lp .lp-ej-bar u{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2FB58E,#7FE0BD)}
+  .lp .lp-ej-q{display:inline-block;background:#F4EEFF;border-radius:12px 12px 12px 4px;padding:7px 11px;font-size:13px;font-weight:700;color:#4A3D60;margin-bottom:8px}
+  .lp .lp-ej-wa{background:#E9F9EF;border:1px solid #CFEFDB;border-radius:14px 14px 4px 14px;padding:9px 12px;font-size:13.5px;line-height:1.5;color:#173B2A;font-weight:600}
+  .lp .lp-ej-wa em{display:block;text-align:left;font-style:normal;font-size:11px;color:#3D8F65;margin-top:2px}
+  .lp .lp-ej-foot{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:28px;font-size:14.5px;color:#5F5675}
+  @media(max-width:900px){
+    .lp .lp-ej-kinds{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .lp .lp-ej-kind{padding:12px 14px}.lp .lp-ej-kind b{font-size:16px}.lp .lp-ej-kind small{font-size:12.5px}
+    .lp .lp-ej-panel{padding:24px 0 22px;border-radius:22px}
+    .lp .lp-ej-line{grid-template-columns:repeat(6,140px);overflow-x:auto;padding:4px 16px 6px;scroll-snap-type:x proximity;scrollbar-width:none}
+    .lp .lp-ej-line::-webkit-scrollbar{display:none}
+    .lp .lp-ej-line::before{right:16px;left:auto;width:calc(6 * 150px - 90px)}
+    .lp .lp-ej-step{scroll-snap-align:center}
+  }
+  /* לשוניות עם תמונה */
+  .lp .lp-ej-kind{display:flex;align-items:center;gap:12px;padding:8px!important}
+  .lp .lp-ej-kph{flex-shrink:0;width:74px;height:74px;border-radius:13px;overflow:hidden;background:#EFE6F5}
+  .lp .lp-ej-kph img{width:100%;height:100%;object-fit:cover;display:block;transition:scale 400ms var(--pro-ease)}
+  @media(hover:hover) and (pointer:fine){.lp .lp-ej-kind:hover .lp-ej-kph img{scale:1.06}}
+  .lp .lp-ej-ktx{min-width:0;padding-inline-end:6px}
+  /* כרטיס השלב הפעיל: הסבר + איור */
+  .lp .lp-ej-detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:stretch;margin-top:26px;background:#fff;border:1px solid rgba(155,107,255,.18);border-radius:22px;padding:14px;box-shadow:0 22px 46px -28px rgba(60,35,110,.45);animation:lpEjIn 420ms var(--pro-ease) both}
+  .lp .lp-ej-dtx{padding:14px 12px 12px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+  .lp .lp-ej-dmeta{font:700 13px 'Fredoka','Heebo',sans-serif;color:#7C4DDB;background:#F4EEFF;border-radius:999px;padding:5px 12px}
+  .lp .lp-ej-dtx h3{font:800 clamp(22px,2.2vw,30px)/1.2 'Fredoka','Heebo',sans-serif;color:var(--pro-ink);margin:12px 0 8px}
+  .lp .lp-ej-dtx p{font-size:16.5px;line-height:1.7;color:#3E3555;margin:0 0 14px;max-width:44ch}
+  .lp .lp-ej-dchip{display:inline-flex;align-items:center;gap:8px;background:#EFFAF4;color:#17633F;border-radius:12px;padding:8px 12px;font-size:14px;font-weight:700}
+  .lp .lp-ej-art{min-height:230px;border-radius:16px;display:flex;align-items:center;justify-content:center;padding:18px;overflow:hidden}
+  .lp .lp-ej-art .lp-fa-wa{max-width:280px;font-size:13.5px}
+  .lp .lp-ej-art .lp-fa-sc{width:110px}
+  @media(max-width:900px){
+    .lp .lp-ej-kph{width:52px;height:52px;border-radius:11px}
+    .lp .lp-ej-kind{gap:9px;padding:6px!important}
+    .lp .lp-ej-kind small{display:none}
+    .lp .lp-ej-detail{grid-template-columns:1fr;margin:18px 14px 0;gap:12px;padding:10px}
+    .lp .lp-ej-art{min-height:180px;order:-1}
+    .lp .lp-ej-dtx{padding:4px 8px 10px}
+  }
+  @media(prefers-reduced-motion:reduce){.lp .lp-ej-card,.lp .lp-ej-detail{animation:none}.lp .lp-ej-ic{transition:none}}
+  /* בלי תנועה: מציגים את המצב הסופי של האיור (התשובה של ה-AI במקום נקודות ההקלדה) */
+  .lp:not(.lp-motion) .lp-ej-art .lp-fa-typing{display:none!important}
+  .lp:not(.lp-motion) .lp-ej-art .lp-fa-rep,.lp:not(.lp-motion) .lp-ej-art .lp-fa-bub,.lp:not(.lp-motion) .lp-ej-art .lp-fa-chip{opacity:1!important;transform:none!important;animation:none!important}
+  @media(prefers-reduced-motion:reduce){.lp .lp-ej-art .lp-fa-typing{display:none!important}.lp .lp-ej-art .lp-fa-rep,.lp .lp-ej-art .lp-fa-bub,.lp .lp-ej-art .lp-fa-chip{opacity:1!important;transform:none!important}}
+  /* ─── ספקים: טקסט ודוגמת מחיר, ורשת ישרה של סוגי ספקים ─── */
+  .lp .lp-vc{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:5vw;align-items:center}
+  .lp .lp-vc-txt .lp-vr-hall{max-width:460px;margin:22px 0 24px}
+  .lp .lp-vc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .lp .lp-vc-t{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:rgba(255,255,255,.75);border:1px solid rgba(155,107,255,.18);box-shadow:0 18px 40px -28px rgba(60,35,110,.45);transition:box-shadow 250ms ease,border-color 200ms ease}
+  .lp .lp-vc-t:focus-visible{outline:3px solid #9B6BFF;outline-offset:3px}
+  .lp .lp-vc-ph{display:block;aspect-ratio:1/.82;overflow:hidden;background:#EFE6F5}
+  .lp .lp-vc-ph img{width:100%;height:100%;object-fit:cover;display:block;transition:scale 500ms var(--pro-ease)}
+  @media(hover:hover) and (pointer:fine){.lp .lp-vc-t:hover{border-color:rgba(155,107,255,.4);box-shadow:0 24px 46px -26px rgba(60,35,110,.55)}.lp .lp-vc-t:hover img{scale:1.06}}
+  .lp .lp-vc-l{display:block;padding:11px 13px 13px;text-align:right}
+  .lp .lp-vc-l b{display:block;font:700 16px/1.25 'Fredoka','Heebo',sans-serif;color:var(--pro-ink)}
+  .lp .lp-vc-l small{display:block;margin-top:3px;font-size:13px;color:#5F5675}
+  @media(max-width:900px){.lp .lp-vc{grid-template-columns:1fr;gap:28px}.lp .lp-vc-grid{gap:10px}.lp .lp-vc-l{padding:8px 10px 10px}.lp .lp-vc-l b{font-size:14px}.lp .lp-vc-l small{font-size:11.5px}}
+  @media(max-width:520px){.lp .lp-vc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  /* ─── בכל מכשיר, מכל דפדפן ─── */
+  .lp .lp-anyd{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:5vw;align-items:center}
+  .lp .lp-anyd-list{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:12px}
+  .lp .lp-anyd-list li{display:flex;gap:10px;align-items:flex-start;font-size:17px;line-height:1.55;color:#3E3555}
+  .lp .lp-anyd-list svg{flex-shrink:0;margin-top:3px}
+  .lp .lp-anyd-cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .lp .lp-anyd-vis{position:relative;padding:34px 0 50px}
+  .lp .lp-anyd-vis .lp-dev-laptop{width:86%;margin-right:auto;margin-left:0}
+  .lp .lp-anyd-p1{position:absolute!important;right:0;bottom:6px;width:150px!important;z-index:3}
+  .lp .lp-anyd-p2{position:absolute!important;right:128px;bottom:-14px;width:128px!important;z-index:2}
+  .lp .lp-anyd-p1 .lp-dev-scr,.lp .lp-anyd-p2 .lp-dev-scr{border-width:7px;border-radius:28px}
+  .lp .lp-anyd-url{position:absolute;top:0;left:18%;background:rgba(255,255,255,.92);border:1px solid rgba(155,107,255,.22);border-radius:999px;padding:7px 16px;font:700 13.5px 'Heebo',sans-serif;color:#4A3D60;box-shadow:0 12px 26px -14px rgba(60,35,110,.45);direction:ltr}
+  .lp .lp-anyd-url::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#2FB58E;margin-right:8px;vertical-align:1px}
+  @media(max-width:900px){
+    .lp .lp-anyd{grid-template-columns:1fr;gap:28px}
+    .lp .lp-anyd-list li{font-size:16px}
+    .lp .lp-anyd-vis{padding:30px 0 40px}
+    .lp .lp-anyd-vis .lp-dev-laptop{width:92%}
+    .lp .lp-anyd-p1{width:96px!important}.lp .lp-anyd-p2{width:84px!important;right:80px}
+    .lp .lp-anyd-p1 .lp-dev-scr,.lp .lp-anyd-p2 .lp-dev-scr{border-width:5px;border-radius:18px}
+  }
+
+  /* ─── מפת האולם בסגנון האפליקציה ─── */
+  .lp .lp-hm{padding:0!important;overflow:hidden;border-radius:22px!important;background:rgba(255,255,255,.8)!important;border:1px solid rgba(155,107,255,.2)!important;box-shadow:0 30px 60px -34px rgba(60,35,110,.5),inset 0 1px 0 #fff!important;max-width:440px!important}
+  .lp .lp-hm svg{display:block;width:100%;height:auto;border-radius:0!important;background:none!important}
+  .lp .lp-hm-bar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid rgba(155,107,255,.14);text-align:right}
+  .lp .lp-hm-bar b{font:700 14px 'Fredoka','Heebo',sans-serif;color:var(--pro-ink);flex:1}
+  .lp .lp-hm-dots{display:flex;gap:5px;order:3}.lp .lp-hm-dots i{width:8px;height:8px;border-radius:50%;background:#E4DAF0}
+  .lp .lp-hm-chip{font:700 12px 'Heebo',sans-serif;color:#1F7A4D;background:#E8F8F0;border-radius:999px;padding:3px 10px}
+  .lp .lp-hm-leg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;padding:10px 12px;border-top:1px solid rgba(155,107,255,.12);font-size:12px;font-weight:700;color:#4A3D60}
+  .lp .lp-hm-leg span{display:inline-flex;align-items:center;gap:6px}.lp .lp-hm-leg i{width:9px;height:9px;border-radius:3px}
+  .lp .lp-hm-drag{opacity:0;transform:translate(31px,170px)}
+  .lp .lp-hm-new{opacity:1}
+  .lp.lp-motion .lp-hm-drag{animation:lpHmDrag 6.5s cubic-bezier(0.77,0,0.175,1) infinite}
+  .lp.lp-motion .lp-hm-new{animation:lpHmSeat 6.5s linear infinite}
+  @keyframes lpHmDrag{0%,10%{opacity:0;transform:translate(286px,48px)}16%{opacity:1;transform:translate(286px,48px)}56%{opacity:1;transform:translate(31px,170px)}62%,100%{opacity:0;transform:translate(31px,170px)}}
+  @keyframes lpHmSeat{0%,57%{opacity:0}61%,94%{opacity:1}100%{opacity:0}}
+  @media(prefers-reduced-motion:reduce){.lp .lp-hm-drag{animation:none!important;opacity:0}.lp .lp-hm-new{animation:none!important;opacity:1}.lp .lp-sc-prog,.lp .lp-sc-tip{animation:none!important}.lp .lp-sc-ring,.lp .lp-sc-view img{transition:none!important}}
+  /* המקטעים: בלי צבע משלהם ובלי קו ביניהם */
+  .lp .lp-sheet,.lp #features.lp-fa-sec,.lp #reviews,.lp section[aria-label="למה לסמוך עלינו"]{background:transparent!important}
+  .lp .lp-sheet+.lp-sheet{border-top:none!important}
+  .lp #reviews .lp-nums{border-top-color:rgba(155,107,255,.18)!important;border-bottom-color:rgba(155,107,255,.18)!important}
+  /* הפתיחה נמסה לתוך הרקע בתחתית, במקום קצה חד */
+  .lp .lp-hero7{background:transparent!important}
+  .lp .lp-hero7 .rl{background:transparent!important}
+  .lp .lp-hero7 .rl-l,.lp .lp-hero7 .rl::after{-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,#000 70%,transparent 100%)}
+  /* כרטיסים: לבן שקוף מעט עם קו סגלגל דק, כך שהרקע מבצבץ */
+  .lp .lp-fa-card,.lp .lp-vr-hall,.lp .lp-vr-price,.lp .lp-devstrip,.lp .lp-pk-t,.lp .lp-join,.lp .lp-fa-map,.lp #pricing .lp-pwrap:not(.lp-glow) .lp-pcard{background:rgba(255,255,255,.74)!important;border-color:rgba(155,107,255,.20)!important}
+  .lp .lp-st3-shot{background:rgba(255,255,255,.55);border-color:rgba(155,107,255,.20)}
+  .lp #faq .lp-faq{border-bottom-color:rgba(155,107,255,.18)!important}
+  .lp #faq .lp-faq:first-of-type{border-top-color:rgba(155,107,255,.18)!important}
+  /* התחתית: ממשיכה את אותו רקע */
+  .lp footer{background:rgba(255,255,255,.55)!important;border-top-color:rgba(155,107,255,.16)!important}
+  /* קישוט שהוסר: הכיתוב הענק בתחתית */
+  .lp-foot-mark{display:none!important}
+  @media(prefers-reduced-motion:reduce){.lp .lp-btn,.lp .lp-vr-t img{transition:none!important}}
+`;
+
 // אייקונים בקו דק (בסגנון אחיד במקום אימוג'י)
 const LP_ICONS={
   sheet:<><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M4 9h16M4 15h16M10 3v18"/></>,
@@ -1486,11 +1788,11 @@ function ProductTour(){
           style={{"--a":tone.a,"--b":tone.b,"--t":tone.t}}
           onClick={()=>{setAuto(false);setAct(k);}} onPointerEnter={e=>{if(e.pointerType==="mouse")setAct(k);}}>
           <span className="lp-pk-bar" aria-hidden="true"><u key={on?`on${act}`:"off"}/></span>
-          <span className="lp-pk-face" aria-hidden="true"><i>{TOUR_IC[x.id]}</i><b>{x.tab}</b></span>
+          <span className="lp-pk-face" aria-hidden="true"><em>{String(k+1).padStart(2,"0")}</em><b>{x.tab}</b></span>
           <span className="lp-pk-in">
             <span className="lp-pk-pic"><img sizes="(max-width:700px) 80vw, 380px" srcSet={tourSrcSet(x.id)} src={`/landing/tour/${x.id}-800.jpg`} alt={`צילום מסך: ${x.tab} ב-Sidor-IL`} width="1440" height="900" loading="lazy" decoding="async"/></span>
             <span className="lp-pk-txt">
-              <span className="lp-pk-tag"><span aria-hidden="true">{TOUR_IC[x.id]}</span>{x.tab}</span>
+              <span className="lp-pk-tag">{x.tab}</span>
               <span className="lp-pk-h">{x.t}</span>
               <span className="lp-pk-p">{x.d}</span>
             </span>
@@ -1502,11 +1804,11 @@ function ProductTour(){
     <div className="lp-devstrip">
       <div className="lp-devstrip-h">האירוע איתכם בכל מכשיר</div>
       <ul>
-        <li><i aria-hidden="true">📲</i><span><b>אפליקציה ישר מהאתר</b>בלי חנות אפליקציות, באייפון, באנדרואיד ובמחשב</span></li>
-        <li><i aria-hidden="true">🔄</i><span><b>הכל נשמר בענן</b>אותו אירוע, מעודכן, בכל מקום שתתחברו</span></li>
-        <li><i aria-hidden="true">👫</i><span><b>ניהול בשניים</b>משתפים את האירוע ועובדים עליו יחד</span></li>
+        <li><span><b>אפליקציה ישר מהאתר</b>בלי חנות אפליקציות, באייפון, באנדרואיד ובמחשב</span></li>
+        <li><span><b>הכל נשמר בענן</b>אותו אירוע, מעודכן, בכל מקום שתתחברו</span></li>
+        <li><span><b>ניהול בשניים</b>משתפים את האירוע ועובדים עליו יחד</span></li>
       </ul>
-      <InstallAppButton label="📲 הורדת האפליקציה" style={{background:"#2B1D3F",color:"#fff",border:"none",borderRadius:999,minHeight:48,padding:"0 22px",fontFamily:"'Fredoka','Heebo',sans-serif",fontSize:15,whiteSpace:"nowrap"}}/>
+      <InstallAppButton label="הורדת האפליקציה" style={{background:"#2B1D3F",color:"#fff",border:"none",borderRadius:999,minHeight:48,padding:"0 22px",fontFamily:"'Fredoka','Heebo',sans-serif",fontSize:15,whiteSpace:"nowrap"}}/>
     </div>
   </div>);
 }
@@ -1571,10 +1873,10 @@ function VendorRing({onOpen,cta}){
         <h2 className="lp-h2">כמה שילמו זוגות אחרים?</h2>
         <p>מחירי מנות באולמות, ומחירים והמלצות על צלמים, תקליטנים, פרחים ועוד. משווים לפני שסוגרים.</p>
         <div className="lp-vr-hall" aria-label="דוגמה: מחיר מנה באולם">
-          <div className="lp-vr-hall-top"><span>🏛️ מחיר מנה באולם</span><small>דוגמה להמחשה</small></div>
+          <div className="lp-vr-hall-top"><span>מחיר מנה באולם</span><small>דוגמה להמחשה</small></div>
           <div className="lp-vr-hall-mid"><b className="lp-num">₪298</b><span>המחיר המקובל<small>טווח ₪265–345 · 4 דיווחים</small></span></div>
           <div className="lp-vr-days"><span>א׳–ד׳ <b>₪265</b></span><span>חמישי <b>₪285</b></span><span>שישי <b>₪345</b></span></div>
-          <div className="lp-vr-tip">💡 ההצעה שלכם גבוהה ב-14% מהמקובל? בדקו אם יום אחר זול יותר.</div>
+          <div className="lp-vr-tip">ההצעה שלכם גבוהה ב-14% מהמקובל? בדקו אם יום אחר זול יותר.</div>
         </div>
         <button onClick={onOpen} className="lp-btn lp-primary" style={{padding:"15px 32px",fontSize:16}}>{cta}</button>
       </div>
@@ -1667,6 +1969,259 @@ const FA_CSS=`
     .lp-fa-map{padding:8px;border-radius:26px}
   }
 `;
+// ─── רקע מצויר לכל דף הבית: "מסדרון" של לוחות זכוכית בצבעי המותג שמתכנסים לאמצע,
+// ועל הרצפה קווי מתאר עדינים של שולחנות עגולים — כמו להיכנס לאולם. קבוע מאחורי הכל, לא זז בגלילה ───
+const BD_L=[
+  [[[0,70],[360,290],[500,560],[0,640]],"bdA",.55],
+  [[[0,250],[270,390],[410,585],[0,720]],"bdB",.5],
+  [[[140,150],[450,345],[590,565],[330,600]],"bdC",.38],
+  [[[0,470],[300,470],[640,585],[0,800]],"bdD",.32],
+];
+const BD_T=[{y:812,rx:92,ry:23,xs:[150,420,1180,1450]},{y:700,rx:58,ry:14,xs:[290,500,1100,1310]},{y:632,rx:36,ry:9,xs:[425,570,1030,1175]}];
+function LpBackdrop(){
+  const poly=(pts,f,o,k)=><polygon key={k} points={pts.map(p=>p.join(",")).join(" ")} fill={`url(#${f})`} opacity={o} stroke="#fff" strokeOpacity=".75" strokeWidth="1.4"/>;
+  return(
+    <div className="lp-bd" aria-hidden="true">
+      <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="bdBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFFBFD"/><stop offset=".62" stopColor="#FCF7FF"/><stop offset="1" stopColor="#FFF7FA"/></linearGradient>
+          <linearGradient id="bdA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FFC6DC"/><stop offset="1" stopColor="#E3D3FF"/></linearGradient>
+          <linearGradient id="bdB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#D9C4FF"/><stop offset="1" stopColor="#FFDCEA"/></linearGradient>
+          <linearGradient id="bdC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FFE3D6"/><stop offset="1" stopColor="#F2E6FF"/></linearGradient>
+          <linearGradient id="bdD" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#EADCFF"/><stop offset="1" stopColor="#FFFFFF" stopOpacity="0"/></linearGradient>
+          <radialGradient id="bdGlow" cx=".5" cy=".62" r=".5"><stop offset="0" stopColor="#fff"/><stop offset="1" stopColor="#fff" stopOpacity="0"/></radialGradient>
+          <linearGradient id="bdFade" x1="0" x2="1"><stop offset="0" stopColor="#fff"/><stop offset=".3" stopColor="#fff" stopOpacity="0"/><stop offset=".7" stopColor="#fff" stopOpacity="0"/><stop offset="1" stopColor="#fff"/></linearGradient>
+          <mask id="bdMask"><rect width="1600" height="900" fill="url(#bdFade)"/></mask>
+        </defs>
+        <rect width="1600" height="900" fill="url(#bdBase)"/>
+        {BD_L.map(([p,f,o],k)=>poly(p,f,o,"l"+k))}
+        {BD_L.map(([p,f,o],k)=>poly(p.map(([x,y])=>[1600-x,y]),f,o,"r"+k))}
+        <g mask="url(#bdMask)">
+          {BD_T.map(r=>r.xs.map(x=>(
+            <g key={r.y+"-"+x} opacity=".55">
+              <ellipse cx={x} cy={r.y} rx={r.rx} ry={r.ry} fill="#fff" fillOpacity=".7" stroke="#C9B3F2" strokeOpacity=".55" strokeWidth="1.2"/>
+              {Array.from({length:10}).map((_,i)=>{const a=i/10*Math.PI*2;return <ellipse key={i} cx={(x+Math.cos(a)*(r.rx+r.rx*.22)).toFixed(1)} cy={(r.y+Math.sin(a)*(r.ry+r.ry*.22)).toFixed(1)} rx={(r.rx*.09).toFixed(1)} ry={(r.ry*.16).toFixed(1)} fill="#F4C2D8" fillOpacity=".7"/>;})}
+            </g>)))}
+        </g>
+        <rect width="1600" height="900" fill="url(#bdGlow)" opacity=".9"/>
+        <rect width="1600" height="900" fill="#fff" opacity=".18"/>
+      </svg>
+    </div>
+  );
+}
+
+// ─── מבט מבפנים: 4 כפתורי זכוכית, ולצידם חלון אתר עם המסך האמיתי וזרקור על החלק הרלוונטי ───
+const SC_ITEMS=[
+  {id:"home",ic:"users",t:"מבט על האירוע",d:"מוזמנים, מגיעים וממתינים, במבט אחד",r:[2,57,79,17]},
+  {id:"guests",ic:"check",t:"אישורי הגעה",d:"מי מגיע, מי לא, ומי עוד לא ענה",r:[3,22,77.5,14]},
+  {id:"seating",ic:"map",t:"מפת האולם",d:"גוררים אורחים לשולחנות, או סידור אוטומטי",r:[38,50,23,20]},
+  {id:"sms",ic:"msg",t:"הודעות SMS ו-WhatsApp",d:"כל אורח מקבל הזמנה עם קישור אישי",r:[10,52,25,47]},
+];
+function LpShowcase(){
+  const [i,setI]=useState(0);
+  const [auto,setAuto]=useState(()=>lpMotionOK());
+  const [hold,setHold]=useState(false),[seen,setSeen]=useState(false);
+  const ref=useRef(null);
+  useEffect(()=>{const el=ref.current;if(!el||!window.IntersectionObserver)return;const io=new IntersectionObserver(([e])=>setSeen(e.isIntersecting),{threshold:.35});io.observe(el);return()=>io.disconnect();},[]);
+  useEffect(()=>{if(!auto||hold||!seen)return;const t=setTimeout(()=>setI(v=>(v+1)%SC_ITEMS.length),4800);return()=>clearTimeout(t);},[auto,hold,seen,i]);
+  const x=SC_ITEMS[i],[rx,ry,rw,rh]=x.r,below=ry+rh<70;
+  const tipX=Math.min(80,Math.max(20,rx+rw/2));
+  return(
+    <div ref={ref} className="lp-sc" onPointerEnter={e=>{if(e.pointerType==="mouse")setHold(true);}} onPointerLeave={()=>setHold(false)}>
+      <div className="lp-sc-tabs" role="tablist" aria-label="מסכים במערכת">
+        {SC_ITEMS.map((s,k)=>(
+          <button key={s.id} type="button" role="tab" aria-selected={k===i} className={`lp-sc-tab${k===i?" on":""}`} onClick={()=>{setAuto(false);setI(k);}}>
+            <span className="lp-sc-ic"><LpIcon name={s.ic} color={k===i?"#fff":"#7C4DDB"} size={22}/></span>
+            <span className="lp-sc-tx"><b>{s.t}</b><small>{s.d}</small></span>
+            {k===i&&auto&&!hold&&<span className="lp-sc-prog" key={"p"+i} aria-hidden="true"/>}
+          </button>
+        ))}
+      </div>
+      <div className="lp-sc-win">
+        <div className="lp-sc-top" aria-hidden="true"><span className="lp-sc-dots"><i/><i/><i/></span><span className="lp-sc-url">sidoril.com</span></div>
+        <div className="lp-sc-view">
+          {SC_ITEMS.map((s,k)=>(
+            <img key={s.id} className={k===i?"on":undefined} src={`/landing/tour/${s.id}-1440.jpg`} srcSet={tourSrcSet(s.id)} sizes="(max-width:900px) 92vw, 820px" alt={k===i?`צילום מסך: ${s.t} ב-Sidor-IL`:""} width="1440" height="900" loading="lazy" decoding="async"/>
+          ))}
+          <span className="lp-sc-ring" aria-hidden="true" style={{left:rx+"%",top:ry+"%",width:rw+"%",height:rh+"%"}}/>
+          <span key={"t"+i} className={`lp-sc-tip${below?"":" up"}`} aria-hidden="true" style={{left:tipX+"%",top:(below?ry+rh+2.5:ry-2.5)+"%"}}><b>{x.t}</b>{x.d}</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ─── מפת אולם בסגנון האפליקציה: במה, רחבת פרקט, בר, שולחנות עם כיסאות בצבעי הקבוצות, ואורחת שנגררת לשולחן ───
+const HM_G=[["משפחת הכלה","#F0609E"],["משפחת החתן","#9B6BFF"],["חברים","#2FB58E"],["עבודה","#E8A93A"],["אבירים","#5AA9FF"]];
+function HallMapDemo(){
+  const round=(cx,cy,c,n,seated,drop)=>(
+    <g key={n}>
+      {Array.from({length:10}).map((_,k)=>{const a=k*36,rad=a*Math.PI/180,x=cx+33*Math.sin(rad),y=cy-33*Math.cos(rad);const on=k<seated;return(
+        <g key={k} transform={`translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${a})`}>
+          <rect x="-5.5" y="-4" width="11" height="8" rx="3" fill={on?c:"#EFE8F6"} stroke={on?"none":"#DCCFEA"} strokeDasharray={on?undefined:"2 1.5"}/>
+          {drop&&k===seated&&<rect className="lp-hm-new" x="-5.5" y="-4" width="11" height="8" rx="3" fill={c}/>}
+        </g>);})}
+      <circle cx={cx} cy={cy} r="22" fill="#fff" stroke={c} strokeWidth="2"/>
+      <text x={cx} y={cy+1} textAnchor="middle" fontSize="13" fontWeight="800" fill="#2B1D3F" fontFamily="Fredoka,Heebo,sans-serif">{n}</text>
+      <text x={cx} y={cy+11} textAnchor="middle" fontSize="7.5" fontWeight="700" fill="#6B5F80" fontFamily="Heebo,sans-serif">{seated}/10</text>
+    </g>
+  );
+  return(
+    <div className="lp-fa-map lp-hm">
+      <div className="lp-hm-bar"><span className="lp-hm-dots" aria-hidden="true"><i/><i/><i/></span><b>מפת האולם</b><span className="lp-hm-chip">142/180 הושבו</span></div>
+      <svg viewBox="0 0 360 250" role="img" aria-label="מפת אולם לדוגמה: במה, רחבה, בר ושולחנות עם אורחים לפי קבוצות">
+        <defs>
+          <pattern id="hmDots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1" fill="#E6DAF2"/></pattern>
+          <pattern id="hmParq" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#FBF1DE"/><rect width="6" height="12" fill="#F5E3C0"/></pattern>
+          <linearGradient id="hmStage" x1="0" x2="1"><stop offset="0" stopColor="#FFD3E6"/><stop offset="1" stopColor="#E4D4FF"/></linearGradient>
+        </defs>
+        <rect width="360" height="250" fill="#FCFAFF"/><rect width="360" height="250" fill="url(#hmDots)"/>
+        <rect x="120" y="10" width="120" height="24" rx="12" fill="url(#hmStage)"/>
+        <text x="180" y="26" textAnchor="middle" fontSize="10" fontWeight="800" fill="#7A2B5A" fontFamily="Heebo,sans-serif">במה</text>
+        <rect x="300" y="12" width="46" height="20" rx="10" fill="#fff" stroke="#E2D6EE"/>
+        <text x="323" y="25.5" textAnchor="middle" fontSize="9" fontWeight="800" fill="#4A3D60" fontFamily="Heebo,sans-serif">בר</text>
+        <rect x="135" y="50" width="90" height="92" rx="12" fill="url(#hmParq)" stroke="#E9C98C"/>
+        <text x="180" y="99" textAnchor="middle" fontSize="10" fontWeight="800" fill="#9A6E1C" fontFamily="Heebo,sans-serif">רחבה</text>
+        {round(62,72,HM_G[0][1],"1",10)}{round(62,180,HM_G[1][1],"2",8,true)}{round(298,90,HM_G[2][1],"3",7)}{round(298,190,HM_G[3][1],"4",9)}
+        <g>
+          {Array.from({length:12}).map((_,k)=>{const top=k<6,x=128+(k%6)*21,y=top?160:212,on=k<10;return <rect key={k} x={x} y={y} width="13" height="8" rx="3" fill={on?HM_G[4][1]:"#EFE8F6"} stroke={on?"none":"#DCCFEA"} strokeDasharray={on?undefined:"2 1.5"}/>;})}
+          <rect x="120" y="171" width="122" height="38" rx="10" fill="#fff" stroke={HM_G[4][1]} strokeWidth="2"/>
+          <text x="181" y="186" textAnchor="middle" fontSize="11" fontWeight="800" fill="#2B1D3F" fontFamily="Fredoka,Heebo,sans-serif">5</text>
+          <text x="181" y="199" textAnchor="middle" fontSize="7.5" fontWeight="700" fill="#6B5F80" fontFamily="Heebo,sans-serif">שולחן אבירים · 10/12</text>
+        </g>
+        <rect x="152" y="232" width="56" height="14" rx="7" fill="#fff" stroke="#E2D6EE"/>
+        <text x="180" y="242" textAnchor="middle" fontSize="8" fontWeight="700" fill="#6B5F80" fontFamily="Heebo,sans-serif">כניסה</text>
+        <g className="lp-hm-drag" aria-hidden="true">
+          <circle r="9" fill="#9B6BFF" stroke="#fff" strokeWidth="2"/>
+          <text y="3.4" textAnchor="middle" fontSize="9" fontWeight="800" fill="#fff" fontFamily="Heebo,sans-serif">ד</text>
+          <rect x="12" y="-7" width="46" height="14" rx="7" fill="#2B1D3F"/>
+          <text x="35" y="2.6" textAnchor="middle" fontSize="7.5" fontWeight="700" fill="#fff" fontFamily="Heebo,sans-serif">דנה כהן</text>
+        </g>
+      </svg>
+      <div className="lp-hm-leg">{HM_G.map(([l,c])=><span key={l}><i style={{background:c}}/>{l}</span>)}</div>
+    </div>
+  );
+}
+
+// ─── "האירוע שלכם. שלב אחרי שלב.": לשוניות עם תמונה לכל סוג אירוע, ציר זמן,
+// ומתחתיו כרטיס גדול לשלב הפעיל: הסבר בצד אחד, ואיור חי מהמערכת בצד השני (כמו כרטיסי היכולות הקודמים) ───
+const EJ_KINDS=[
+  {k:"wedding",l:"חתונה",s:"צד חתן, צד כלה, חברים והורים",n:214,img:"/img/u/1775476793931-cb484f197760_700.webp",when:["3 חודשים לפני","חודשיים לפני","חודש לפני","שבועיים לפני","יום לפני","ביום האירוע"]},
+  {k:"bar",l:"בר/בת מצווה",s:"משפחה, חברים ושולחן ילדים",n:160,img:"/img/u/1792587545791-dbff25ac7905_700.webp",when:["חודשיים לפני","6 שבועות לפני","חודש לפני","שבועיים לפני","יום לפני","ביום האירוע"]},
+  {k:"brit",l:"ברית",s:"הושבה מהירה, גם תוך כמה ימים",n:60,img:"/img/u/1510154221590-ff63e90a136f_700.webp",when:["6 ימים לפני","5 ימים לפני","4 ימים לפני","יומיים לפני","יום לפני","ביום הברית"]},
+  {k:"biz",l:"אירוע חברה",s:"מחלקות, VIP ולקוחות",n:120,img:"/img/u/1511578314322-379afb476865_700.webp",when:["חודש לפני","3 שבועות לפני","שבועיים לפני","שבוע לפני","יום לפני","ביום האירוע"]},
+];
+const EJ_STEPS=[
+  {ic:"sheet",t:"מייבאים מוזמנים",d:"מעלים את קובץ המוזמנים שכבר יש לכם, וכל האורחים נכנסים לרשימה, כל אחד עם הקבוצה שלו.",bg:"linear-gradient(150deg,#F6EEFF,#FFE8F2)",
+    art:()=>(<div className="lp-fa-xl"><div className="lp-fa-sheet"><i/><i/><i/><i/></div><div className="lp-fa-rows">{["דנה כהן","יוסי לוי","משפחת אברהם"].map((n,i)=><span key={n} style={{"--d":`${(.3+i*.45).toFixed(2)}s`}}>{n}</span>)}</div></div>),
+    card:n=>`${n} מוזמנים נכנסו מהאקסל`},
+  {ic:"mail",t:"שולחים הזמנה דיגיטלית",d:"כל אורח מקבל הזמנה דיגיטלית עם קישור אישי, בוואטסאפ או ב-SMS, ומאשר הגעה בלחיצה.",bg:"linear-gradient(140deg,#FFE8F1,#F3E6FF)",
+    art:()=>(<div className="lp-fa-wa"><b style={{color:"#167A3E",fontSize:11}}>Sidor-IL · WhatsApp</b><br/>שלום דנה! הוזמנת לאירוע שלנו.<br/><b>לאישור הגעה: sidoril.com/i/k5d9</b><em>10:12 ✓✓</em></div>),
+    card:n=>`הזמנה נשלחה ל-${n} אורחים`},
+  {ic:"check",t:"אישורי הגעה",d:"מי שאישר נכנס לסידור, ומי שביטל משחרר מקום. הכל מתעדכן לבד, בלי לרדוף אחרי אף אחד.",bg:"linear-gradient(160deg,#F1E8FF,#DCCBFF)",
+    art:n=>(<div style={{display:"flex",alignItems:"center",gap:14}}><svg width="84" height="84" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="#fff" strokeWidth="7"/><circle className="lp-fa-ring" cx="32" cy="32" r="26" fill="none" stroke={LP.mint} strokeWidth="7" strokeLinecap="round" strokeDasharray="163" strokeDashoffset="41" transform="rotate(-90 32 32)"/><text x="32" y="37" textAnchor="middle" fontSize="14" fontWeight="900" fill={LP.ink} fontFamily="Heebo">78%</text></svg><div style={{fontSize:14,fontWeight:800,color:"#1F7A4D",lineHeight:1.8}}>✓ {Math.round(n*.78)} מגיעים<br/><span style={{color:"#6B5F80"}}>⏳ {n-Math.round(n*.78)} ממתינים</span></div></div>),
+    card:n=>`${Math.round(n*.78)} כבר אישרו הגעה`},
+  {ic:"ai",t:"סידור הושבה ב-AI",d:"כותבים העדפות בשפה חופשית, וה-AI מסדר את כולם לפי משפחות, חברים והפרדות. כל קבוצה בצבע משלה.",bg:"linear-gradient(140deg,#F1EAFF,#FFEFF6)",
+    art:n=>(<div style={{width:"84%",display:"grid",gap:10}}><div className="lp-fa-bub" style={{justifySelf:"start"}}>"סבתא ליד הרחבה, החברים מהצבא ביחד"</div><div className="lp-fa-slot"><span className="lp-fa-typing"><i/><i/><i/></span><span className="lp-fa-rep"><LpIcon name="ai" color="#fff" size={13}/>סודר! {n} אורחים</span></div><div style={{display:"flex",flexWrap:"wrap",gap:6}}>{[["משפחה",LP.rose],["חברים",LP.sky],["עבודה",LP.mint],["צבא",LP.violet]].map(([l,c],i)=><span key={l} className="lp-fa-chip" style={{"--c":c,"--d":`${(i*.28).toFixed(2)}s`}}><i/>{l}</span>)}</div></div>),
+    card:n=>`${Math.ceil(n/10)} שולחנות מסודרים`},
+  {ic:"msg",t:"מספר שולחן לכל אורח",d:"יום לפני האירוע כל אורח מקבל הודעה אישית עם השם שלו ומספר השולחן. בלי תורים בכניסה.",bg:"linear-gradient(150deg,#E9FBF2,#F1E9FF)",
+    art:()=>(<div className="lp-fa-wa"><b style={{color:"#167A3E",fontSize:11}}>Sidor-IL · WhatsApp</b><br/>שלום רחל! מחכים לך מחר.<br/><b>השולחן שלך: מספר 7</b><em>19:02 ✓✓</em></div>),
+    card:()=>"נשלח אוטומטית לכל האורחים"},
+  {ic:"users",t:"כניסה לאולם",d:"כרטיסי הושבה ורשימות לכל שולחן מוכנים להדפסה, ובכניסה מחפשים אורח בשנייה ומסמנים שהגיע.",bg:"linear-gradient(160deg,#FFE9F2,#FFD3E5)",
+    art:()=>(<div style={{display:"flex",gap:16}}>{[["7","משפחת הכלה","#B8306F",-6],["12","חברים מהצבא","#1F62B5",5]].map(([n,l,c,r],i)=>(<div key={n} className="lp-fa-sc" style={{"--r":`${r}deg`,"--c":c,"--d":`${(-i*1.4).toFixed(1)}s`}}><span>שולחן</span><b className="lp-num">{n}</b><small>{l}</small></div>))}</div>),
+    card:n=>`${Math.round(n*.85)}/${n} כבר בפנים`},
+];
+function EventJourney({onStart}){
+  const [kind,setKind]=useState(0),[at,setAt]=useState(0);
+  const [auto,setAuto]=useState(()=>lpMotionOK());
+  const [seen,setSeen]=useState(false),[hold,setHold]=useState(false);
+  const ref=useRef(null);
+  useEffect(()=>{const el=ref.current;if(!el||!window.IntersectionObserver)return;const io=new IntersectionObserver(([e])=>setSeen(e.isIntersecting),{threshold:.3});io.observe(el);return()=>io.disconnect();},[]);
+  useEffect(()=>{if(!auto||!seen||hold)return;const t=setTimeout(()=>setAt(v=>(v+1)%EJ_STEPS.length),3400);return()=>clearTimeout(t);},[auto,seen,hold,at]);
+  // בטלפון הציר נגלל לצד: השלב הפעיל נשאר במרכז
+  useEffect(()=>{if(!seen)return;const li=ref.current?.querySelectorAll(".lp-ej-step")[at],line=li?.parentElement;if(!line||line.scrollWidth<=line.clientWidth+2)return;line.scrollTo({left:li.offsetLeft-(line.clientWidth-li.offsetWidth)/2,behavior:lpMotionOK()?"smooth":"auto"});},[at,seen]);
+  const K=EJ_KINDS[kind],S=EJ_STEPS[at];
+  return(
+    <div ref={ref} className="lp-ej">
+      <style>{FA_CSS}</style>
+      <div className="lp-ej-head" data-reveal>
+        <h2 className="lp-h2">האירוע שלכם. שלב אחרי שלב.</h2>
+        <p className="lp-sec-sub">לכל סוג אירוע מסלול משלו. Sidor-IL מלווה אתכם מהרשימה הראשונה ועד שהאורח האחרון מתיישב.</p>
+      </div>
+      <div className="lp-ej-kinds" role="tablist" aria-label="סוג האירוע">
+        {EJ_KINDS.map((x,k)=>(
+          <button key={x.k} type="button" role="tab" aria-selected={k===kind} className={`lp-ej-kind${k===kind?" on":""}`} onClick={()=>{setKind(k);setAt(0);}}>
+            <span className="lp-ej-kph"><img src={x.img} alt="" loading="lazy" decoding="async"/></span>
+            <span className="lp-ej-ktx"><b>{x.l}</b><small>{x.s}</small></span>
+          </button>
+        ))}
+      </div>
+      <div className="lp-ej-panel" onPointerEnter={e=>{if(e.pointerType==="mouse")setHold(true);}} onPointerLeave={()=>setHold(false)}>
+        <ol className="lp-ej-line">
+          {EJ_STEPS.map((s,k)=>(
+            <li key={k} className={`lp-ej-step${k===at?" on":""}${k<at?" done":""}`}>
+              <button type="button" onClick={()=>{setAuto(false);setAt(k);}} aria-current={k===at?"step":undefined}>
+                <span className="lp-ej-when">{K.when[k]}</span>
+                <span className="lp-ej-ic"><LpIcon name={s.ic} color={k===at?"#fff":"#7C4DDB"} size={24}/></span>
+                <span className="lp-ej-t">{s.t}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
+        <div key={kind+"-"+at} className="lp-ej-detail" aria-live="polite">
+          <div className="lp-ej-dtx">
+            <span className="lp-ej-dmeta">שלב {at+1} מתוך {EJ_STEPS.length} · {K.when[at]}</span>
+            <h3>{S.t}</h3>
+            <p>{S.d}</p>
+            <span className="lp-ej-dchip"><LpIcon name="check" color="#1F9D6B" size={16}/>{S.card(K.n)}</span>
+          </div>
+          <div className="lp-ej-art" aria-hidden="true" style={{background:S.bg}}>{S.art(K.n)}</div>
+        </div>
+      </div>
+      <div className="lp-ej-foot">
+        <button type="button" onClick={onStart} className="lp-btn lp-primary" style={{padding:"14px 30px",fontSize:16}}>מתחילים בחינם</button>
+        <span>חינם עד {FREE_SEATING_LIMIT} מוזמנים, בלי כרטיס אשראי</span>
+      </div>
+    </div>
+  );
+}
+
+// ─── ספקים ומחירים: טקסט ודוגמת מחיר בצד אחד, ורשת ישרה של סוגי ספקים עם תמונה בצד השני ───
+const VC_TILES=[
+  {id:"1519225421980-715cb0215aed",l:"אולמות וגנים",d:"מחיר מנה לפי יום בשבוע"},
+  {id:"1414235077428-338989a2e8c0",l:"קייטרינג",d:"מחיר מנה וסוג הגשה"},
+  {id:"1546805022-9c4e4ab7e3a3",l:"צלמים",d:"מחיר חבילה ושעות צילום"},
+  {id:"1571266028243-d220c6a7edbf",l:"תקליטנים",d:"מחיר לערב והמלצות"},
+  {id:"1521543832500-49e69fb2bea2",l:"עיצוב ופרחים",d:"עיצוב אולם וחופה"},
+  {id:"1535254973040-607b474cb50d",l:"עוגות וקינוחים",d:"מחיר לעוגה ולסועד"},
+];
+function VendorCompare({onOpen,cta}){
+  return(
+    <div className="lp-vc">
+      <style>{VR_CSS}</style>
+      <div className="lp-vc-txt" data-reveal>
+        <h2 className="lp-h2">כמה שילמו זוגות אחרים?</h2>
+        <p className="lp-sec-sub">מחירי מנות באולמות, ומחירים והמלצות על צלמים, תקליטנים, פרחים ועוד. משווים לפני שסוגרים.</p>
+        <div className="lp-vr-hall" aria-label="דוגמה: מחיר מנה באולם">
+          <div className="lp-vr-hall-top"><span>מחיר מנה באולם</span><small>דוגמה להמחשה</small></div>
+          <div className="lp-vr-hall-mid"><b className="lp-num">₪298</b><span>המחיר המקובל<small>טווח ₪265–345 · 4 דיווחים</small></span></div>
+          <div className="lp-vr-days"><span>א׳–ד׳ <b>₪265</b></span><span>חמישי <b>₪285</b></span><span>שישי <b>₪345</b></span></div>
+          <div className="lp-vr-tip">ההצעה שלכם גבוהה ב-14% מהמקובל? בדקו אם יום אחר זול יותר.</div>
+        </div>
+        <button onClick={onOpen} className="lp-btn lp-primary" style={{padding:"15px 32px",fontSize:16}}>{cta}</button>
+      </div>
+      <div className="lp-vc-grid" data-reveal>
+        {VC_TILES.map(t=>(
+          <button key={t.id} type="button" className="lp-vc-t" onClick={onOpen} aria-label={`${t.l}: ${t.d}`}>
+            <span className="lp-vc-ph"><img src={VR_U(t.id)} alt="" loading="lazy" decoding="async" width="240" height="240"/></span>
+            <span className="lp-vc-l"><b>{t.l}</b><small>{t.d}</small></span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function FeatureArc({onStart}){
   const chair=(x,y,d,c,f,dl)=>(
     <g key={`${x.toFixed(1)}-${y.toFixed(1)}`} transform={`translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${d})`}>
@@ -1682,7 +2237,7 @@ function FeatureArc({onStart}){
   const card=(p,icon,c,bg,title,sub,desc,art)=>(
     <div className={`lp-fa-card lp-lift lp-fa-${p}`} style={{"--t":c,"--bg":bg}}>
       <div className="lp-fa-art" aria-hidden="true">{art}</div>
-      <div className="lp-fa-h"><span className="lp-circ" style={{background:c+"22"}}><LpIcon name={icon} color={c} size={20}/></span><div><h3>{title}</h3><small>{sub}</small></div></div>
+      <div className="lp-fa-h"><div><h3>{title}</h3><small>{sub}</small></div></div>
       <p>{desc}</p>
     </div>
   );
@@ -1692,15 +2247,7 @@ function FeatureArc({onStart}){
       <div className="lp-fa-c">
         <h2 className="lp-h2">כל מה שצריך להושבה <span className="lp-grad">מושלמת</span></h2>
         <p>כלים שנבנו במיוחד לחתונות, בר מצוות ואירועים גדולים.</p>
-        <div className="lp-fa-map">
-          <svg viewBox="0 0 320 220" aria-label="מפת אולם: השולחנות מתמלאים באורחים" role="img">
-            <rect x="110" y="14" width="100" height="22" rx="11" fill="#FFE3EE" stroke="#F3B6CF"/>
-            <text x="160" y="29" textAnchor="middle" fontSize="10" fontWeight="900" fill="#B13B72" fontFamily="Heebo">במה</text>
-            <rect x="125" y="72" width="70" height="80" rx="12" fill="#FBF3E4" stroke="#EBCB8F"/>
-            <text x="160" y="116" textAnchor="middle" fontSize="9" fontWeight="900" fill="#A87A22" fontFamily="Heebo">רחבה</text>
-            {table(62,80,LP.rose,"1",7,0)}{table(258,80,LP.mint,"2",8,1)}{table(62,170,LP.sky,"3",5,2)}{table(258,170,LP.gold,"4",6,3)}
-          </svg>
-        </div>
+        <HallMapDemo/>
         <div className="lp-fa-mapcap"><b>מפת אולם אינטראקטיבית</b>שולחנות עגולים, מרובעים ושולחן אבירים, במה, רחבה ובר. גוררים ורואים מיד כמה מקומות נשארו.</div>
         <button type="button" onClick={onStart} className="lp-btn lp-primary" style={{padding:"15px 32px",fontSize:16}}>מתחילים בחינם</button>
       </div>
@@ -2224,8 +2771,9 @@ function LandingPage({ onOpenAuth, onLogout, loggedIn=false }) {
   );
 
   return(
-    <div ref={rootRef} className={`lp${motion?" lp-motion":""}${pastHero?" lp-hero-off":""}`} dir="rtl" style={{fontFamily:"'Heebo',sans-serif",background:LP.cream,color:LP.ink,minHeight:"100vh",overflowX:"hidden"}}>
+    <div ref={rootRef} className={`lp${motion?" lp-motion":""}${pastHero?" lp-hero-off":""}`} dir="rtl" style={{fontFamily:"'Heebo',sans-serif",background:LP.cream,color:LP.ink,minHeight:"100vh",overflowX:"clip"}}>
       <style>{LANDING_CSS}</style>
+      <LpBackdrop/>
       <a href="#top" className="lp-skip">דלג לתוכן הראשי</a>
 
       {/* ─── NAV: פס מלא לרוחב המסך. שקוף מעל הפתיחה, לבן עם קו דק כשגוללים ─── */}
@@ -2271,7 +2819,6 @@ function LandingPage({ onOpenAuth, onLogout, loggedIn=false }) {
       <section id="top" className="lp-hero6 lp-hero7">
         {/* רקע: סרט שעובר בין סוגי האירועים */}
         <HeroReel/>
-        <StringLights/>
         <div className="lp-hero" style={{maxWidth:1240,margin:"0 auto",width:"100%",display:"flex",alignItems:"center",gap:"5vw",position:"relative",zIndex:2}}>
           <div style={{flex:1,minWidth:280}}>
             <h1 className="lp-h1 lp-h1-6">
@@ -2302,59 +2849,74 @@ function LandingPage({ onOpenAuth, onLogout, loggedIn=false }) {
         </div>
       </section>
 
-      {/* ─── סרט נע: סוגי האירועים (דקורטיבי — אותו מידע מופיע בהמשך) ─── */}
-      <div className="lp-ribbon" data-loop aria-hidden="true">
-        <div className="lp-ribbon-track">
-          {[...LP_RIBBON,...LP_RIBBON,...LP_RIBBON,...LP_RIBBON].map((t,i)=><span key={i} className={i%2?"o":undefined}>{t}<b>✦</b></span>)}
-        </div>
-      </div>
 
-      {/* (המקטע "מאקסל מבולגן למפה ברורה" הוסר — "איך זה עובד" מספר את אותו הדבר) */}
+      {/* ─── מבט מבפנים: 4 כפתורי זכוכית וחלון אתר עם המסך האמיתי ─── */}
+      <section id="tour" className="lp-sheet lp-sc-sec">
+        <div className="lp-wrap">
+          {sectionTitle("","ככה זה נראה","מבפנים","כל האירוע במקום אחד: בוחרים מסך ורואים בדיוק איך זה עובד.",{plain:true,mb:36})}
+          <LpShowcase/>
+        </div>
+      </section>
 
       {/* ─── HOW: 3 שלבים בשורה אחת, כל אחד עם המסך שלו ─── */}
       <section id="how" className="lp-sheet" style={{background:"#FBF0F8",marginTop:28}}>
         <div className="lp-wrap">
           {sectionTitle("","מהרשימה לאולם","ב-3 צעדים","בלי לשבור את הראש מי יושב ליד מי. אתם מחליטים, המערכת עושה את העבודה.",{plain:true})}
-          <div className="lp-steprow">
+          {/* שלושה שלבים לרוחב: מספרים על קו אחד, ומתחת לכל שלב מסך אמיתי מהמערכת */}
+          <ol className="lp-st3" data-reveal>
             {LP_STORY.map((s,i)=>(
-              <div key={i} className="lp-stepcard lp-lift" data-reveal style={{"--d":`${(i*.08).toFixed(2)}s`,"--c":s.c}}>
-                <div className="lp-stepart lp-sa" role="img" aria-label={s.alt} style={{background:["linear-gradient(160deg,#FFE3EF,#FFC9DF)","linear-gradient(160deg,#EBDFFF,#DDC7FF)","linear-gradient(160deg,#F1E6FF,#E2D0FF)"][i]}}>
-                  {i===0&&<style>{SA_CSS}</style>}
-                  <HowStepArt i={i}/>
-                </div>
-                <div className="lp-stepbody">
-                  <span className="lp-stepnum2" aria-hidden="true">{i+1}</span>
-                  <h3>{s.t}</h3>
-                  <p>{s.d}</p>
-                </div>
-              </div>
+              <li key={i} className="lp-st3-step" style={{"--d":`${(i*.12).toFixed(2)}s`}}>
+                <div className="lp-st3-top"><span className="lp-st3-n" aria-hidden="true">{i+1}</span></div>
+                <h3>{s.t}</h3>
+                <p>{s.d}</p>
+              </li>
             ))}
+          </ol>
+          {/* במה אחת: שלושת המסכים המלאים (בלי חיתוך) על מכשירים, כל אחד עם מספר השלב שלו */}
+          <div className="lp-stage" data-reveal>
+            <figure className="lp-dev lp-dev-phone lp-stage-1"><span className="lp-dev-n" aria-hidden="true">1</span><span className="lp-dev-scr"><img src="/landing/rsvp-v2-780.jpg" alt={LP_STORY[0].alt} loading="lazy" decoding="async"/></span><figcaption>{LP_STORY[0].chip}</figcaption></figure>
+            <figure className="lp-dev lp-dev-laptop lp-stage-2"><span className="lp-dev-n" aria-hidden="true">2</span><span className="lp-dev-scr"><img src="/landing/tour/seating-1440.jpg" srcSet={tourSrcSet("seating")} sizes="(max-width:900px) 92vw, 640px" alt={LP_STORY[1].alt} loading="lazy" decoding="async"/></span><span className="lp-dev-base" aria-hidden="true"/><figcaption>{LP_STORY[1].chip}</figcaption></figure>
+            <figure className="lp-dev lp-dev-phone lp-stage-3"><span className="lp-dev-n" aria-hidden="true">3</span><span className="lp-dev-scr"><img src="/landing/invite-v2.jpg" alt={LP_STORY[2].alt} loading="lazy" decoding="async"/></span><figcaption>{LP_STORY[2].chip}</figcaption></figure>
           </div>
         </div>
       </section>
 
-      {/* ─── FEATURES: מפת אולם חיה במרכז, ו-6 יכולות בקשת מסביב ─── */}
+      {/* ─── האירוע שלכם, שלב אחרי שלב: לשוניות לפי סוג אירוע וציר זמן עם כרטיס מהמערכת ─── */}
       <section id="features" className="lp-sheet lp-fa-sec">
-        <div className="lp-wrap"><FeatureArc onStart={()=>onOpenAuth("register")}/></div>
+        <div className="lp-wrap"><EventJourney onStart={()=>onOpenAuth("register")}/></div>
       </section>
-
-      {/* ─── סיור במערכת: מסך אמיתי לכל יכולת ─── */}
-      <section id="tour" className="lp-sheet" style={{background:"#FBF8FF"}}>
-        <div className="lp-wrap">
-          {sectionTitle("","ככה זה נראה","מבפנים","כל הכלים לאירוע במקום אחד, עם המסך האמיתי של כל אחד מהם.",{plain:true})}
-          <ProductTour/>
-        </div>
-      </section>
-
-      {/* ─── בכל מכשיר, מכל מקום ─── */}
 
       {/* ─── ספקים ומחירים מהקהילה (פיצ'ר למשתמשים רשומים) ─── */}
-      <section id="vendors" className="lp-sheet" style={{background:"#FFF0F6"}}>
+      <section id="vendors" className="lp-sheet">
         <div className="lp-wrap">
-          <VendorRing onOpen={()=>onOpenAuth("vendors")} cta={loggedIn?"לספקים ולמחירים":"נרשמים בחינם ומשווים"}/>
+          <VendorCompare onOpen={()=>onOpenAuth("vendors")} cta={loggedIn?"לספקים ולמחירים":"נרשמים בחינם ומשווים"}/>
           <div style={{marginTop:56}}><FeaturedSuppliers onJoin={openJoin}/></div>
         </div>
       </section>
+
+      {/* ─── בכל מכשיר, מכל דפדפן ─── */}
+      <section id="devices" className="lp-sheet">
+        <div className="lp-wrap lp-anyd">
+          <div className="lp-anyd-txt" data-reveal>
+            <h2 className="lp-h2">Sidor-IL בכל מכשיר. מכל דפדפן.</h2>
+            <p className="lp-sec-sub">בלי חנות אפליקציות ובלי התקנה: נכנסים מהמחשב, מהטאבלט או מהטלפון, וממשיכים בדיוק מאיפה שעצרתם.</p>
+            <ul className="lp-anyd-list">
+              {["נפתח בכל דפדפן: כרום, ספארי, אדג' ופיירפוקס","מוסיפים למסך הבית ונפתח כמו אפליקציה, באייפון ובאנדרואיד","הכל נשמר בענן ומתעדכן בכל המכשירים","ניהול בשניים: משתפים את האירוע ועובדים עליו יחד"].map(t=><li key={t}><LpIcon name="check" color="#7C4DDB" size={20}/>{t}</li>)}
+            </ul>
+            <div className="lp-anyd-cta">
+              <button type="button" className="lp-btn lp-primary" onClick={()=>onOpenAuth("register")} style={{padding:"13px 26px",fontSize:16,minHeight:52}}>פותחים אירוע בדפדפן</button>
+              <InstallAppButton label="הוספה למסך הבית" style={{background:"#fff",color:"#2B1D3F",border:"1.5px solid #CDBEDD",borderRadius:14,minHeight:52,padding:"0 22px",fontFamily:"'Fredoka','Heebo',sans-serif",fontWeight:700,fontSize:16}}/>
+            </div>
+          </div>
+          <div className="lp-anyd-vis" data-reveal aria-hidden="true">
+            <figure className="lp-dev lp-dev-laptop"><span className="lp-dev-scr"><img src="/landing/tour/home-1440.jpg" srcSet={tourSrcSet("home")} sizes="(max-width:900px) 92vw, 600px" alt="" loading="lazy" decoding="async"/></span><span className="lp-dev-base"/></figure>
+            <figure className="lp-dev lp-dev-phone lp-anyd-p1"><span className="lp-dev-scr"><img src="/landing/rsvp-v2-780.jpg" alt="" loading="lazy" decoding="async"/></span></figure>
+            <figure className="lp-dev lp-dev-phone lp-anyd-p2"><span className="lp-dev-scr"><img src="/landing/invite-v2.jpg" alt="" loading="lazy" decoding="async"/></span></figure>
+            <span className="lp-anyd-url">sidoril.com</span>
+          </div>
+        </div>
+      </section>
+
 
       {/* ─── EVENTS ──────────────────────────────────────────────── */}
       <section id="events" className="lp-sheet" style={{background:"#F4EEFF"}}>
@@ -2452,8 +3014,7 @@ function LandingPage({ onOpenAuth, onLogout, loggedIn=false }) {
             ["msg","#B0306B","#FFE8F1",SUPPORT_WA?"תמיכה בוואטסאפ":"תמיכה אישית","שואלים ומקבלים תשובה מאדם אמיתי."],
             ["map","#6A3FCF","#F1EAFF","הפרטים שלכם מוגנים","תקשורת מוצפנת, ורק אתם רואים את האורחים."],
           ].map(([ic,c,bg,t,d],i)=>(
-            <div key={t} className="lp-lift" data-reveal style={{"--d":`${(i*.07).toFixed(2)}s`,background:bg,borderRadius:28,padding:"22px 22px 24px"}}>
-              <span className="lp-circ" style={{background:"#fff",marginBottom:12}}><LpIcon name={ic} color={c} size={22}/></span>
+            <div key={t} className="lp-trust" data-reveal style={{"--d":`${(i*.07).toFixed(2)}s`,"--c":c}}>
               <h3 style={{fontSize:18,fontWeight:900,marginBottom:4}}>{t}</h3>
               <p style={{fontSize:16,color:"#3E3555",lineHeight:1.6}}>{d}</p>
             </div>
@@ -2465,7 +3026,6 @@ function LandingPage({ onOpenAuth, onLogout, loggedIn=false }) {
       <section id="contact" className="lp-cta3">
         <picture><source media="(max-width:900px)" srcSet="/img/u/1773005695300-14b62bc85ba0_800.webp"/><img className="lp-kb" src="/img/u/1773005695300-14b62bc85ba0_1600.webp" alt="" loading="lazy"/></picture>
         <div className="lp-cta-tint" aria-hidden="true"/>
-        <LpBokeh n={7}/>
         <div className="lp-wrap" style={{position:"relative"}}>
           <h2 data-reveal style={{fontSize:"clamp(34px,5.4vw,72px)",fontWeight:900,marginBottom:14,letterSpacing:"-.025em",lineHeight:1.08}}>הגיע הזמן להושיב את כולם</h2>
           <p data-reveal style={{"--d":".08s",fontSize:19,marginBottom:32,lineHeight:1.65,maxWidth:"46ch"}}>פותחים אירוע, מעלים את המוזמנים, ותוך כמה דקות יש לכם סידור הושבה.</p>
@@ -2476,6 +3036,7 @@ function LandingPage({ onOpenAuth, onLogout, loggedIn=false }) {
         </div>
       </section>
 
+      <style>{LP_PRO_CSS}</style>
       {/* ─── FOOTER ─── */}
       <SiteFooter home onAuth={onOpenAuth} onVenue={()=>setVenuePage(true)} loggedIn={loggedIn}/>
 
@@ -2943,7 +3504,7 @@ function FeaturedSuppliers({ onJoin }) {
     <div style={{marginBottom:28}}>
       {list.length>0&&<>
         <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:12}}>
-          <div style={{fontSize:18,fontWeight:900,color:LP.ink}}>⭐ ספקים מובילים</div>
+          <div style={{fontSize:18,fontWeight:900,color:LP.ink}}>ספקים מובילים</div>
           <div style={{flex:1,height:1,background:"#F0E8F4"}}/>
         </div>
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(220px,1fr))",gap:14,marginBottom:14}}>
@@ -2952,8 +3513,6 @@ function FeaturedSuppliers({ onJoin }) {
       </>}
       <style>{JOIN_CSS}</style>
       <div className="lp-join">
-        <span className="lp-join-dots" aria-hidden="true"><i/><i/><i/><i/><i/></span>
-        <span className="lp-join-ics" aria-hidden="true"><span>📸</span><span>🎧</span><span>🏛️</span></span>
         <span className="lp-join-txt"><b>צלמים, DJ, אולמות וספקים?</b><span>פרופיל עסק בחינם, מול זוגות ומשפחות שמתכננים אירוע</span></span>
         <button onClick={onJoin} className="lp-join-btn">דברו איתנו על הצטרפות ←</button>
       </div>
