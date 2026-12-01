@@ -1090,11 +1090,16 @@ const LP_PRO_CSS=`
     .lp .lp-ev-card>span>span:first-child{font-size:15px!important;margin-bottom:2px!important}
     .lp .lp-ev-card>span>span:last-child{font-size:12px!important;line-height:1.45!important;color:#5F5675}
   }
-  /* טלפון: החבילות בשורה שנגללת לצד, קטנות וקומפקטיות */
+  /* טלפון: החבילות קומפקטיות, בלי גלילה לצד: חינם והושבה לכל הרוחב, הודעות WhatsApp ו-SMS זו לצד זו */
   @media(max-width:640px){
-    .lp .lp-price4{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -5vw;padding:6px 5vw 14px;scrollbar-width:none}
-    .lp .lp-price4::-webkit-scrollbar{display:none}
-    .lp .lp-price4>.lp-pwrap{flex:0 0 74%;scroll-snap-align:center}
+    .lp .lp-price4{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+    .lp .lp-price4>.lp-pwrap{min-width:0}
+    .lp .lp-price4>.lp-pwrap:nth-child(-n+2){grid-column:span 2}
+    .lp .lp-price4>.lp-pwrap:nth-child(n+3) .lp-pcard{padding:14px 12px!important}
+    .lp .lp-price4>.lp-pwrap:nth-child(n+3) .lp-num{font-size:28px!important}
+    .lp .lp-price4>.lp-pwrap:nth-child(n+3) .lp-pcard>div:nth-of-type(1){flex-direction:column;align-items:flex-start!important;gap:2px!important}
+    .lp .lp-price4>.lp-pwrap:nth-child(n+3) .lp-pcard>div:nth-of-type(2)>div{font-size:12.5px!important;gap:6px!important}
+    .lp .lp-price4>.lp-pwrap:nth-child(n+3) .lp-pcard>div:nth-of-type(2) svg{width:15px;height:15px}
     .lp .lp-price4 .lp-pcard{padding:18px 16px!important}
     .lp .lp-price4 .lp-pcard h3{font-size:16px!important;margin-bottom:4px!important}
     .lp .lp-price4 .lp-num{font-size:36px!important}
@@ -1255,6 +1260,15 @@ const LP_PRO_CSS=`
   .lp #faq .lp-faq:first-of-type{border-top-color:rgba(155,107,255,.18)!important}
   /* התחתית: ממשיכה את אותו רקע */
   .lp footer{background:rgba(255,255,255,.55)!important;border-top-color:rgba(155,107,255,.16)!important}
+  /* ─── דפים פנימיים: אותו רקע, זכוכית וכפתורים ─── */
+  .lp .lp-phero{background:transparent!important}
+  .lp .lp-pcard2,.lp .lp-gcard:not(.lp-gfeat),.lp-pub .lp-faq{background:var(--glass)!important;border:1px solid var(--glass-line)!important;box-shadow:var(--glass-shadow)!important;-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%)}
+  .lp .lp-pcard2,.lp .lp-gcard{border-radius:20px!important}
+  .lp .lp-tabs a,.lp .lp-hmeta span{background:rgba(255,255,255,.72)!important;border:1px solid var(--glass-line)!important}
+  .lp .lp-tabs a[aria-current="page"]{background:var(--pro-ink)!important;color:#fff!important;border-color:var(--pro-ink)!important}
+  .lp-pub section{background-color:transparent}
+  .lp-pub .lp-emo{display:none!important}
+  .lp .lp-gfeat{background:var(--pro-ink)!important;box-shadow:0 30px 60px -30px rgba(43,29,63,.55)!important;border:none!important}
   /* קישוט שהוסר: הכיתוב הענק בתחתית */
   .lp-foot-mark{display:none!important}
   @media(prefers-reduced-motion:reduce){.lp .lp-btn,.lp .lp-vr-t img{transition:none!important}}
@@ -1488,8 +1502,6 @@ const LpTitle=({title,accent,sub,dark=false,mb=52})=>(
 function PageHero({ crumbs, title, lead, img, aside, children }) {
   return(
     <section id="top" className="lp-phero">
-      <div className="lp-blobs" aria-hidden="true"><i/><i/><i/><i/></div>
-      <StringLights/>
       <div className={`lp-phero-in${aside?" has-aside":""}`}>
         <div className="lp-phero-copy">
           {crumbs&&<nav aria-label="פירורי לחם" className="lp-crumbs lp-rise" style={{"--d":".05s"}}>{crumbs}</nav>}
@@ -1638,11 +1650,13 @@ export function PublicPage({ pageKey, children, actions }) {
   const toHome=id=>e=>{e.preventDefault();setMenu(false);goLanding(id||undefined);};
   const auth=m=>()=>{setMenu(false);goLanding(null,m);};
   return(
-    <div ref={rootRef} className={`lp${motion?" lp-motion":""}${off?" lp-hero-off":""}`} dir="rtl" lang="he" style={{fontFamily:"'Heebo',sans-serif",background:LP.cream,color:LP.ink,minHeight:"100vh",overflowX:"hidden"}}>
+    <div ref={rootRef} className={`lp lp-pub${motion?" lp-motion":""}${off?" lp-hero-off":""}`} dir="rtl" lang="he" style={{fontFamily:"'Heebo',sans-serif",background:LP.cream,color:LP.ink,minHeight:"100vh",overflowX:"clip"}}>
       <style>{LANDING_CSS}</style>
+      <style>{LP_PRO_CSS}</style>
+      <LpBackdrop/>
       <a href="#main" className="lp-skip" onClick={e=>{e.preventDefault();document.getElementById("main")?.focus();}}>דלג לתוכן הראשי</a>
-      <nav className="lp-nav" style={{position:"fixed",top:12,right:"3vw",left:"3vw",zIndex:100,height:64,display:"flex",alignItems:"center",padding:"0 18px 0 12px",gap:12,borderRadius:100,
-        backgroundColor:scrolled?"rgba(255,255,255,.97)":"rgba(255,255,255,0)",boxShadow:scrolled?"0 16px 40px -20px rgba(60,35,110,.45)":"0 0 0 rgba(0,0,0,0)"}}>
+      {/* אותו פס עליון של דף הבית: לרוחב המסך, בהיר, עם קו דק כשגוללים */}
+      <nav className={`lp-nav lp-nav2${scrolled?" is-scrolled":""}`} style={{position:"fixed",top:0,right:0,left:0,zIndex:100,height:72,display:"flex",alignItems:"center",padding:"0 max(4vw,16px)",gap:12}}>
         <a href="/" onClick={toHome(null)} style={{display:"flex",alignItems:"center",gap:10,textDecoration:"none",flexShrink:0,color:LP.ink}}>
           <SidorLogo size={40} id="navLogo"/>
           <span style={{fontWeight:900,fontSize:21,letterSpacing:"-.02em"}}>Sidor-IL</span>
@@ -1653,7 +1667,7 @@ export function PublicPage({ pageKey, children, actions }) {
         <div style={{flex:1}}/>
         {actions?actions(false):<>
         <button className="lp-btn lp-navbtn lp-ghost" onClick={auth("login")} style={{padding:"9px 20px",fontSize:14,minHeight:44}}>כניסה</button>
-        <button className="lp-btn lp-navbtn lp-hide-xs lp-primary" onClick={auth("register")} style={{padding:"10px 20px",fontSize:14,minHeight:44}}><span className="lp-lg">התחילו להושיב</span><span className="lp-sm">התחילו</span></button>
+        <button className="lp-btn lp-navbtn lp-hide-xs lp-navcta" onClick={auth("register")} style={{padding:"10px 22px",fontSize:15,minHeight:44}}><span className="lp-lg">פתיחת אירוע בחינם</span><span className="lp-sm">התחילו</span></button>
         </>}
         <button ref={burgerRef} type="button" className="lp-burger" aria-label="פתיחת התפריט" aria-expanded={menu} aria-controls="lp-menu" onClick={()=>setMenu(true)}><span/><span/><span/></button>
       </nav>
