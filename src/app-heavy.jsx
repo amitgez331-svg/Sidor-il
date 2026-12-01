@@ -2904,6 +2904,22 @@ export const HOME_CSS=`
 @keyframes hmCard{from{opacity:0;transform:translateY(16px) rotate(4deg)}to{opacity:1;transform:none}}
 @keyframes hmSpin{from{opacity:0;transform:rotate(-90deg) scale(.92)}to{opacity:1;transform:none}}
 @keyframes hmFloat{from{transform:translate(0,0)}to{transform:translate(14px,-10px)}}
+/* ─── סגנון האתר החדש באפליקציה: זכוכית, כפתור בצבע אחיד, בלי בועות ומעברי צבע מקשטים ─── */
+.hm{--g-bg:rgba(255,255,255,.72);--g-line:rgba(155,107,255,.18);--g-sh:0 18px 44px -28px rgba(91,60,140,.38),inset 0 1px 0 rgba(255,255,255,.9)}
+.hm-hero{background:linear-gradient(160deg,rgba(255,255,255,.82),rgba(255,244,250,.78) 60%,rgba(246,239,255,.8))!important;border:1px solid var(--g-line);box-shadow:var(--g-sh)!important;-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%)}
+.hm-hero .hm-bub{display:none!important}
+.hm-inv{rotate:0deg!important;box-shadow:0 22px 44px -26px rgba(43,29,63,.55)!important}
+.hm-cd div{box-shadow:none!important;border:1px solid var(--g-line)}
+.hm-pill.w,.hm-pill.p{background:#D63F7B!important;box-shadow:none!important}
+@media(hover:hover) and (pointer:fine){.hm-pill.w:hover,.hm-pill.p:hover{background:#BF3069!important;translate:0 0}}
+.hm-pill.g{background:#fff!important;border:1.5px solid #CDBEDD!important;box-shadow:none!important;color:#2B1D3F!important}
+.hm-sec,.hm-tile,.hm-rsvp,.hm-steps,.hm-mini,.hm-cardw > *{background:var(--g-bg)!important;border:1px solid var(--g-line)!important;box-shadow:var(--g-sh)!important;-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%)}
+.hm-sec{border-radius:26px!important}
+.hm-tile,.hm-rsvp,.hm-steps,.hm-cardw > *{border-radius:22px!important}
+.hm-sec > .hm-h2::before{background:#D63F7B!important}
+.hm-stat{box-shadow:none!important;border:1px solid rgba(43,29,63,.07)!important}
+@media(hover:hover) and (pointer:fine){.hm-stat:hover,.hm-tile:hover{translate:0 0!important}}
+.hm-leg div,.hm-step{background:rgba(251,248,253,.85)}
 `;
 // סרגל עליון בהיר: הכפתורים הישנים (לבן על שקוף) נצבעים כאן כגלולות בהירות, בלי לגעת בלוגיקה
 // שכבת עיצוב משותפת לשאר המסכים (וואטסאפ, מתנות, משימות, כניסה לאולם, ספקים, חבילות ועוד):
@@ -2959,6 +2975,18 @@ ${AP_CSS}
 .sx-app input,.sx-app textarea,.sx-app select,.sx-app td{font-family:'Heebo',sans-serif}
 .sx-app td [style*="font-weight: 900"],.sx-app td [style*="font-weight: 800"],.sx-app td b{font-family:'Fredoka','Heebo',sans-serif}
 .sx-app .sx-map,.sx-app .sx-map *{font-family:'Heebo',sans-serif}
+/* ─── סגנון האתר החדש בכל מסכי האפליקציה: כפתור ראשי בוורוד אחיד, כרטיסי זכוכית, רקע רציף ─── */
+.sx-app{background:${APP_BG}!important;background-attachment:fixed!important}
+.sx-top{background:rgba(255,255,255,.82)!important;border:1px solid rgba(155,107,255,.16)!important;box-shadow:0 14px 34px -26px rgba(60,35,110,.45)!important}
+.sx-top button.sx-prim,.sx-top [role=tablist] button[aria-selected=true]{background:#D63F7B!important;box-shadow:none!important}
+/* כותרות המסכים (SMS, חבילות, ספקים, אירועים): זכוכית בהירה בלי בועות */
+.sm-bub,.pk-bub,.hm-bub,.ev-blobs{display:none!important}
+.sm-hero,.pk-hero,.vd-hero{background:linear-gradient(160deg,rgba(255,255,255,.85),rgba(255,244,250,.8) 60%,rgba(246,239,255,.82))!important;border:1px solid rgba(155,107,255,.18)!important;box-shadow:0 18px 44px -28px rgba(91,60,140,.38),inset 0 1px 0 rgba(255,255,255,.9)!important;-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%)}
+.sx-app .sx-btn-primary:not(:disabled),.hm .sx-btn-primary:not(:disabled){background:#D63F7B!important;box-shadow:none!important;color:#fff!important}
+@media(hover:hover) and (pointer:fine){.sx-app .sx-btn-primary:not(:disabled):hover,.hm .sx-btn-primary:not(:disabled):hover{background:#BF3069!important}}
+.ap button[style*="background: rgb(43, 108, 176)"],.ap button[style*="background: rgb(58, 36, 100)"],.ap button[style*="linear-gradient(135deg, rgb(58, 36, 100), rgb(240, 96, 158))"],.ap button[style*="background: rgb(27, 58, 140)"],.ap button[style*="linear-gradient(120deg, rgb(255, 138, 101), rgb(240, 96, 158)"],.ap button[style*="linear-gradient(135deg, rgb(240, 96, 158)"]{background:#D63F7B!important;box-shadow:none!important}
+.ap [style*="border-radius: 12px"][style*="background: rgb(255, 255, 255)"],.ap [style*="border-radius: 14px"][style*="background: rgb(255, 255, 255)"],.ap [style*="border-radius: 16px"][style*="background: rgb(255, 255, 255)"],.ap [style*="border-radius: 18px"][style*="background: rgb(255, 255, 255)"],.ap [style*="border-radius: 20px"][style*="background: rgb(255, 255, 255)"]{background:rgba(255,255,255,.74)!important;border:1px solid rgba(155,107,255,.18)!important;border-radius:22px!important;box-shadow:0 18px 44px -28px rgba(91,60,140,.38),inset 0 1px 0 rgba(255,255,255,.9)!important;-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%)}
+.ap div[style*="linear-gradient(120deg, rgb(255, 138, 101), rgb(240, 96, 158), rgb(155, 107, 255))"][style*="padding"],.ap div[style*="linear-gradient(135deg, rgb(58, 36, 100), rgb(240, 96, 158))"][style*="padding"],.ap div[style*="rgb(240, 96, 158), rgb(155, 107, 255))"][style*="padding: 2"],.ap div[style*="rgb(240, 96, 158), rgb(155, 107, 255))"][style*="padding: 1"]{background:linear-gradient(160deg,rgba(255,255,255,.85),rgba(255,244,250,.8) 60%,rgba(246,239,255,.82))!important;border:1px solid rgba(155,107,255,.18)!important;border-radius:24px!important;box-shadow:0 18px 44px -28px rgba(91,60,140,.38)!important}
 `;
 export let hmT0=0;const hmFirst=()=>{const n=Date.now();if(!hmT0)hmT0=n;return n-hmT0<1500;};
 // פרטי האירוע: כרטיס לכל נושא עם פס צבע משלו, שדות מעוגלים וגופן מעוגל לכותרות
