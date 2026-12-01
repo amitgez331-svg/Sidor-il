@@ -1307,7 +1307,7 @@ export function SupportMenu({ event, compact=false }) {
     <div ref={ref} style={{position:"relative"}}>
       <button onClick={toggle} aria-expanded={!!open} aria-haspopup="menu" className="sx-btn"
         style={{background:"rgba(255,255,255,.2)",border:"1px solid rgba(255,255,255,.35)",color:"#fff",borderRadius:10,padding:compact?"6px 10px":"5px 12px",fontSize:12,fontWeight:800,cursor:"pointer",fontFamily:"inherit",whiteSpace:"nowrap"}}>
-        {compact?"❓ עזרה":"❓ תמיכה ועזרה"}
+        {compact?"עזרה":"תמיכה ועזרה"}
       </button>
       {open&&(
         <div role="menu" style={{position:"fixed",top:open.top,left:open.left,zIndex:400,background:"#fff",borderRadius:16,padding:6,width:240,boxShadow:"0 18px 40px -12px rgba(91,60,140,.45)",border:`1px solid ${C.border}`,direction:"rtl"}}>
@@ -1606,7 +1606,7 @@ export function EventPicker({ user, onSelect, onLogout, onBackToLanding }) {
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
           <div><div style={{fontSize:12,color:"rgba(255,255,255,0.65)",fontWeight:600}}>שלום!</div><div style={{fontSize:20,fontWeight:900,color:"#fff"}}>{user.email.split("@")[0]}</div></div>
           <div style={{display:"flex",gap:8}}>
-            <button onClick={onBackToLanding} style={{background:"rgba(255,255,255,.12)",border:"1px solid rgba(255,255,255,.25)",color:"rgba(255,255,255,.85)",borderRadius:10,padding:"7px 14px",cursor:"pointer",fontSize:12,fontWeight:700,fontFamily:"inherit"}}>🏠 דף הבית</button>
+            <button onClick={onBackToLanding} style={{background:"rgba(255,255,255,.12)",border:"1px solid rgba(255,255,255,.25)",color:"rgba(255,255,255,.85)",borderRadius:10,padding:"7px 14px",cursor:"pointer",fontSize:12,fontWeight:700,fontFamily:"inherit"}}>דף הבית</button>
             <button onClick={onLogout} style={{background:"rgba(255,255,255,.15)",border:"none",color:"rgba(255,255,255,.9)",borderRadius:12,padding:"8px 16px",cursor:"pointer",fontSize:13,fontWeight:700,fontFamily:"inherit"}}>יציאה</button>
           </div>
         </div>
@@ -1680,8 +1680,8 @@ export function EventPicker({ user, onSelect, onLogout, onBackToLanding }) {
             <div onClick={()=>onSelect(ev)} style={{width:44,height:44,borderRadius:12,background:`linear-gradient(135deg,${C.blue}18,${C.blueL}18)`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:20,cursor:"pointer",flexShrink:0}}>🎊</div>
             <div onClick={()=>onSelect(ev)} style={{flex:1,cursor:"pointer",minWidth:0}}>
               <div style={{fontWeight:800,fontSize:15,color:C.text,overflow:"hidden",whiteSpace:"nowrap",textOverflow:"ellipsis"}}>{ev.name}</div>
-              {ev.date&&<div style={{fontSize:12,color:C.muted,marginTop:1}}>📅 {new Date(ev.date).toLocaleDateString("he-IL",{day:"numeric",month:"long",year:"numeric"})}</div>}
-              {ev.venue&&<div style={{fontSize:12,color:C.muted}}>📍 {ev.venue}</div>}
+              {ev.date&&<div style={{fontSize:12,color:C.muted,marginTop:1}}><InIc id="cal" s={13}/>{new Date(ev.date).toLocaleDateString("he-IL",{day:"numeric",month:"long",year:"numeric"})}</div>}
+              {ev.venue&&<div style={{fontSize:12,color:C.muted}}><InIc id="pin" s={13}/>{ev.venue}</div>}
             </div>
             <button onClick={e=>{e.stopPropagation();setEditEvent(ev);}} style={{background:C.blueXL,border:`2px solid ${C.blueL}`,borderRadius:10,width:38,height:38,display:"flex",alignItems:"center",justifyContent:"center",cursor:"pointer",fontSize:16,flexShrink:0}}>✏️</button>
           </Card>))}
@@ -1767,6 +1767,41 @@ const MNAV_CSS=`
 .mnav-it span{min-width:0}
 .mnav-it small{display:block;font-size:12px;font-weight:600;color:#6E6585;margin-top:1px}
 .mnav-it:focus-visible{outline:3px solid #9B6BFF;outline-offset:2px}`;
+// ─── אייקונים בקו דק, אחידים (במקום אימוג'י) לתפריטים ולקיצורי הדרך ───
+const APP_IC={
+  home:<><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></>,
+  settings:<><rect x="5.5" y="4" width="13" height="17" rx="2"/><path d="M9 3h6v2.5H9z"/><path d="M8.5 10.5h7M8.5 14h7M8.5 17.5h4"/></>,
+  seating:<><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="3.6" r="1.6"/><circle cx="12" cy="20.4" r="1.6"/><circle cx="3.6" cy="12" r="1.6"/><circle cx="20.4" cy="12" r="1.6"/><circle cx="6.1" cy="6.1" r="1.4"/><circle cx="17.9" cy="17.9" r="1.4"/></>,
+  rsvp:<><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.6c2.6.1 4.6 1.8 5.3 4.9"/></>,
+  packages:<><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></>,
+  sms:<><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></>,
+  whatsapp:<><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></>,
+  budget:<><rect x="3" y="6" width="18" height="14" rx="2.5"/><path d="M3 10h18"/><path d="M15.5 15h2.5"/><path d="M6 6V5a2 2 0 0 1 2-2h8"/></>,
+  checkin:<><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M7.5 12h9"/></>,
+  gifts:<><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12"/><path d="M12 8C10.5 5 7 4.5 7.5 7c.2 1 2 1 4.5 1zM12 8c1.5-3 5-3.5 4.5-1-.2 1-2 1-4.5 1z"/></>,
+  tasks:<><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 9l2 2 4-4M8 15.5h8"/></>,
+  vendors:<><path d="M4 9 5.5 4h13L20 9"/><path d="M4 9h16v1.5a2.7 2.7 0 0 1-5.3 0 2.7 2.7 0 0 1-5.4 0 2.7 2.7 0 0 1-5.3 0z"/><path d="M5.5 13v7.5h13V13"/></>,
+  user_settings:<><path d="M4 6.5h9M17 6.5h3M4 12h3M11 12h9M4 17.5h11M19 17.5h1"/><circle cx="15" cy="6.5" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17.5" r="2"/></>,
+  invite:<><rect x="3" y="5" width="18" height="14" rx="2.2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></>,
+  add:<><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></>,
+  import:<><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M4 9h16M4 15h16M10 3v18"/></>,
+  msgs:<><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></>,
+  more:<><path d="M4 7h16M4 12h16M4 17h16"/></>,
+  ok:<><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/></>,
+  wait:<><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></>,
+  no:<><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></>,
+  admin:<><path d="M12 3 4.5 6v5.5c0 4.5 3.2 8.2 7.5 9.5 4.3-1.3 7.5-5 7.5-9.5V6z"/><path d="M9 12l2 2 4-4"/></>,
+  cal:<><rect x="3.5" y="5" width="17" height="15.5" rx="2.3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></>,
+  pin:<><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></>,
+  link:<><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7L11.5 6.8"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.5-1.5"/></>,
+  photo:<><rect x="3" y="5" width="18" height="14" rx="2.3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/></>,
+};
+// אייקון קטן בתוך שורת טקסט (תאריך, מקום, כפתורים)
+const InIc=({id,c="#7C4DDB",s=16})=><span style={{display:"inline-flex",verticalAlign:"-3px",marginInlineEnd:5}}><AppIc id={id} size={s} color={c}/></span>;
+export function AppIc({ id, size=20, color="currentColor", sw=1.8 }){
+  const p=APP_IC[id];if(!p)return null;
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{display:"block",flexShrink:0}}>{p}</svg>;
+}
 // visible(id): האם המסך מוצג לחשבון הזה · go(id): מעבר (כולל בדיקת נעילה) · onAllEvents: חזרה לרשימת האירועים
 export function MobileNavSheet({ kind, active, visible=()=>true, go, onClose, onAllEvents, onAdmin }) {
   const groups=(MNAV_GROUPS[kind]||[]).map(g=>({...g,items:g.items.filter(it=>visible(it.id))})).filter(g=>g.items.length);
@@ -1782,13 +1817,13 @@ export function MobileNavSheet({ kind, active, visible=()=>true, go, onClose, on
             <div className="mnav-grid" style={kind==="msgs"?{gridTemplateColumns:"1fr"}:undefined}>
               {g.items.map(it=>(
                 <button key={g.t+it.id} type="button" className={`mnav-it${active===it.id?" on":""}`} style={{"--bg":it.bg}} onClick={()=>{onClose();go(it.id);}} aria-current={active===it.id?"page":undefined}>
-                  <i aria-hidden="true">{it.ic}</i><span>{it.l}{it.d&&<small>{it.d}</small>}</span>
+                  <i aria-hidden="true"><AppIc id={it.id} size={19} color="#6A3FCF"/></i><span>{it.l}{it.d&&<small>{it.d}</small>}</span>
                 </button>))}
             </div>
           </div>))}
         {kind==="more"&&onAllEvents&&<button type="button" className="mnav-it" style={{width:"100%",marginTop:14,justifyContent:"center"}} onClick={()=>{onClose();onAllEvents();}}>→ כל האירועים שלי</button>}
         {/* רק לאדמין (לפי המייל). ההרשאה האמיתית נבדקת בשרת — כאן זה רק קיצור דרך */}
-        {kind==="more"&&onAdmin&&<button type="button" className="mnav-it" style={{width:"100%",marginTop:8,justifyContent:"center",background:"#2B1D3F",color:"#fff"}} onClick={()=>{onClose();onAdmin();}}>🛡️ ניהול האתר (אדמין)</button>}
+        {kind==="more"&&onAdmin&&<button type="button" className="mnav-it" style={{width:"100%",marginTop:8,justifyContent:"center",background:"#2B1D3F",color:"#fff"}} onClick={()=>{onClose();onAdmin();}}>ניהול האתר (אדמין)</button>}
         <button type="button" onClick={onClose} style={{width:"100%",marginTop:10,background:"none",border:"none",color:"#6E6585",fontSize:14,fontWeight:800,padding:"10px",cursor:"pointer",fontFamily:"inherit"}}>סגירה</button>
       </div>
     </div>
@@ -1820,7 +1855,7 @@ export function BottomNav({ active, onChange, userPackages=[], totalGuests=0, tr
           onChange(item.id);
         }}
           style={{flex:1,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:2,border:"none",background:"none",cursor:"pointer",fontFamily:"inherit",padding:"6px 0",position:"relative",opacity:item.locked?.5:1}}>
-          <span style={{fontSize:20,lineHeight:1,filter:item.on?"none":"grayscale(1)",opacity:item.on?1:.5,color:item.on?C.blue:C.muted}}>{item.icon}</span>
+          <span style={{lineHeight:1,display:"inline-flex"}}><AppIc id={item.id} size={22} sw={item.on?2.1:1.8} color={item.on?"#D63F7B":"#7A6F8C"}/></span>
           <span style={{fontSize:12,fontWeight:700,color:item.on?C.blue:C.muted}}>{item.label}</span>
           {item.locked&&<span style={{position:"absolute",top:4,left:"50%",transform:"translateX(-50%)",fontSize:8,background:"#FEF3C7",color:"#B45309",borderRadius:4,padding:"1px 4px",fontWeight:800}}>🔒</span>}
           {item.on&&<div style={{position:"absolute",bottom:0,width:32,height:3,borderRadius:"3px 3px 0 0",background:`linear-gradient(90deg,${C.blueM},${C.blueL})`}}/>}
@@ -2979,6 +3014,13 @@ ${AP_CSS}
 .sx-app{background:${APP_BG}!important;background-attachment:fixed!important}
 .sx-top{background:rgba(255,255,255,.82)!important;border:1px solid rgba(155,107,255,.16)!important;box-shadow:0 14px 34px -26px rgba(60,35,110,.45)!important}
 .sx-top button.sx-prim,.sx-top [role=tablist] button[aria-selected=true]{background:#D63F7B!important;box-shadow:none!important}
+/* תפריט הצד: אייקון בקו דק בריבוע לבן שקט (בלי סיבוב, ריחוף ומעבר צבע); המסך הפעיל בוורוד */
+.sx-nav .sx-ic{background:#fff!important;border:1px solid rgba(155,107,255,.2)!important;box-shadow:none!important;color:#6A3FCF;width:36px!important;height:36px!important;border-radius:11px!important;transform:none!important}
+.sx-nav .sx-ic > span{filter:none!important;animation:none!important;display:inline-flex!important}
+.sx-nav .sx-ic:after{display:none!important}
+.sx-nav:hover .sx-ic{transform:none!important;border-color:rgba(155,107,255,.45)!important}
+.sx-nav.on .sx-ic{background:#D63F7B!important;border-color:#D63F7B!important;color:#fff}
+.mnav-it i{background:#fff!important;border:1px solid rgba(155,107,255,.2)}
 /* כותרות המסכים (SMS, חבילות, ספקים, אירועים): זכוכית בהירה בלי בועות */
 .sm-bub,.pk-bub,.hm-bub,.ev-blobs{display:none!important}
 .sm-hero,.pk-hero,.vd-hero{background:linear-gradient(160deg,rgba(255,255,255,.85),rgba(255,244,250,.8) 60%,rgba(246,239,255,.82))!important;border:1px solid rgba(155,107,255,.18)!important;box-shadow:0 18px 44px -28px rgba(91,60,140,.38),inset 0 1px 0 rgba(255,255,255,.9)!important;-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%)}
@@ -3145,23 +3187,23 @@ export function EventHomeHero({ event, inviteUrl, checksPct, onGo, noGuests=fals
       <span className="hm-bub" aria-hidden="true" style={{width:90,height:90,bottom:-30,left:"38%"}}/>
       <span className="hm-bub" aria-hidden="true" style={{width:46,height:46,top:24,left:"46%",background:"rgba(255,255,255,.22)"}}/>
       <div>
-        <div className="hm-greet">{hmGreet()} 👋</div>
+        <div className="hm-greet">{hmGreet()}</div>
         <h1 id="hm-title">{title}</h1>
         <div className="hm-when">
-          {event.date?<span>📅 {fmtDateHe(event.date,{weekday:"long",day:"numeric",month:"long",year:"numeric"})}{event.event_time?` · ${event.event_time.slice(0,5)}`:""}</span>:<span>📅 תאריך לא הוגדר</span>}
-          {hebrewDateStr(event.date)&&<span>✡️ {hebrewDateStr(event.date)}</span>}
-          {event.venue&&<span>📍 {event.venue}</span>}
+          {event.date?<span><InIc id="cal"/>{fmtDateHe(event.date,{weekday:"long",day:"numeric",month:"long",year:"numeric"})}{event.event_time?` · ${event.event_time.slice(0,5)}`:""}</span>:<span><InIc id="cal"/>תאריך לא הוגדר</span>}
+          {hebrewDateStr(event.date)&&<span>{hebrewDateStr(event.date)}</span>}
+          {event.venue&&<span><InIc id="pin"/>{event.venue}</span>}
         </div>
         {cd?<HmCountdown target={cd.target}/>:<div style={{height:18}}/>}
         {checksPct===100&&<div style={{marginBottom:14,fontSize:15,fontWeight:700,color:"#1F6B43"}}>✓ כל שלבי ההכנה הושלמו</div>}
         {/* אירוע חדש בלי מוזמנים: הצעד הבא הוא להוסיף אותם — זה הכפתור הראשי. ההזמנה משנית עד שיש למי לשלוח */}
         {noGuests?<div className="hm-acts">
           <button className="hm-pill w" onClick={()=>onGo("import")}>➕ הוספת מוזמנים</button>
-          <button className="hm-pill g" onClick={()=>onGo("invite")}>💌 צפייה בהזמנה</button>
+          <button className="hm-pill g" onClick={()=>onGo("invite")}><AppIc id="invite" size={17}/>צפייה בהזמנה</button>
         </div>:<div className="hm-acts">
-          <button className="hm-pill w" onClick={()=>onGo("invite")}>💌 צפייה בהזמנה</button>
+          <button className="hm-pill w" onClick={()=>onGo("invite")}><AppIc id="invite" size={17}/>צפייה בהזמנה</button>
           <WaButton event={event} url={inviteUrl} style={{padding:"12px 20px",fontSize:15,borderRadius:100}}/>
-          <button className="hm-pill g" onClick={copy}>{copied?"✓ הקישור הועתק":"🔗 העתקת הקישור"}</button>
+          <button className="hm-pill g" onClick={copy}>{copied?"✓ הקישור הועתק":<><AppIc id="link" size={17}/>העתקת הקישור</>}</button>
         </div>}
       </div>
       <div className="hm-invw">
@@ -3170,7 +3212,7 @@ export function EventHomeHero({ event, inviteUrl, checksPct, onGo, noGuests=fals
           {!img&&<span className="hm-inv-tag">תמונת הפתיחה</span>}
         </button>
         <label className="hm-up" aria-busy={upBusy}>
-          {upBusy?"⏳ מעלה...":img?"🔄 החלפת תמונה":"📷 העלאת תמונה"}
+          {upBusy?"מעלה...":<><AppIc id="photo" size={16}/>{img?"החלפת תמונה":"העלאת תמונה"}</>}
           <input type="file" accept="image/*" onChange={onUpload} disabled={upBusy} style={{position:"absolute",width:1,height:1,opacity:0,overflow:"hidden"}}/>
         </label>
         {upErr&&<div role="alert" style={{fontSize:12,color:"#B42318",fontWeight:700,textAlign:"center",maxWidth:190}}>{upErr}</div>}
@@ -3180,12 +3222,12 @@ export function EventHomeHero({ event, inviteUrl, checksPct, onGo, noGuests=fals
 }
 export function EventHomeStats({ confirmed, declined, pending, total, onOpen }) {
   const p=v=>total>0?Math.round(v/total*100):0;
-  const items=[["👥","מוזמנים",total,total?"אנשים ברשימה":"עוד לא נוספו","#EFE6FF"],["✅","מגיעים",confirmed,`${p(confirmed)}% מהמוזמנים`,"#DFF6EC"],["⏳","ממתינים לתשובה",pending,`${p(pending)}% מהמוזמנים`,"#FFF1D6"],["✖️","לא מגיעים",declined,`${p(declined)}% מהמוזמנים`,"#FFE3EE"]];
+  const items=[["rsvp","מוזמנים",total,total?"אנשים ברשימה":"עוד לא נוספו","#EFE6FF"],["ok","מגיעים",confirmed,`${p(confirmed)}% מהמוזמנים`,"#DFF6EC"],["wait","ממתינים לתשובה",pending,`${p(pending)}% מהמוזמנים`,"#FFF1D6"],["no","לא מגיעים",declined,`${p(declined)}% מהמוזמנים`,"#FFE3EE"]];
   return(
     <div className="hm-stats">
       {items.map(([ic,l,v,s,bg])=>(
         <button key={l} className="hm-stat" style={{"--bg":bg}} onClick={onOpen}>
-          <span className="t"><i aria-hidden="true">{ic}</i>{l}</span>
+          <span className="t"><i aria-hidden="true"><AppIc id={ic} size={17} color="#4A2C8F"/></i>{l}</span>
           <b><CountUp value={v}/></b><small>{s}</small>
         </button>))}
     </div>
@@ -3205,7 +3247,7 @@ export function EventHomeTiles({ event, seated, total, people, tablesCount, onGo
     <div className="hm-tiles">
       {[...lead,...tiles].map(t=>(
         <button key={t.go} className={`hm-tile${t.wide?" hm-tile-wide":""}`} style={{"--bg":t.bg,"--c":t.c}} onClick={()=>onGo(t.go)}>
-          <div className="art ph" aria-hidden="true"><img src={t.img} alt="" loading="lazy" decoding="async"/><i>{t.ic}</i></div>
+          <div className="art ph" aria-hidden="true"><img src={t.img} alt="" loading="lazy" decoding="async"/><i><AppIc id={t.go} size={20} color="#4A2C8F"/></i></div>
           <div className="row"><span>{t.l}</span>{t.v!==undefined&&t.v!==""&&<b><CountUp value={t.v}/></b>}</div>
           <small style={t.go==="tasks"&&late?{color:"#B42318"}:undefined}>{t.s}</small>
           {t.bar!==undefined&&<div className="bar" aria-hidden="true"><u style={{width:`${t.bar}%`}}/></div>}
@@ -3270,7 +3312,7 @@ export function HomeNext({ checks, nextStep, pending, hasGuests, onGo, style }) 
   if(nextStep)return(
     <section aria-labelledby="hm-next-h" style={{...box,display:"block"}}>
       <div style={{display:"flex",alignItems:"center",gap:14,flexWrap:"wrap"}}>
-        <span aria-hidden="true" style={{width:44,height:44,borderRadius:14,background:"#fff",display:"flex",alignItems:"center",justifyContent:"center",fontSize:22,flexShrink:0,boxShadow:"0 6px 14px -10px rgba(91,60,140,.5)"}}>👉</span>
+        <span aria-hidden="true" style={{width:44,height:44,borderRadius:14,background:"#fff",display:"flex",alignItems:"center",justifyContent:"center",fontSize:22,flexShrink:0,boxShadow:"0 6px 14px -10px rgba(91,60,140,.5)"}}><AppIc id="tasks" size={22} color="#7C4DDB"/></span>
         <div style={{flex:"1 1 200px",minWidth:0}}>
           <h2 id="hm-next-h" style={{margin:0,fontSize:13,fontWeight:800,color:"#9147D6"}}>הצעד הבא · {done} מתוך {checks.length} שלבים הושלמו</h2>
           <div style={{fontSize:18,fontWeight:900,color:"#2B1D3F",marginTop:2}}>{nextStep.label}</div>
@@ -3285,7 +3327,7 @@ export function HomeNext({ checks, nextStep, pending, hasGuests, onGo, style }) 
   );
   if(hasGuests&&pending>0)return(
     <section aria-labelledby="hm-next-h" style={box}>
-      <span aria-hidden="true" style={{width:44,height:44,borderRadius:14,background:"#fff",display:"flex",alignItems:"center",justifyContent:"center",fontSize:22,flexShrink:0}}>⏳</span>
+      <span aria-hidden="true" style={{width:44,height:44,borderRadius:14,background:"#fff",display:"flex",alignItems:"center",justifyContent:"center",fontSize:22,flexShrink:0}}><AppIc id="wait" size={22} color="#7C4DDB"/></span>
       <div style={{flex:"1 1 200px",minWidth:0}}>
         <h2 id="hm-next-h" style={{margin:0,fontSize:13,fontWeight:800,color:"#9147D6"}}>הצעד הבא</h2>
         <div style={{fontSize:18,fontWeight:900,color:"#2B1D3F",marginTop:2}}>{pending} אורחים עוד לא ענו</div>
@@ -5030,9 +5072,9 @@ export function SeatingApp({ user, event, onBack, onUpdate, onLogout, onHome }) 
           <button onClick={()=>setViewTip(false)} style={{display:"block",marginTop:8,background:"#fff",color:"#2B1D3F",border:"none",borderRadius:8,padding:"4px 12px",fontSize:12,fontWeight:900,cursor:"pointer",fontFamily:"inherit"}}>הבנתי</button>
         </div>}
       </div>}
-      <span className="sx-count" title="אורחים ששובצו מתוך כל האורחים" style={{background:"rgba(255,255,255,.15)",color:"#fff",borderRadius:100,fontSize:12,fontWeight:700,padding:"5px 12px"}}>🪑 {seated}/{total}</span>
+      <span className="sx-count" title="אורחים ששובצו מתוך כל האורחים" style={{background:"rgba(255,255,255,.15)",color:"#fff",borderRadius:100,fontSize:12,fontWeight:700,padding:"5px 12px",display:"inline-flex",alignItems:"center",gap:5}}><AppIc id="seating" size={14} color="#B4236A"/>{seated}/{total}</span>
       <SupportMenu event={event}/>
-      <button onClick={()=>onHome?.()} className="sx-home" style={{background:"rgba(255,255,255,.12)",border:"1px solid rgba(255,255,255,.2)",color:"rgba(255,255,255,.8)",cursor:"pointer",fontSize:12,fontWeight:700,fontFamily:"inherit",borderRadius:10,padding:"5px 12px"}}>🏠 דף הבית</button>
+      <button onClick={()=>onHome?.()} className="sx-home" style={{background:"rgba(255,255,255,.12)",border:"1px solid rgba(255,255,255,.2)",color:"rgba(255,255,255,.8)",cursor:"pointer",fontSize:12,fontWeight:700,fontFamily:"inherit",borderRadius:10,padding:"5px 12px"}}>דף הבית</button>
     </header>
 
     <div style={{display:"flex",flex:1,overflow:"hidden"}}>
@@ -5080,10 +5122,10 @@ export function SeatingApp({ user, event, onBack, onUpdate, onLogout, onHome }) 
               <div style={{fontSize:12,fontWeight:800,letterSpacing:".04em",marginBottom:4,color:"#7A3FBF"}}>האירוע הנוכחי</div>
               <div style={{fontSize:15,fontWeight:900,lineHeight:1.3,marginBottom:6}}>{event.name}</div>
               <div style={{display:"flex",alignItems:"center",gap:6,flexWrap:"wrap"}}>
-                {days!==null&&days>=0&&<span style={{background:"#fff",color:"#B4236A",borderRadius:100,padding:"3px 10px",fontSize:12,fontWeight:900}}>⏳ עוד {days} ימים</span>}
-                {event.date&&<span style={{fontSize:12,fontWeight:700,color:"#3E3555"}}>📅 {new Date(event.date).toLocaleDateString("he-IL",{day:"numeric",month:"short"})}</span>}
+                {days!==null&&days>=0&&<span style={{background:"#fff",color:"#B4236A",borderRadius:100,padding:"3px 10px",fontSize:12,fontWeight:900}}>עוד {days} ימים</span>}
+                {event.date&&<span style={{fontSize:12,fontWeight:700,color:"#3E3555"}}><InIc id="cal" s={13}/>{new Date(event.date).toLocaleDateString("he-IL",{day:"numeric",month:"short"})}</span>}
               </div>
-              {event.venue&&<div style={{fontSize:12,color:"#3E3555",marginTop:4}}>📍 {event.venue}</div>}
+              {event.venue&&<div style={{fontSize:12,color:"#3E3555",marginTop:4}}><InIc id="pin" s={13}/>{event.venue}</div>}
             </div>
           </div>
 
@@ -5103,7 +5145,7 @@ export function SeatingApp({ user, event, onBack, onUpdate, onLogout, onHome }) 
                     else if(item.id==="addTable")setModal("addTable");
                     else setScreen(item.id);
                   }}>
-                  <span className="sx-ic"><span>{item.icon}</span></span>
+                  <span className="sx-ic"><span><AppIc id={item.id} size={19}/></span></span>
                   <span style={{flex:1}}>{item.label}</span>
                   {isLocked&&<span title="דורש חבילה" style={{fontSize:12,background:"#FFF4E0",color:"#B07A12",borderRadius:100,padding:"2px 7px",fontWeight:800}}>🔒</span>}
                   {item.id==="tasks"&&(()=>{const n=taskList(event).filter(t=>taskLate(t,event)).length;return n>0&&<span title={`${n} משימות באיחור`} style={{fontSize:12,background:C.danger,color:"#fff",borderRadius:100,padding:"2px 7px",fontWeight:800}}>{n}</span>;})()}
@@ -9894,9 +9936,9 @@ export function GiftsScreen({ event, guests, onReload }) {
           style={{background:"#fff",color:"#4A2C8F",border:"none",borderRadius:100,padding:"10px 18px",fontSize:14,fontWeight:700,cursor:list.length?"pointer":"default",opacity:list.length?1:.5,boxShadow:"0 10px 22px -16px rgba(43,29,63,.55)"}}>⬇️ ייצוא לאקסל</button>
       </div>
       <div className="hm-stats" style={{gridTemplateColumns:"repeat(3,1fr)",marginBottom:14}}>
-        {[["🎁","סה״כ מתנות",fmtShekel(sum),"#DFF6EC",gave.length?`מ-${gave.length} אורחים`:"עוד לא נרשמו"],["💌","נתנו מתנה",gave.length,"#FFE3EE",`מתוך ${list.length} ברשימה`],["📊","ממוצע למתנה",gave.length?fmtShekel(Math.round(sum/gave.length)):"—","#EFE6FF","לפי מה שנרשם"]].map(([ic,l,v,bg,sub])=>(
+        {[["gifts","סה״כ מתנות",fmtShekel(sum),"#DFF6EC",gave.length?`מ-${gave.length} אורחים`:"עוד לא נרשמו"],["invite","נתנו מתנה",gave.length,"#FFE3EE",`מתוך ${list.length} ברשימה`],["budget","ממוצע למתנה",gave.length?fmtShekel(Math.round(sum/gave.length)):"—","#EFE6FF","לפי מה שנרשם"]].map(([ic,l,v,bg,sub])=>(
           <div key={l} className="hm-stat" style={{"--bg":bg,cursor:"default"}}>
-            <span className="t"><i aria-hidden="true">{ic}</i>{l}</span>
+            <span className="t"><i aria-hidden="true"><AppIc id={ic} size={17} color="#4A2C8F"/></i>{l}</span>
             <b dir="ltr" style={{fontSize:"clamp(22px,2.4vw,32px)",textAlign:"right",whiteSpace:"nowrap"}}>{v}</b><small>{sub}</small>
           </div>))}
       </div>
