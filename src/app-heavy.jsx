@@ -46,7 +46,7 @@ export function DateField({ value, onChange, style, compact=false, placeholder="
   return(
     <div onClick={open} style={{...style,position:"relative",display:"flex",alignItems:"center",gap:6,direction:"rtl",textAlign:"right",cursor:"pointer"}}>
       <span style={{flex:1,minWidth:0,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis",color:d?undefined:"#6B6380"}}>{txt}</span>
-      <span aria-hidden="true" style={{flexShrink:0}}>📅</span>
+      <span aria-hidden="true" style={{flexShrink:0}}><AppIc id="cal" size={16}/></span>
       <input ref={ref} type="date" value={value||""} onChange={e=>onChange(e.target.value)} aria-label={txt}
         style={{position:"absolute",inset:0,width:"100%",height:"100%",opacity:0,border:"none",padding:0,margin:0,cursor:"pointer"}}/>
     </div>
@@ -196,7 +196,7 @@ export function VenueInput({ value, onChange, onPick, style, inputStyle, ...rest
         {list.map((v,i)=>(
           <div key={v.name} role="option" aria-selected={i===hi} onMouseDown={e=>{e.preventDefault();pick(v);}} onMouseEnter={()=>setHi(i)}
             style={{padding:"9px 12px",cursor:"pointer",background:i===hi?"#F6F0FF":"#fff",borderBottom:"1px solid #F4EEFC",textAlign:"right"}}>
-            <div style={{fontSize:14,fontWeight:800,color:"#2B1D3F"}}>📍 {v.name}</div>
+            <div style={{fontSize:14,fontWeight:800,color:"#2B1D3F"}}><InIc id="pin"/>{v.name}</div>
             {v.address&&<div style={{fontSize:12,color:"#8A7FA0",marginTop:1}}>{v.address}</div>}
           </div>
         ))}
@@ -226,8 +226,8 @@ export const COUPLE_TYPES={
 export const coupleOf=e=>COUPLE_TYPES[e?.couple_type||e?.settings_json?.coupleType]?(e.couple_type||e.settings_json.coupleType):"mf";
 // בבר/בת מצווה ובברית: בן או בת (settings_json.childGender, בטופס היצירה child_gender)
 export const CHILD_KINDS={
-  bar_mitzvah:{m:{people:"✡️ פרטי חתן המצווה",a:"שם חתן המצווה"},f:{people:"✡️ פרטי כלת המצווה",a:"שם כלת המצווה"}},
-  brit:{m:{people:"👶 פרטי הברית",a:"שם התינוק"},f:{people:"👶 פרטי שמחת הבת",a:"שם התינוקת"}},
+  bar_mitzvah:{m:{people:"פרטי חתן המצווה",a:"שם חתן המצווה"},f:{people:"פרטי כלת המצווה",a:"שם כלת המצווה"}},
+  brit:{m:{people:"פרטי הברית",a:"שם התינוק"},f:{people:"פרטי שמחת הבת",a:"שם התינוקת"}},
 };
 export const eventKind=e=>{const k=EVENT_KINDS[e?.event_type]||EVENT_KINDS.wedding;
   if(k===EVENT_KINDS.wedding)return {...k,...COUPLE_TYPES[coupleOf(e)]};
@@ -306,7 +306,7 @@ export function SmsQuantityPicker({ value, onChange, color=C.blue, baseFee=0, un
         {/* חובה: אם הבסיסית עוד לא נרכשה היא נוספת (₪100) ואי אפשר לבטל; אם כבר נרכשה — לא מחויבים */}
         <label style={{display:"flex",alignItems:"center",gap:8,cursor:"default",fontSize:13,fontWeight:800,color:C.text}}>
           <input type="checkbox" checked disabled readOnly style={{width:18,height:18,accentColor:baseOwned?C.success:C.blueM}}/>
-          🪑 חבילה בסיסית <span style={{fontWeight:600,color:C.muted,fontSize:12}}>(סידורי הושבה + אישורי הגעה)</span>
+          <InIc id="seating"/>חבילה בסיסית <span style={{fontWeight:600,color:C.muted,fontSize:12}}>(סידורי הושבה + אישורי הגעה)</span>
           <span style={{marginRight:"auto",fontWeight:900,color:baseOwned?C.success:C.blue}}>{baseOwned?"✓ כבר ברשותך":`+${fmtShekel(BASIC_PRICE)}`}</span>
         </label>
         {!baseOwned&&<div style={{fontSize:12,color:C.muted,marginTop:6,fontWeight:700}}>נוספת אוטומטית כי עוד לא נרכשה · חד-פעמי</div>}
@@ -315,7 +315,7 @@ export function SmsQuantityPicker({ value, onChange, color=C.blue, baseFee=0, un
       {onCallOn&&<div style={{marginTop:10,background:callOn?"#FFFBEB":"#fff",border:`1.5px solid ${callOn?"#F6C26B":C.border}`,borderRadius:12,padding:"10px 12px"}}>
         <label style={{display:"flex",alignItems:"center",gap:8,cursor:"pointer",fontSize:13,fontWeight:800,color:C.text}}>
           <input type="checkbox" checked={callOn} onChange={e=>onCallOn(e.target.checked)} style={{width:18,height:18,accentColor:"#B45309"}}/>
-          📞 להוסיף מוקד מתקשר <span style={{fontWeight:600,color:C.muted,fontSize:12}}>(נציגים מתקשרים לאורחים שלא אישרו · +{fmtShekel(CALL_RECORD_PRICE)} לרשומה)</span>
+          <InIc id="phone"/>להוסיף מוקד מתקשר <span style={{fontWeight:600,color:C.muted,fontSize:12}}>(נציגים מתקשרים לאורחים שלא אישרו · +{fmtShekel(CALL_RECORD_PRICE)} לרשומה)</span>
         </label>
         {callOn&&onCallRecords&&<div style={{display:"flex",alignItems:"center",gap:8,marginTop:8,fontSize:12.5,color:C.muted,fontWeight:700}}>
           כמה רשומות (אורחים) באירוע?
@@ -328,7 +328,7 @@ export function SmsQuantityPicker({ value, onChange, color=C.blue, baseFee=0, un
           <span>{value.toLocaleString()} {unitWord} × {fmtShekel(unitPrice)}</span><span>{fmtShekel(smsTotal(value,0,unitPrice))}</span>
         </div>
         {callOn&&<div style={{display:"flex",justifyContent:"space-between",fontSize:12.5,color:C.muted,fontWeight:700}}>
-          <span>📞 מוקד מתקשר: {recs.toLocaleString()} רשומות × {fmtShekel(CALL_RECORD_PRICE)}</span><span>{fmtShekel(callTotal(recs))}</span>
+          <span><InIc id="phone"/>מוקד מתקשר: {recs.toLocaleString()} רשומות × {fmtShekel(CALL_RECORD_PRICE)}</span><span>{fmtShekel(callTotal(recs))}</span>
         </div>}
         {baseFee>0&&<div style={{display:"flex",justifyContent:"space-between",fontSize:12.5,color:C.muted,fontWeight:700}}>
           <span>✓ חבילה בסיסית (חד-פעמי)</span><span>{fmtShekel(baseFee)}</span>
@@ -354,7 +354,7 @@ export const saveGuestRow=async(id,patch)=>{
     ({error}=await sb.from("guests").update(rest).eq("id",id));
     if(!error){alert(RELATION_MISSING_MSG);return {ok:true,relationSkipped:true};}
   }
-  if(error){alert("❌ השמירה נכשלה: "+(error.message||"שגיאה לא ידועה"));return {ok:false,error};}
+  if(error){alert("השמירה נכשלה: "+(error.message||"שגיאה לא ידועה"));return {ok:false,error};}
   return {ok:true};
 };
 export const insertGuestRow=async(row)=>{
@@ -364,7 +364,7 @@ export const insertGuestRow=async(row)=>{
     ({data,error}=await sb.from("guests").insert(rest).select().single());
     if(!error)alert(RELATION_MISSING_MSG);
   }
-  if(error)alert("❌ ההוספה נכשלה: "+(error.message||"שגיאה לא ידועה"));
+  if(error)alert("ההוספה נכשלה: "+(error.message||"שגיאה לא ידועה"));
   return {data,error};
 };
 
@@ -629,7 +629,7 @@ export function GoogleContactsImport({ onFile }) {
         <li>העלו כאן את הקובץ שירד (contacts.csv)</li>
       </ol>
       <label style={{background:"#1765CC",color:"#fff",borderRadius:12,padding:"10px 20px",fontSize:14,fontWeight:800,cursor:"pointer",display:"inline-flex",alignItems:"center",gap:8}}>
-        📂 העלאת קובץ מ-Google
+        העלאת קובץ מ-Google
         <input type="file" accept=".csv" style={{display:"none"}} onChange={e=>{const f=e.target.files[0];e.target.value="";if(f)onFile(f);}}/>
       </label>
       <div style={{fontSize:12,color:C.muted,marginTop:8}}>עובד גם עם ייצוא CSV מ-Outlook ומ-iCloud</div>
@@ -989,7 +989,7 @@ export function GuestModal({ guest, eventId, onSave, onClose, existingGuests=[],
       <div style={{position:"fixed",inset:0,zIndex:300,background:"rgba(13,27,75,.5)",backdropFilter:"blur(6px)",display:"flex",alignItems:"flex-end",justifyContent:"center"}} onClick={onClose}>
         <div onClick={e=>e.stopPropagation()} style={{background:"#fff",borderRadius:"24px 24px 0 0",padding:"28px 24px 40px",width:"100%",maxWidth:480,direction:"rtl"}}>
           <div style={{width:40,height:4,borderRadius:2,background:"#E5E7EB",margin:"0 auto 20px"}}/>
-          <div style={{width:60,height:60,borderRadius:18,background:"#FFF8E1",display:"flex",alignItems:"center",justifyContent:"center",fontSize:28,margin:"0 auto 14px"}}>🔍</div>
+          <div style={{width:60,height:60,borderRadius:18,background:"#FFF8E1",display:"flex",alignItems:"center",justifyContent:"center",fontSize:28,margin:"0 auto 14px"}}><AppIc id="search" size={16}/></div>
           <div style={{fontWeight:900,fontSize:18,color:C.text,textAlign:"center",marginBottom:6}}>מצאנו אורח דומה!</div>
           <div style={{fontSize:13,color:C.muted,textAlign:"center",marginBottom:18}}>כבר קיים אורח עם שם או טלפון זהה</div>
           {/* כרטיס האורח הקיים */}
@@ -999,16 +999,16 @@ export function GuestModal({ guest, eventId, onSave, onClose, existingGuests=[],
               <div style={{width:40,height:40,borderRadius:"50%",background:`linear-gradient(135deg,${C.blueM},${C.blueL})`,color:"#fff",display:"flex",alignItems:"center",justifyContent:"center",fontSize:16,fontWeight:800,flexShrink:0}}>{ini(dupGuest.name)}</div>
               <div>
                 <div style={{fontSize:15,fontWeight:800,color:C.text}}>{dupGuest.name}</div>
-                {dupGuest.phone&&<div style={{fontSize:12,color:C.muted,marginTop:2}}>📞 {dupGuest.phone}</div>}
+                {dupGuest.phone&&<div style={{fontSize:12,color:C.muted,marginTop:2}}><InIc id="phone"/>{dupGuest.phone}</div>}
                 <div style={{fontSize:12,color:C.muted,marginTop:2}}>
-                  {dupGuest.rsvp==="confirmed"?"✅ מגיע":dupGuest.rsvp==="declined"?"❌ לא מגיע":"⏳ ממתין"}
+                  {dupGuest.rsvp==="confirmed"?"מגיע":dupGuest.rsvp==="declined"?"לא מגיע":"ממתין"}
                 </div>
               </div>
             </div>
           </div>
           <div style={{display:"flex",flexDirection:"column",gap:10}}>
             <button onClick={()=>onSave({name:name.trim(),phone:phone.trim(),rsvp,guest_count:count},true)} style={{width:"100%",background:`linear-gradient(135deg,${C.blueM},${C.blueL})`,color:"#fff",border:"none",borderRadius:14,padding:"14px",fontSize:15,fontWeight:700,cursor:"pointer",fontFamily:"inherit"}}>
-              ➕ הוסף כאורח חדש בנפרד
+              <InIc id="add"/>הוסף כאורח חדש בנפרד
             </button>
             <button onClick={()=>setDupGuest(null)} style={{width:"100%",background:"#fff",color:C.text,border:`1.5px solid ${C.border}`,borderRadius:14,padding:"13px",fontSize:14,fontWeight:700,cursor:"pointer",fontFamily:"inherit"}}>
               ← חזרה לטופס
@@ -1023,7 +1023,7 @@ export function GuestModal({ guest, eventId, onSave, onClose, existingGuests=[],
     <div style={{position:"fixed",inset:0,zIndex:300,background:"rgba(13,27,75,.5)",backdropFilter:"blur(6px)",display:"flex",alignItems:desktop?"center":"flex-end",justifyContent:"center"}} onClick={onClose}>
       <div onClick={e=>e.stopPropagation()} style={{background:"#fff",borderRadius:desktop?"20px":"24px 24px 0 0",padding:"24px 24px 40px",width:"100%",maxWidth:480,direction:"rtl",maxHeight:"90vh",overflowY:"auto"}}>
         <div style={{width:40,height:4,borderRadius:2,background:"#E5E7EB",margin:"0 auto 20px"}}/>
-        <div style={{fontWeight:800,fontSize:18,color:C.text,marginBottom:18}}>{isEdit?"✏️ עריכת אורח":"➕ הוסף אורח"}</div>
+        <div style={{fontWeight:800,fontSize:18,color:C.text,marginBottom:18}}>{isEdit?"עריכת אורח":"הוסף אורח"}</div>
 
         <div style={{fontSize:12,fontWeight:700,color:C.muted,marginBottom:6}}>שם מלא *</div>
         <input value={name} onChange={e=>setName(e.target.value)} onBlur={moveNamePhone} placeholder="ישראל ישראלי" aria-label="שם מלא"
@@ -1042,7 +1042,7 @@ export function GuestModal({ guest, eventId, onSave, onClose, existingGuests=[],
 
         <div style={{fontSize:12,fontWeight:700,color:C.muted,marginBottom:8}}>סטטוס הגעה</div>
         <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:8,marginBottom:16}}>
-          {[["confirmed","✓ מגיע","#F0FFF6",C.success],["pending","⏳ ממתין",C.blueXL,C.blue],["declined","✗ לא מגיע","#FEF2F2",C.danger]].map(([v,l,bg,col])=>(
+          {[["confirmed","✓ מגיע","#F0FFF6",C.success],["pending","ממתין",C.blueXL,C.blue],["declined","✗ לא מגיע","#FEF2F2",C.danger]].map(([v,l,bg,col])=>(
             <button key={v} onClick={()=>setRsvp(v)} style={{background:rsvp===v?col:bg,color:rsvp===v?"#fff":col,border:`2px solid ${rsvp===v?col:C.border}`,borderRadius:12,padding:"10px 6px",cursor:"pointer",fontFamily:"inherit",fontSize:12,fontWeight:700,transition:"all .15s"}}>{l}</button>
           ))}
         </div>
@@ -1104,10 +1104,10 @@ export function GuestModal({ guest, eventId, onSave, onClose, existingGuests=[],
         {/* אירוע בהפרדה: אורח שסימן גם גברים וגם נשים — אפשר לפצל לשתי רשומות כדי להושיב כל חלק בשולחן שלו */}
         {isEdit&&onSplit&&(()=>{const x=guest.rsvp_extra||{},m=+x.men||0,w=+x.women||0;if(!(m>0&&w>0))return null;return(
           <div style={{background:"#F7F3FB",borderRadius:14,padding:"12px 14px",marginBottom:12}}>
-            <div style={{fontSize:13,fontWeight:800,color:C.text,marginBottom:4}}>👨 {m} גברים · 👩 {w} נשים</div>
+            <div style={{fontSize:13,fontWeight:800,color:C.text,marginBottom:4}}>{m} גברים · 👩 {w} נשים</div>
             <div style={{fontSize:12,color:C.muted,lineHeight:1.5,marginBottom:8}}>כדי להושיב את הגברים ואת הנשים בשולחנות נפרדים, מפצלים לשתי רשומות. ההודעות ימשיכו להגיע לנייד פעם אחת בלבד.</div>
             <button type="button" disabled={busy} onClick={async()=>{setBusy(true);await onSplit(guest);setBusy(false);}}
-              style={{width:"100%",background:"#fff",border:`1.5px solid ${C.border}`,borderRadius:12,padding:"10px",fontSize:14,fontWeight:800,color:C.text,cursor:"pointer",fontFamily:"inherit"}}>{busy?"מפצל...":"✂️ פיצול לגברים ולנשים"}</button>
+              style={{width:"100%",background:"#fff",border:`1.5px solid ${C.border}`,borderRadius:12,padding:"10px",fontSize:14,fontWeight:800,color:C.text,cursor:"pointer",fontFamily:"inherit"}}>{busy?"מפצל...":"פיצול לגברים ולנשים"}</button>
           </div>);})()}
 
         <button onClick={handleSave} disabled={!name.trim()}
@@ -1128,7 +1128,7 @@ export function ReceiptModal({ tables, onClose }) {
       <div style={{width:40,height:4,borderRadius:2,background:C.border,margin:"0 auto 20px"}}/>
       <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:18}}>
         <div style={{display:"flex",alignItems:"center",gap:10}}>
-          <div style={{width:42,height:42,borderRadius:13,background:`linear-gradient(135deg,${C.blueM},${C.blueL})`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:20}}>🖨️</div>
+          <div style={{width:42,height:42,borderRadius:13,background:`linear-gradient(135deg,${C.blueM},${C.blueL})`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:20}}><AppIc id="print" size={16}/></div>
           <div><div style={{fontWeight:800,fontSize:16,color:C.text}}>חיפוש אורח</div><div style={{fontSize:12,color:C.muted}}>הדפסת פתק שולחן</div></div>
         </div>
         <button onClick={onClose} style={{background:C.blueXL,border:`1px solid ${C.border}`,borderRadius:10,padding:"7px 14px",fontSize:13,fontWeight:700,color:C.blue,cursor:"pointer",fontFamily:"inherit"}}>✕ סגור</button>
@@ -1148,11 +1148,11 @@ export function ReceiptModal({ tables, onClose }) {
         </div>
         <div style={{padding:"0 12px 12px",display:"flex",gap:8}}>
           <button onClick={()=>{setRes(null);setQ("");}} style={{flex:1,background:C.surface,color:C.blue,border:`1.5px solid ${C.border}`,borderRadius:12,padding:"11px",fontSize:14,fontWeight:700,cursor:"pointer",fontFamily:"inherit"}}>← חזרה</button>
-          <button onClick={print} style={{flex:2,background:`linear-gradient(135deg,${C.blueM},${C.blueL})`,color:"#fff",border:"none",borderRadius:12,padding:"11px",fontSize:14,fontWeight:700,cursor:"pointer",fontFamily:"inherit"}}>🖨️ הדפס פתק</button>
+          <button onClick={print} style={{flex:2,background:`linear-gradient(135deg,${C.blueM},${C.blueL})`,color:"#fff",border:"none",borderRadius:12,padding:"11px",fontSize:14,fontWeight:700,cursor:"pointer",fontFamily:"inherit"}}><InIc id="print"/>הדפס פתק</button>
         </div>
       </div>}
       {nf&&<div style={{background:"#FEF2F2",border:`1px solid ${C.danger}30`,borderRadius:12,padding:"12px",textAlign:"center",color:C.danger,fontSize:14,marginBottom:12}}>לא נמצא "{q}"</div>}
-      {!q&&<div style={{textAlign:"center",color:C.muted,fontSize:14,padding:"20px 0"}}>🔍 הקלד שם לחיפוש</div>}
+      {!q&&<div style={{textAlign:"center",color:C.muted,fontSize:14,padding:"20px 0"}}><InIc id="search"/>הקלד שם לחיפוש</div>}
     </div>
   </div>);
 }
@@ -1205,7 +1205,7 @@ export function HamburgerMenu({ onOpenAuth, onClose, onVenuePage, onLogout }) {
           {onLogout ? (
             <button onClick={()=>{onLogout();onClose();}}
               style={{background:"#FEF2F2",color:C.danger,border:`1.5px solid ${C.danger}30`,borderRadius:10,padding:"12px",fontSize:14,fontWeight:700,cursor:"pointer",fontFamily:"inherit"}}>
-              🚪 התנתק
+              התנתק
             </button>
           ) : (
             <>
@@ -1225,7 +1225,7 @@ export function HamburgerMenu({ onOpenAuth, onClose, onVenuePage, onLogout }) {
           <a href={contactUrl()} style={{display:"flex",alignItems:"center",gap:8,textDecoration:"none",color:C.muted,fontSize:12,fontWeight:600}}>
             <span style={{fontSize:15}}>{SUPPORT_WA?"💬":"✉️"}</span> {SUPPORT_WA?"לחץ לצ'אט ב-WhatsApp":SUPPORT_MAIL}
           </a>
-          {SUPPORT_PHONE&&<div style={{fontSize:12,color:C.muted,marginTop:4}}>📞 {SUPPORT_PHONE} · א׳-ה׳ 9:00-17:00</div>}
+          {SUPPORT_PHONE&&<div style={{fontSize:12,color:C.muted,marginTop:4}}><InIc id="phone"/>{SUPPORT_PHONE} · א׳-ה׳ 9:00-17:00</div>}
         </div>
       </div>
     </>
@@ -1595,7 +1595,7 @@ export function EventPicker({ user, onSelect, onLogout, onBackToLanding }) {
     if(error){alert("יצירת האירוע נכשלה: "+error.message);return;}
     onSelect(data);
   };
-  const eventTypes=[["wedding","💍 חתונה"],["bar_mitzvah","✡️ בר/ת מצווה"],["brit","👶 ברית"],["business","💼 עסקי"],["other","🎉 אחר"]];
+  const eventTypes=[["wedding","חתונה"],["bar_mitzvah","בר/ת מצווה"],["brit","ברית"],["business","עסקי"],["other","אחר"]];
 
   useEffect(()=>{loadEvents();},[]);
 
@@ -1619,7 +1619,7 @@ export function EventPicker({ user, onSelect, onLogout, onBackToLanding }) {
       </div>
 
       {showForm&&<Card style={{padding:18,marginBottom:16,border:`1.5px solid ${C.blueL}`}}>
-        <div style={{fontSize:15,fontWeight:800,color:C.text,marginBottom:14}}>✨ יצירת אירוע חדש</div>
+        <div style={{fontSize:15,fontWeight:800,color:C.text,marginBottom:14}}><InIc id="ai"/>יצירת אירוע חדש</div>
 
         <div style={{fontSize:12,fontWeight:700,color:C.muted,marginBottom:8}}>סוג האירוע</div>
         <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:7,marginBottom:14}}>
@@ -1670,7 +1670,7 @@ export function EventPicker({ user, onSelect, onLogout, onBackToLanding }) {
         <textarea value={form.welcome_text} onChange={e=>setForm(f=>({...f,welcome_text:e.target.value}))} placeholder="אנו שמחים להזמין אתכם לחגוג איתנו..."
           style={{width:"100%",background:C.blueXL,border:`1.5px solid ${C.border}`,borderRadius:11,padding:"11px 14px",fontSize:14,color:C.text,outline:"none",fontFamily:"inherit",boxSizing:"border-box",minHeight:70,resize:"vertical",marginBottom:14}}/>
 
-        <Btn primary full disabled={creating||!form.name.trim()} onClick={create}>{creating?"יוצר...":"✨ צור אירוע ←"}</Btn>
+        <Btn primary full disabled={creating||!form.name.trim()} onClick={create}>{creating?"יוצר...":"צור אירוע ←"}</Btn>
       </Card>}
 
       {loading?<div style={{display:"flex",justifyContent:"center",padding:48}}><Spinner size={36}/></div>
@@ -1683,7 +1683,7 @@ export function EventPicker({ user, onSelect, onLogout, onBackToLanding }) {
               {ev.date&&<div style={{fontSize:12,color:C.muted,marginTop:1}}><InIc id="cal" s={13}/>{new Date(ev.date).toLocaleDateString("he-IL",{day:"numeric",month:"long",year:"numeric"})}</div>}
               {ev.venue&&<div style={{fontSize:12,color:C.muted}}><InIc id="pin" s={13}/>{ev.venue}</div>}
             </div>
-            <button onClick={e=>{e.stopPropagation();setEditEvent(ev);}} style={{background:C.blueXL,border:`2px solid ${C.blueL}`,borderRadius:10,width:38,height:38,display:"flex",alignItems:"center",justifyContent:"center",cursor:"pointer",fontSize:16,flexShrink:0}}>✏️</button>
+            <button onClick={e=>{e.stopPropagation();setEditEvent(ev);}} style={{background:C.blueXL,border:`2px solid ${C.blueL}`,borderRadius:10,width:38,height:38,display:"flex",alignItems:"center",justifyContent:"center",cursor:"pointer",fontSize:16,flexShrink:0}}><AppIc id="edit" size={16}/></button>
           </Card>))}
         </div>
       }
@@ -1693,11 +1693,11 @@ export function EventPicker({ user, onSelect, onLogout, onBackToLanding }) {
       <div style={{position:"fixed",inset:0,zIndex:300,background:"rgba(13,27,75,.5)",backdropFilter:"blur(6px)",display:"flex",alignItems:"flex-end",justifyContent:"center"}} onClick={()=>setEditEvent(null)}>
         <div onClick={e=>e.stopPropagation()} style={{background:"#fff",borderRadius:"24px 24px 0 0",padding:"24px 24px 40px",width:"100%",maxWidth:480,direction:"rtl",maxHeight:"90vh",overflowY:"auto"}}>
           <div style={{width:40,height:4,borderRadius:2,background:"#E5E7EB",margin:"0 auto 20px"}}/>
-          <div style={{fontWeight:800,fontSize:18,color:C.text,marginBottom:16}}>✏️ עריכת אירוע</div>
+          <div style={{fontWeight:800,fontSize:18,color:C.text,marginBottom:16}}><InIc id="edit"/>עריכת אירוע</div>
 
           <div style={{fontSize:12,fontWeight:700,color:C.muted,marginBottom:8}}>סוג האירוע</div>
           <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:7,marginBottom:14}}>
-            {[["wedding","💍 חתונה"],["bar_mitzvah","✡️ בר/ת מצווה"],["brit","👶 ברית"],["business","💼 עסקי"],["other","🎉 אחר"]].map(([v,l])=>(
+            {[["wedding","חתונה"],["bar_mitzvah","בר/ת מצווה"],["brit","ברית"],["business","עסקי"],["other","אחר"]].map(([v,l])=>(
               <button key={v} onClick={()=>setEditEvent(ev=>({...ev,event_type:v}))} style={{background:(editEvent.event_type||"wedding")===v?`linear-gradient(135deg,${C.blueM},${C.blueL})`:C.blueXL,color:(editEvent.event_type||"wedding")===v?"#fff":C.text,border:`2px solid ${(editEvent.event_type||"wedding")===v?"transparent":C.border}`,borderRadius:11,padding:"9px",fontSize:13,fontWeight:700,cursor:"pointer",fontFamily:"inherit"}}>{l}</button>
             ))}
           </div>
@@ -1726,7 +1726,7 @@ export function EventPicker({ user, onSelect, onLogout, onBackToLanding }) {
               style={{width:"100%",background:C.blueXL,border:`1.5px solid ${C.border}`,borderRadius:10,padding:"11px 14px",fontSize:14,color:C.text,outline:"none",fontFamily:"inherit",boxSizing:"border-box",minHeight:70,resize:"vertical"}}/>
           </div>
           <button onClick={()=>updateEvent(editEvent)} style={{width:"100%",background:`linear-gradient(135deg,${C.blueM},${C.blueL})`,color:"#fff",border:"none",borderRadius:14,padding:"14px",fontSize:16,fontWeight:700,cursor:"pointer",fontFamily:"inherit",boxShadow:`0 4px 14px ${C.blueL}44`}}>
-            💾 שמור שינויים
+            <InIc id="save"/>שמור שינויים
           </button>
         </div>
       </div>
@@ -1738,18 +1738,18 @@ export function EventPicker({ user, onSelect, onLogout, onBackToLanding }) {
 // ─── תפריט הטלפון: גיליון מלמטה. "msgs" = הודעות לאורחים, "more" = כל המסכים לפי נושא ───
 export const MNAV_GROUPS={
   msgs:[{t:"הודעות לאורחים",items:[
-    {id:"sms",ic:"📱",l:"הודעות SMS",d:"הזמנה, תזכורת, מספר שולחן ותודה",bg:"#FFF5E6"},
-    {id:"whatsapp",ic:"💬",l:"WhatsApp",d:"הודעה אישית לכל אורח",bg:"#E9F7EF"},
-    {id:"invite",ic:"💌",l:"הזמנה דיגיטלית",d:"העיצוב והקישור שהאורחים מקבלים",bg:"#FFE9DC"},
+    {id:"sms",ic:<AppIc id="sms" size={18} color="#4A2C8F"/>,l:"הודעות SMS",d:"הזמנה, תזכורת, מספר שולחן ותודה",bg:"#FFF5E6"},
+    {id:"whatsapp",ic:<AppIc id="whatsapp" size={18} color="#4A2C8F"/>,l:"WhatsApp",d:"הודעה אישית לכל אורח",bg:"#E9F7EF"},
+    {id:"invite",ic:<AppIc id="invite" size={18} color="#4A2C8F"/>,l:"הזמנה דיגיטלית",d:"העיצוב והקישור שהאורחים מקבלים",bg:"#FFE9DC"},
   ]}],
   more:[
     {t:"האירוע",items:[
-      {id:"settings",ic:"📋",l:"פרטי האירוע",bg:"#F4EEFC"},{id:"invite",ic:"💌",l:"הזמנה דיגיטלית",bg:"#FFE9DC"},
-      {id:"tasks",ic:"✅",l:"משימות",bg:"#E9F7EF"},{id:"budget",ic:"💰",l:"תקציב",bg:"#FFFBE6"},{id:"gifts",ic:"🎁",l:"מתנות",bg:"#FFF0F6"}]},
+      {id:"settings",ic:<AppIc id="settings" size={18} color="#4A2C8F"/>,l:"פרטי האירוע",bg:"#F4EEFC"},{id:"invite",ic:<AppIc id="invite" size={18} color="#4A2C8F"/>,l:"הזמנה דיגיטלית",bg:"#FFE9DC"},
+      {id:"tasks",ic:<AppIc id="ok" size={18} color="#4A2C8F"/>,l:"משימות",bg:"#E9F7EF"},{id:"budget",ic:<AppIc id="budget" size={18} color="#4A2C8F"/>,l:"תקציב",bg:"#FFFBE6"},{id:"gifts",ic:<AppIc id="gifts" size={18} color="#4A2C8F"/>,l:"מתנות",bg:"#FFF0F6"}]},
     {t:"אורחים והושבה",items:[
-      {id:"rsvp",ic:"👥",l:"ניהול אורחים",bg:"#EFE6FF"},{id:"add",ic:"➕",l:"הוספת אורח",bg:"#FFF6EF"},
-      {id:"import",ic:"📊",l:"ייבוא מאקסל",bg:"#E9F7EF"},{id:"seating",ic:"🪑",l:"סידורי הושבה",bg:"#FFE3EE"},{id:"checkin",ic:"📷",l:"כניסה לאולם",bg:"#EEF7FF"}]},
-    {t:"הודעות לאורחים",items:[{id:"sms",ic:"📱",l:"הודעות SMS",bg:"#FFF5E6"},{id:"whatsapp",ic:"💬",l:"WhatsApp",bg:"#E9F7EF"}]},
+      {id:"rsvp",ic:<AppIc id="rsvp" size={18} color="#4A2C8F"/>,l:"ניהול אורחים",bg:"#EFE6FF"},{id:"add",ic:"➕",l:"הוספת אורח",bg:"#FFF6EF"},
+      {id:"import",ic:<AppIc id="import" size={18} color="#4A2C8F"/>,l:"ייבוא מאקסל",bg:"#E9F7EF"},{id:"seating",ic:<AppIc id="seating" size={18} color="#4A2C8F"/>,l:"סידורי הושבה",bg:"#FFE3EE"},{id:"checkin",ic:"📷",l:"כניסה לאולם",bg:"#EEF7FF"}]},
+    {t:"הודעות לאורחים",items:[{id:"sms",ic:<AppIc id="sms" size={18} color="#4A2C8F"/>,l:"הודעות SMS",bg:"#FFF5E6"},{id:"whatsapp",ic:<AppIc id="whatsapp" size={18} color="#4A2C8F"/>,l:"WhatsApp",bg:"#E9F7EF"}]},
     {t:"החשבון",items:[
       {id:"packages",ic:"📦",l:"חבילות",bg:"#FFF0FB"},{id:"vendors",ic:"💡",l:"ספקים ומחירים",bg:"#F4EEFF"},{id:"user_settings",ic:"⚙️",l:"הגדרות",bg:"#F5F5F5"}]},
   ],
@@ -1795,9 +1795,23 @@ const APP_IC={
   pin:<><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></>,
   link:<><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7L11.5 6.8"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.5-1.5"/></>,
   photo:<><rect x="3" y="5" width="18" height="14" rx="2.3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/></>,
+  warn:<><path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.5v.01"/></>,
+  print:<><path d="M7 9V3.5h10V9"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v6.5H7z"/></>,
+  edit:<><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></>,
+  trash:<><path d="M4 7h16M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13M9 7V4h6v3"/></>,
+  save:<><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h7V3M8 21v-7h8v7"/></>,
+  download:<><path d="M12 4v11M7 10l5 5 5-5"/><path d="M4 19h16"/></>,
+  star:<><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/></>,
+  phone:<><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></>,
+  lock:<><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></>,
+  eye:<><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></>,
+  ai:<><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></>,
+  user:<><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/></>,
+  search:<><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></>,
+  bell:<><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></>,
 };
-// אייקון קטן בתוך שורת טקסט (תאריך, מקום, כפתורים)
-const InIc=({id,c="#7C4DDB",s=16})=><span style={{display:"inline-flex",verticalAlign:"-3px",marginInlineEnd:5}}><AppIc id={id} size={s} color={c}/></span>;
+// אייקון קטן בתוך שורת טקסט (תאריך, מקום, כפתורים) — בצבע הטקסט שסביבו
+const InIc=({id,c="currentColor",s=16})=><span style={{display:"inline-flex",verticalAlign:"-3px",marginInlineEnd:5}}><AppIc id={id} size={s} color={c}/></span>;
 export function AppIc({ id, size=20, color="currentColor", sw=1.8 }){
   const p=APP_IC[id];if(!p)return null;
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{display:"block",flexShrink:0}}>{p}</svg>;
@@ -1857,7 +1871,7 @@ export function BottomNav({ active, onChange, userPackages=[], totalGuests=0, tr
           style={{flex:1,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:2,border:"none",background:"none",cursor:"pointer",fontFamily:"inherit",padding:"6px 0",position:"relative",opacity:item.locked?.5:1}}>
           <span style={{lineHeight:1,display:"inline-flex"}}><AppIc id={item.id} size={22} sw={item.on?2.1:1.8} color={item.on?"#D63F7B":"#7A6F8C"}/></span>
           <span style={{fontSize:12,fontWeight:700,color:item.on?C.blue:C.muted}}>{item.label}</span>
-          {item.locked&&<span style={{position:"absolute",top:4,left:"50%",transform:"translateX(-50%)",fontSize:8,background:"#FEF3C7",color:"#B45309",borderRadius:4,padding:"1px 4px",fontWeight:800}}>🔒</span>}
+          {item.locked&&<span style={{position:"absolute",top:4,left:"50%",transform:"translateX(-50%)",fontSize:8,background:"#FEF3C7",color:"#B45309",borderRadius:4,padding:"1px 4px",fontWeight:800}}><AppIc id="lock" size={16}/></span>}
           {item.on&&<div style={{position:"absolute",bottom:0,width:32,height:3,borderRadius:"3px 3px 0 0",background:`linear-gradient(90deg,${C.blueM},${C.blueL})`}}/>}
         </button>
       ))}
@@ -1876,7 +1890,7 @@ export function EditTableModal({ table, onSave, onDelete, onClose, genderOn=fals
     <div style={{position:"fixed",inset:0,zIndex:300,background:"rgba(13,27,75,.5)",backdropFilter:"blur(6px)",display:"flex",alignItems:"flex-end",justifyContent:"center"}} onClick={onClose}>
       <div onClick={e=>e.stopPropagation()} style={{background:"#fff",borderRadius:"24px 24px 0 0",padding:"24px 24px 40px",width:"100%",maxWidth:480,direction:"rtl"}}>
         <div style={{width:40,height:4,borderRadius:2,background:"#E5E7EB",margin:"0 auto 20px"}}/>
-        <div style={{fontWeight:800,fontSize:18,color:C.text,marginBottom:4}}>✏️ עריכת שולחן</div>
+        <div style={{fontWeight:800,fontSize:18,color:C.text,marginBottom:4}}><InIc id="edit"/>עריכת שולחן</div>
         <div style={{fontSize:13,color:C.muted,marginBottom:18}}>שנה שם, סוג או מספר מקומות</div>
 
         <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:10,marginBottom:16}}>
@@ -1913,14 +1927,14 @@ export function EditTableModal({ table, onSave, onDelete, onClose, genderOn=fals
         {genderOn&&<div role="radiogroup" aria-label="השולחן מיועד ל" style={{marginBottom:18}}>
           <div style={{fontSize:12,fontWeight:800,color:C.muted,marginBottom:6}}>השולחן מיועד ל</div>
           <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:8}}>
-            {[["","מעורב","#F6F0FF",C.text],["m","👨 גברים","#E8F1FF","#1B3A8C"],["w","👩 נשים","#FDECF4","#A3245E"]].map(([k,l,bg,fg])=>(
+            {[["","מעורב","#F6F0FF",C.text],["m","גברים","#E8F1FF","#1B3A8C"],["w","נשים","#FDECF4","#A3245E"]].map(([k,l,bg,fg])=>(
               <button key={k||"mix"} type="button" role="radio" aria-checked={gender===k} onClick={()=>setGender(k)}
                 style={{background:gender===k?fg:bg,color:gender===k?"#fff":fg,border:"none",borderRadius:12,padding:"11px 6px",fontSize:14,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>{l}</button>))}
           </div>
         </div>}
 
         <div style={{display:"flex",gap:10}}>
-          <button onClick={()=>onDelete(table.id)} style={{background:"#FEF2F2",color:C.danger,border:`1px solid ${C.danger}30`,borderRadius:12,padding:"12px 18px",fontSize:14,fontWeight:700,cursor:"pointer",fontFamily:"inherit"}}>🗑️ מחק</button>
+          <button onClick={()=>onDelete(table.id)} style={{background:"#FEF2F2",color:C.danger,border:`1px solid ${C.danger}30`,borderRadius:12,padding:"12px 18px",fontSize:14,fontWeight:700,cursor:"pointer",fontFamily:"inherit"}}><InIc id="trash"/>מחק</button>
           <button onClick={()=>name.trim()&&onSave(table.id,name,type,seats,parseInt(num,10)||null,genderOn?gender:undefined)} disabled={!name.trim()} style={{flex:1,background:name.trim()?`linear-gradient(135deg,${C.blueM},${C.blueL})`:"#F6F0FF",color:name.trim()?"#fff":C.muted,border:"none",borderRadius:12,padding:"12px",fontSize:15,fontWeight:700,cursor:name.trim()?"pointer":"default",fontFamily:"inherit"}}>
             שמור שינויים ✓
           </button>
@@ -2013,7 +2027,7 @@ export function MobileHallMap({ tables, items=[], hallBox, picked, onTable, onIt
               boxShadow:moving?"0 14px 26px -10px rgba(91,60,140,.55)":"none",
               display:"flex",alignItems:"center",justifyContent:"center",gap:fs*.3,fontSize:fs,fontWeight:800,color:"#4A2C8F",overflow:"hidden",whiteSpace:"nowrap",textAlign:"center",lineHeight:1}}>
             <span aria-hidden="true">{K.icon}</span>{iw>fs*5&&<span dir="rtl" style={{overflow:"hidden",textOverflow:"ellipsis"}}>{label}</span>}
-            {i.locked&&<span aria-hidden="true" style={{fontSize:fs*.8}}>🔒</span>}
+            {i.locked&&<span aria-hidden="true" style={{fontSize:fs*.8}}><AppIc id="lock" size={16}/></span>}
           </button>);})}
         {/* שולחן: הגודל, המסגרת והכיתוב יחסיים לזום — כמו ציור, כך שבשום זום שולחנות לא עולים זה על זה */}
         {tables.map(t0=>{
@@ -2033,7 +2047,7 @@ export function MobileHallMap({ tables, items=[], hallBox, picked, onTable, onIt
               display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",lineHeight:1.05,fontFamily:"inherit"}}>
             <b style={{fontSize:u*.3,color:C.text}}>{t.num||""}</b>
             <span style={{fontSize:u*.19,fontWeight:700,color:full?C.danger:"#5F5675",fontVariantNumeric:"tabular-nums"}}>{n}/{t.seats}</span>
-            {lockedIds&&lockedIds.has(t.id)&&<span aria-hidden="true" style={{position:"absolute",top:-u*.08,left:-u*.08,fontSize:u*.18}}>🔒</span>}
+            {lockedIds&&lockedIds.has(t.id)&&<span aria-hidden="true" style={{position:"absolute",top:-u*.08,left:-u*.08,fontSize:u*.18}}><AppIc id="lock" size={16}/></span>}
             {/* אירוע בהפרדה: שולחן גברים / נשים */}
             {t.gender&&<span aria-hidden="true" style={{position:"absolute",top:-u*.1,right:-u*.1,width:u*.34,height:u*.34,borderRadius:"50%",display:"flex",alignItems:"center",justifyContent:"center",fontSize:u*.2,
               background:t.gender==="m"?"#E8F1FF":"#FDECF4",border:`1.5px solid ${t.gender==="m"?"#1B3A8C":"#A3245E"}`}}>{t.gender==="m"?"👨":"👩"}</span>}
@@ -2062,18 +2076,18 @@ export function MobileMapBar({ tools, onAddTable, onPrint, onPrintCards, onTempl
   return(<>
     <div role="toolbar" aria-label="כלי המפה" style={{display:"flex",gap:compact?6:8,overflowX:"auto",padding:compact?"0 0 6px":"2px 0 10px",scrollbarWidth:"none"}}>
       <button type="button" style={prim} onClick={onAddTable}>+ שולחן</button>
-      <button type="button" style={{...chip,opacity:locked?.5:1}} disabled={locked} onClick={()=>setOpen("add")} aria-haspopup="dialog">➕ הוסף לאולם</button>
-      <button type="button" style={chip} onClick={()=>setOpen("tools")} aria-haspopup="dialog">🛠 כלים{locked?" · 🔒":""}</button>
+      <button type="button" style={{...chip,opacity:locked?.5:1}} disabled={locked} onClick={()=>setOpen("add")} aria-haspopup="dialog"><InIc id="add"/>הוסף לאולם</button>
+      <button type="button" style={chip} onClick={()=>setOpen("tools")} aria-haspopup="dialog">כלים{locked?" · 🔒":""}</button>
       {full
         ?<button type="button" style={chip} onClick={onExitFull}>✕ יציאה</button>
-        :<button type="button" style={chip} onClick={onEnterFull}>⛶ מסך מלא</button>}
+        :<button type="button" style={chip} onClick={onEnterFull}>מסך מלא</button>}
     </div>
     {open&&<div onClick={()=>setOpen(null)} style={{position:"fixed",inset:0,background:"rgba(43,29,63,.35)",zIndex:1100,display:"flex",alignItems:"flex-end"}}>
       <div role="dialog" aria-modal="true" aria-label={open==="add"?"הוספה לאולם":"כלי המפה"} onClick={e=>e.stopPropagation()}
         style={{background:"#fff",width:"100%",borderRadius:"22px 22px 0 0",padding:"10px 14px calc(16px + env(safe-area-inset-bottom))",maxHeight:"78dvh",overflowY:"auto",direction:"rtl",fontFamily:"'Heebo',sans-serif"}}>
         <div aria-hidden="true" style={{width:44,height:5,borderRadius:9,background:"#E4DAF0",margin:"0 auto 10px"}}/>
         {open==="add"&&<>
-          <div style={{fontSize:16,fontWeight:900,color:"#2B1D3F",margin:"0 6px 8px"}}>➕ הוספה לאולם</div>
+          <div style={{fontSize:16,fontWeight:900,color:"#2B1D3F",margin:"0 6px 8px"}}><InIc id="add"/>הוספה לאולם</div>
           <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:6}}>
             {Object.entries(HALL_ITEM_KINDS).map(([k,K])=>(
               <button key={k} type="button" onClick={go(()=>T.addItem&&T.addItem(k))} style={{...row,background:"#FBF8FE",fontSize:14,fontWeight:800}}>
@@ -2082,7 +2096,7 @@ export function MobileMapBar({ tools, onAddTable, onPrint, onPrintCards, onTempl
           </div>
         </>}
         {open==="tools"&&<>
-          <div style={{fontSize:16,fontWeight:900,color:"#2B1D3F",margin:"0 6px 6px"}}>🛠 כלי המפה</div>
+          <div style={{fontSize:16,fontWeight:900,color:"#2B1D3F",margin:"0 6px 6px"}}>כלי המפה</div>
           {[
             ["✨","סידור מושלם","שולחנות בשורות ישרות מסביב לבמה ולרחבה",T.perfect,locked],
             ["📐","יישור","מיישר לשורות, קרוב למקום שבו הנחתם",T.align,locked],
@@ -2099,7 +2113,7 @@ export function MobileMapBar({ tools, onAddTable, onPrint, onPrintCards, onTempl
             </button>))}
           {/* גודל האולם: עוד שורות/עמודות של ריבועים ריקים — אותו גודל גם במפה במחשב */}
           {T.setExtra&&!locked&&<div style={{margin:"8px 6px 0",padding:"12px",background:"#FBF8FE",borderRadius:14}}>
-            <div style={{fontSize:14,fontWeight:900,color:"#2B1D3F",marginBottom:8}}>↔ גודל האולם</div>
+            <div style={{fontSize:14,fontWeight:900,color:"#2B1D3F",marginBottom:8}}>גודל האולם</div>
             {[["w","רוחב"],["h","אורך"]].map(([k,l])=>{const n=ex[k]||0;return(
               <div key={k} style={{display:"flex",alignItems:"center",gap:10,marginBottom:6}}>
                 <span style={{flex:1,fontSize:14,fontWeight:700,color:"#4A4060"}}>{l}{n?` (+${n})`:""}</span>
@@ -2153,14 +2167,14 @@ export function MobileSeating({ genderOn=false, tables, items=[], hallBox, mapTo
     </div>}
 
     <div style={{display:"flex",background:C.surface,borderBottom:`1px solid ${C.border}`,flexShrink:0}}>
-      {[["guests",`👥 אורחים (${guests.length})`],["tables",`🪑 שולחנות (${tables.length})`],...(PHONE_MAP?[["map","🗺️ מפה"]]:[])].map(([v,l])=>(
+      {[["guests",`👥 אורחים (${guests.length})`],["tables",`🪑 שולחנות (${tables.length})`],...(PHONE_MAP?[["map","מפה"]]:[])].map(([v,l])=>(
         <button key={v} onClick={()=>setTab(v)} aria-pressed={tab===v} style={{flex:1,padding:"14px 0",border:"none",borderBottom:`3px solid ${tab===v?C.blueL:"transparent"}`,background:"none",color:tab===v?C.blue:C.muted,fontWeight:700,fontSize:14,cursor:"pointer",fontFamily:"inherit"}}>{l}</button>
       ))}
     </div>
 
     <div style={{flex:1,overflowY:"auto",padding:16}}>
       {tab==="guests"&&<>
-        <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="🔍 חיפוש אורח..." style={{width:"100%",background:C.surface,border:`1.5px solid ${C.border}`,borderRadius:14,padding:"12px 16px",fontSize:14,color:C.text,outline:"none",fontFamily:"inherit",boxSizing:"border-box",marginBottom:14}}/>
+        <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="חיפוש אורח..." style={{width:"100%",background:C.surface,border:`1.5px solid ${C.border}`,borderRadius:14,padding:"12px 16px",fontSize:14,color:C.text,outline:"none",fontFamily:"inherit",boxSizing:"border-box",marginBottom:14}}/>
         {guests.length===0
           ?<div style={{textAlign:"center",padding:"50px 0"}}><div style={{fontSize:52}}>🎉</div><p style={{color:C.success,fontWeight:700,marginTop:10,fontSize:16}}>כולם מוסבים!</p></div>
           :guests.filter(g=>g.name.toLowerCase().includes(search.toLowerCase())).map(g=>(
@@ -2171,7 +2185,7 @@ export function MobileSeating({ genderOn=false, tables, items=[], hallBox, mapTo
                 {g.phone&&<div style={{fontSize:12,color:C.muted}}>{g.phone}</div>}
               </div>
               <RsvpBadge rsvp={g.rsvp}/>
-              <button onClick={e=>{e.stopPropagation();onEditGuest(g);}} style={{background:C.blueXL,border:`1px solid ${C.border}`,borderRadius:9,width:32,height:32,display:"flex",alignItems:"center",justifyContent:"center",cursor:"pointer",fontSize:14,flexShrink:0}}>✏️</button>
+              <button onClick={e=>{e.stopPropagation();onEditGuest(g);}} style={{background:C.blueXL,border:`1px solid ${C.border}`,borderRadius:9,width:32,height:32,display:"flex",alignItems:"center",justifyContent:"center",cursor:"pointer",fontSize:14,flexShrink:0}}><AppIc id="edit" size={16}/></button>
             </Card>
           ))
         }
@@ -2192,7 +2206,7 @@ export function MobileSeating({ genderOn=false, tables, items=[], hallBox, mapTo
                   {g.phone&&<div style={{fontSize:12,color:"#5F5675"}}>{g.phone}</div>}
                 </div>
                 <RsvpBadge rsvp={g.rsvp}/>
-                <button onClick={e=>{e.stopPropagation();onEditGuest(g);}} style={{background:C.blueXL,border:`1px solid ${C.border}`,borderRadius:9,width:32,height:32,display:"flex",alignItems:"center",justifyContent:"center",cursor:"pointer",fontSize:14,flexShrink:0}}>✏️</button>
+                <button onClick={e=>{e.stopPropagation();onEditGuest(g);}} style={{background:C.blueXL,border:`1px solid ${C.border}`,borderRadius:9,width:32,height:32,display:"flex",alignItems:"center",justifyContent:"center",cursor:"pointer",fontSize:14,flexShrink:0}}><AppIc id="edit" size={16}/></button>
               </Card>
             ))}
           </>}
@@ -2209,7 +2223,7 @@ export function MobileSeating({ genderOn=false, tables, items=[], hallBox, mapTo
         {!picked&&<MobileMapBar tools={mapTools} onAddTable={onAddTable} onPrint={onPrint} onPrintCards={onPrintCards} onTemplates={onTemplates} full={full} onEnterFull={enterFull} onExitFull={exitFull} compact={full}/>}
         {/* מסך מלא כשהטלפון עדיין עומד (אייפון): בקשה לסובב */}
         {full&&!land&&<div role="status" style={{display:"flex",alignItems:"center",gap:10,background:"#F4EEFC",color:"#3A2464",borderRadius:14,padding:"10px 12px",marginBottom:8,fontSize:14,fontWeight:800}}>
-          <span aria-hidden="true" style={{fontSize:24,display:"inline-block",transform:"rotate(90deg)"}}>📱</span>סובבו את הטלפון לרוחב — המפה תתפרס על כל המסך בגדול</div>}
+          <span aria-hidden="true" style={{fontSize:24,display:"inline-block",transform:"rotate(90deg)"}}><AppIc id="sms" size={16}/></span>סובבו את הטלפון לרוחב — המפה תתפרס על כל המסך בגדול</div>}
         {!picked&&!full&&<div style={{fontSize:13,color:"#5F5675",marginBottom:10,lineHeight:1.5}}>📱 "מסך מלא" או סיבוב הטלפון לרוחב — המפה על כל המסך. נגיעה בשולחן: מי יושב בו. לחיצה ארוכה וגרירה: הזזה. שתי אצבעות: זום.</div>}
         <MobileHallMap tables={tables} items={items} hallBox={full?null:hallBox} picked={picked} onTable={t=>picked?assign(t.id):setSheet(t.id)} onItem={i=>setItemSheet(i.id)}
           onMoveTable={moveTableP} onMoveItem={moveItemP} snapTable={snapTable} lockedIds={lockedIds}
@@ -2221,17 +2235,17 @@ export function MobileSeating({ genderOn=false, tables, items=[], hallBox, mapTo
         {/* בזמן שבוחרים שולחן לאורח: רק השולחנות, בלי כפתורי הניהול שדוחפים אותם למטה */}
         {!picked&&<>
         <button onClick={onAddTable} style={{width:"100%",background:`linear-gradient(135deg,${C.blueM},${C.blueL})`,color:"#fff",border:"none",borderRadius:14,padding:"13px",fontSize:15,fontWeight:700,cursor:"pointer",fontFamily:"inherit",marginBottom:14,display:"flex",alignItems:"center",justifyContent:"center",gap:8,boxShadow:`0 4px 14px ${C.blueL}44`}}>
-          ➕ הוסף שולחן חדש
+          <InIc id="add"/>הוסף שולחן חדש
         </button>
         {onPrint&&tables.length>0&&<button onClick={onPrint} style={{width:"100%",background:C.surface,color:C.blue,border:`2px solid ${C.blueL}`,borderRadius:14,padding:"12px",fontSize:14,fontWeight:800,cursor:"pointer",fontFamily:"inherit",marginBottom:14}}>
-          🖨️ הדפס סידור הושבה
+          <InIc id="print"/>הדפס סידור הושבה
         </button>}
         {onPrintCards&&tables.length>0&&<div style={{display:"flex",gap:8,marginTop:-6,marginBottom:14}}>
-          {[["tables","🔢 כרטיסי שולחן"],["names","🏷️ כרטיסי שם"]].map(([k,l])=>(
+          {[["tables","כרטיסי שולחן"],["names","כרטיסי שם"]].map(([k,l])=>(
             <button key={k} onClick={()=>onPrintCards(k)} style={{flex:1,background:C.surface,color:C.blue,border:`1.5px solid ${C.border}`,borderRadius:12,padding:"10px",fontSize:13,fontWeight:700,cursor:"pointer",fontFamily:"inherit"}}>{l}</button>
           ))}
         </div>}
-        {onTemplates&&<button onClick={onTemplates} style={{width:"100%",background:C.surface,color:C.blue,border:`1.5px solid ${C.border}`,borderRadius:12,padding:"10px",fontSize:13,fontWeight:700,cursor:"pointer",fontFamily:"inherit",marginBottom:14}}>🏛️ תבניות אולם (שמירה וטעינה)</button>}
+        {onTemplates&&<button onClick={onTemplates} style={{width:"100%",background:C.surface,color:C.blue,border:`1.5px solid ${C.border}`,borderRadius:12,padding:"10px",fontSize:13,fontWeight:700,cursor:"pointer",fontFamily:"inherit",marginBottom:14}}>תבניות אולם (שמירה וטעינה)</button>}
         </>}
 
         {tables.length===0&&<div style={{textAlign:"center",padding:"40px 0"}}><div style={{fontSize:48}}>🪑</div><p style={{color:C.muted,fontSize:14,marginTop:8}}>אין עדיין שולחנות</p></div>}
@@ -2247,14 +2261,14 @@ export function MobileSeating({ genderOn=false, tables, items=[], hallBox, mapTo
                   </div>
                   <div style={{flex:1}}>
                     <div style={{fontWeight:800,fontSize:15,color:C.text}}>{String(t.name||"").replace(/^\s*\d+\s*/,"")||`שולחן ${t.num}`}</div>
-                    <div style={{fontSize:12,color:C.muted,marginTop:2}}>{t.gender&&<b style={{color:t.gender==="m"?"#1B3A8C":"#A3245E"}}>{t.gender==="m"?"👨 גברים":"👩 נשים"} · </b>}{TABLE_TYPES[t.type]?.label} · {t.seats-(t.guests||[]).length} פנויים</div>
+                    <div style={{fontSize:12,color:C.muted,marginTop:2}}>{t.gender&&<b style={{color:t.gender==="m"?"#1B3A8C":"#A3245E"}}>{t.gender==="m"?"גברים":"נשים"} · </b>}{TABLE_TYPES[t.type]?.label} · {t.seats-(t.guests||[]).length} פנויים</div>
                   </div>
                   {picked
                     ?isFull?<span style={{fontSize:12,color:C.danger,fontWeight:700}}>מלא</span>:<span style={{background:`linear-gradient(135deg,${C.blueM},${C.blueL})`,color:"#fff",borderRadius:10,padding:"6px 14px",fontSize:13,fontWeight:700}}>שבץ +</span>
                     :<div style={{textAlign:"center"}}><div style={{fontSize:16,fontWeight:900,color:sc}}>{(t.guests||[]).length}</div><div style={{fontSize:12,color:C.muted}}>מתוך {t.seats}</div></div>
                   }
                 </div>
-                {!picked&&<button onClick={e=>{e.stopPropagation();setEditTable(t);}} style={{background:C.blueXL,border:`1px solid ${C.border}`,borderRadius:10,width:34,height:34,display:"flex",alignItems:"center",justifyContent:"center",cursor:"pointer",fontSize:15,flexShrink:0}}>✏️</button>}
+                {!picked&&<button onClick={e=>{e.stopPropagation();setEditTable(t);}} style={{background:C.blueXL,border:`1px solid ${C.border}`,borderRadius:10,width:34,height:34,display:"flex",alignItems:"center",justifyContent:"center",cursor:"pointer",fontSize:15,flexShrink:0}}><AppIc id="edit" size={16}/></button>}
               </div>
               <div style={{height:4,background:C.blueXL}}><div style={{height:"100%",width:`${pct(t)}%`,background:sc,transition:"width .3s"}}/></div>
               {exp&&!picked&&<div style={{padding:"10px 16px"}}>
@@ -2300,9 +2314,9 @@ export function MobileSeating({ genderOn=false, tables, items=[], hallBox, mapTo
           <div style={{width:46,height:46,borderRadius:13,background:GRAD,color:"#fff",display:"flex",alignItems:"center",justifyContent:"center",fontSize:20,fontWeight:900,flexShrink:0}}>{sheetT.num||""}</div>
           <div style={{flex:1,minWidth:0}}>
             <div style={{fontWeight:800,fontSize:16,color:C.text}}>{String(sheetT.name||"").replace(/^\s*\d+\s*/,"")||`שולחן ${sheetT.num}`}</div>
-            <div style={{fontSize:13,color:"#5F5675"}}>{sheetT.gender&&<b style={{color:sheetT.gender==="m"?"#1B3A8C":"#A3245E"}}>{sheetT.gender==="m"?"👨 גברים":"👩 נשים"} · </b>}{(sheetT.guests||[]).length} מתוך {sheetT.seats} · {Math.max(0,sheetT.seats-(sheetT.guests||[]).length)} פנויים</div>
+            <div style={{fontSize:13,color:"#5F5675"}}>{sheetT.gender&&<b style={{color:sheetT.gender==="m"?"#1B3A8C":"#A3245E"}}>{sheetT.gender==="m"?"גברים":"נשים"} · </b>}{(sheetT.guests||[]).length} מתוך {sheetT.seats} · {Math.max(0,sheetT.seats-(sheetT.guests||[]).length)} פנויים</div>
           </div>
-          <button onClick={()=>{setEditTable(sheetT);setSheet(null);}} aria-label="עריכת השולחן" style={{background:C.blueXL,border:`1px solid ${C.border}`,borderRadius:10,width:38,height:38,cursor:"pointer",fontSize:15}}>✏️</button>
+          <button onClick={()=>{setEditTable(sheetT);setSheet(null);}} aria-label="עריכת השולחן" style={{background:C.blueXL,border:`1px solid ${C.border}`,borderRadius:10,width:38,height:38,cursor:"pointer",fontSize:15}}><AppIc id="edit" size={16}/></button>
         </div>
         {(sheetT.guests||[]).length===0
           ?<p style={{fontSize:14,color:"#5F5675",textAlign:"center",padding:"14px 0"}}>אין עדיין אורחים בשולחן</p>
@@ -2313,7 +2327,7 @@ export function MobileSeating({ genderOn=false, tables, items=[], hallBox, mapTo
               <button onClick={()=>removeFromTable(sheetT.id,g)} style={{background:"#FEF2F2",border:"none",color:C.danger,cursor:"pointer",fontSize:13,fontWeight:700,fontFamily:"inherit",padding:"6px 12px",borderRadius:9}}>הוצאה</button>
             </div>
           ))}
-        <button onClick={()=>{setSheet(null);setTab("guests");}} style={{width:"100%",marginTop:14,background:GRAD,color:"#fff",border:"none",borderRadius:14,padding:"13px",fontSize:15,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>➕ הושבת אורח</button>
+        <button onClick={()=>{setSheet(null);setTab("guests");}} style={{width:"100%",marginTop:14,background:GRAD,color:"#fff",border:"none",borderRadius:14,padding:"13px",fontSize:15,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}><InIc id="add"/>הושבת אורח</button>
       </div>
     </div>}
 
@@ -2370,7 +2384,7 @@ export function TestimonialCard({ user, event, style }) {
   return(
     <div className="rt" style={style}>
       <style>{RATE_CSS}</style>
-      <h3>⭐ דרגו אותנו</h3>
+      <h3><InIc id="star"/>דרגו אותנו</h3>
       {mine?<>
         <div className="done">✓ {mine.approved?"הדירוג שלכם מופיע באתר שלנו. תודה! 💜":"הדירוג נשמר באתר שלנו, ויופיע אחרי אישור. תודה! 💜"}</div>
         <div className="sub">נשמח שיופיע גם בגוגל, כדי שזוגות אחרים יראו אותו:</div>
@@ -2403,7 +2417,7 @@ export function AdminTestimonials({ card }) {
   return(
     <div style={{display:"flex",flexDirection:"column",gap:12}}>
       <div style={{...card,padding:16}}>
-        <div style={{fontWeight:900,fontSize:15,marginBottom:4}}>➕ הוספת המלצה שקיבלתם</div>
+        <div style={{fontWeight:900,fontSize:15,marginBottom:4}}><InIc id="add"/>הוספת המלצה שקיבלתם</div>
         <div style={{fontSize:12,color:C.muted,marginBottom:10}}>רק המלצות אמיתיות (למשל מוואטסאפ, באישור הלקוח). היא מתפרסמת מיד בדף הבית.</div>
         <div style={{display:"flex",gap:8,flexWrap:"wrap",marginBottom:8}}>
           <input value={f.name} onChange={e=>setF({...f,name:e.target.value})} placeholder="שם (למשל: נועה ואיתי)" aria-label="שם" style={{...inp,flex:"1 1 160px"}}/>
@@ -2412,7 +2426,7 @@ export function AdminTestimonials({ card }) {
         </div>
         <textarea value={f.text} onChange={e=>setF({...f,text:e.target.value})} placeholder="טקסט ההמלצה" aria-label="טקסט ההמלצה" style={{...inp,width:"100%",minHeight:70,boxSizing:"border-box",resize:"vertical",marginBottom:8}}/>
         <button onClick={add} className="sx-btn" style={{background:GRAD,color:"#fff",border:"none",borderRadius:10,padding:"9px 18px",fontSize:14,fontWeight:900,cursor:"pointer",fontFamily:"inherit"}}>הוסף ופרסם</button>
-        {err&&<div role="alert" style={{color:C.danger,fontSize:13,fontWeight:700,marginTop:8}}>❌ {err}</div>}
+        {err&&<div role="alert" style={{color:C.danger,fontSize:13,fontWeight:700,marginTop:8}}><InIc id="no"/>{err}</div>}
       </div>
       {list===null?<Spinner size={22}/>:!list.length?<div style={{...card,padding:30,textAlign:"center",color:C.muted}}>עוד אין המלצות. לקוחות יכולים לשלוח מתוך "הגדרות" באתר.</div>
         :list.map(t=>(
@@ -2426,7 +2440,7 @@ export function AdminTestimonials({ card }) {
             <div style={{fontSize:14,lineHeight:1.7,marginBottom:8}}>{t.text}</div>
             <div style={{display:"flex",gap:8}}>
               <button onClick={()=>upd(t,{approved:!t.approved})} className="sx-btn" style={{background:t.approved?"#fff":C.success,color:t.approved?C.text:"#fff",border:`1.5px solid ${t.approved?C.border:C.success}`,borderRadius:10,padding:"6px 12px",fontSize:12,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>{t.approved?"הסתר מהאתר":"✅ אשר והצג"}</button>
-              <button onClick={()=>del(t)} style={{background:"none",border:"none",color:"#A0AEC0",fontSize:13,cursor:"pointer",fontFamily:"inherit"}}>🗑️ מחק</button>
+              <button onClick={()=>del(t)} style={{background:"none",border:"none",color:"#A0AEC0",fontSize:13,cursor:"pointer",fontFamily:"inherit"}}><InIc id="trash"/>מחק</button>
             </div>
           </div>
         ))}
@@ -2452,19 +2466,19 @@ export function ProducerProfileCard({ user }) {
   };
   const upload=async file=>{
     if(!file)return;
-    if(file.size>2*1024*1024){setMsg("❌ הלוגו גדול מדי (עד 2MB)");return;}
+    if(file.size>2*1024*1024){setMsg("הלוגו גדול מדי (עד 2MB)");return;}
     setBusy(true);
     const path=`producer_logos/${user.id}_${Date.now()}.${(file.name.split(".").pop()||"png").toLowerCase()}`;
     const{error}=await sb.storage.from("event-images").upload(path,file,{upsert:true});
     setBusy(false);
-    if(error){setMsg("❌ ההעלאה נכשלה: "+error.message);return;}
+    if(error){setMsg("ההעלאה נכשלה: "+error.message);return;}
     save({...p,logo_url:sb.storage.from("event-images").getPublicUrl(path).data.publicUrl});
   };
   const inp={border:"1.5px solid #E2E8F0",borderRadius:10,padding:"10px 14px",fontSize:13,fontFamily:"inherit",outline:"none",width:"100%",boxSizing:"border-box"};
   return(
     <div style={{background:"#fff",margin:"0 16px 12px",borderRadius:16,padding:"16px",boxShadow:"0 2px 8px rgba(0,0,0,.06)",border:"1.5px solid #BAE6FD"}}>
       <div style={{display:"flex",alignItems:"center",marginBottom:4}}>
-        <div style={{flex:1,fontSize:14,fontWeight:900,color:"#1a1a1a"}}>🎬 פרופיל מפיק</div>
+        <div style={{flex:1,fontSize:14,fontWeight:900,color:"#1a1a1a"}}>פרופיל מפיק</div>
         {msg&&<span style={{fontSize:12,fontWeight:800,color:msg.startsWith("❌")?"#C53030":"#276749"}}>{msg}</span>}
       </div>
       <div style={{fontSize:12,color:"#666",marginBottom:12}}>השם והלוגו שלכם יופיעו בתחתית ההזמנה לאורחים בכל האירועים שלכם ("בהפקת ...").</div>
@@ -2474,7 +2488,7 @@ export function ProducerProfileCard({ user }) {
         <div style={{display:"flex",alignItems:"center",gap:10,flexWrap:"wrap"}}>
           {p.logo_url&&<img src={p.logo_url} alt="הלוגו שלכם" style={{height:44,maxWidth:120,objectFit:"contain",borderRadius:8,border:"1px solid #eee",background:"#fff"}}/>}
           <label style={{background:"#F0F9FF",color:"#0E7490",border:"1.5px solid #BAE6FD",borderRadius:10,padding:"8px 14px",fontSize:13,fontWeight:800,cursor:"pointer"}}>
-            {busy?"מעלה...":p.logo_url?"🔄 החלפת לוגו":"📁 העלאת לוגו"}
+            {busy?"מעלה...":p.logo_url?"החלפת לוגו":"העלאת לוגו"}
             <input type="file" accept="image/*" style={{display:"none"}} onChange={e=>{const f=e.target.files[0];e.target.value="";upload(f);}}/>
           </label>
           {p.logo_url&&<button onClick={()=>save({...p,logo_url:""})} style={{background:"none",border:"none",color:"#A0AEC0",fontSize:12,cursor:"pointer",fontFamily:"inherit"}}>הסר לוגו</button>}
@@ -2497,11 +2511,11 @@ export function InviteFriendsCard({ user }) {
   if(!myRefCode(user))return null;
   return(
     <div style={{background:"#fff",margin:"0 16px 12px",borderRadius:16,padding:16,boxShadow:"0 2px 8px rgba(0,0,0,.06)"}}>
-      <div style={{fontSize:14,fontWeight:900,color:"#1a1a1a",marginBottom:4}}>🎁 הזמינו חברים</div>
+      <div style={{fontSize:14,fontWeight:900,color:"#1a1a1a",marginBottom:4}}><InIc id="gifts"/>הזמינו חברים</div>
       <div style={{fontSize:12,color:"#6E6585",lineHeight:1.6,marginBottom:12}}>מכירים מישהו שמתכנן חתונה או אירוע? שלחו לו את הקישור האישי שלכם, וכל מי שנרשם דרכו נרשם אצלנו על שמכם.</div>
       <div style={{display:"flex",alignItems:"center",gap:8,background:"#F7F3FB",borderRadius:10,padding:"9px 12px",marginBottom:10}}>
         <span style={{flex:1,fontSize:12,fontWeight:700,color:"#3A2464",direction:"ltr",textAlign:"left",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{link.replace("https://","")}</span>
-        <button onClick={copy} style={{background:"none",border:"none",color:"#9147D6",fontSize:12,fontWeight:800,cursor:"pointer",fontFamily:"inherit",flexShrink:0}}>{copied?"✓ הועתק":"📋 העתקה"}</button>
+        <button onClick={copy} style={{background:"none",border:"none",color:"#9147D6",fontSize:12,fontWeight:800,cursor:"pointer",fontFamily:"inherit",flexShrink:0}}>{copied?"✓ הועתק":"העתקה"}</button>
       </div>
       <a href={waShareUrl(text)} target="_blank" rel="noopener noreferrer"
         style={{display:"flex",alignItems:"center",justifyContent:"center",gap:8,background:"#25D366",color:"#fff",borderRadius:10,padding:11,fontSize:13,fontWeight:800,textDecoration:"none"}}>
@@ -2522,13 +2536,13 @@ export function MobileSettingsScreen({ user, event, sb, setGuests, setScreen }) 
     if(pwForm.newP.length<6){setPwMsg({err:true,txt:"סיסמה חייבת להכיל לפחות 6 תווים"});return;}
     const{error}=await sb.auth.updateUser({password:pwForm.newP});
     if(error)setPwMsg({err:true,txt:error.message});
-    else{setPwMsg({err:false,txt:"✅ הסיסמה עודכנה בהצלחה"});setPwForm({newP:"",confirm:""});}
+    else{setPwMsg({err:false,txt:"הסיסמה עודכנה בהצלחה"});setPwForm({newP:"",confirm:""});}
   };
 
   const saveNotify=async(key,val)=>{
     const settings={...event.settings_json,[key]:val};
     const{error}=await sb.from("events").update({settings_json:settings}).eq("id",event.id);
-    if(error){alert("❌ ההגדרה לא נשמרה: "+error.message);return;}
+    if(error){alert("ההגדרה לא נשמרה: "+error.message);return;}
     Object.assign(event,{settings_json:settings});
   };
 
@@ -2561,7 +2575,7 @@ export function MobileSettingsScreen({ user, event, sb, setGuests, setScreen }) 
             </div>
           ))}
           <button onClick={()=>setScreen("settings")} style={{background:"#EEF2FF",color:"#3A2464",border:"none",borderRadius:10,padding:"10px",fontSize:13,fontWeight:700,cursor:"pointer",fontFamily:"inherit",marginTop:4}}>
-            📋 עריכת פרטי האירוע
+            <InIc id="settings"/>עריכת פרטי האירוע
           </button>
         </div>
       </div>
@@ -2572,7 +2586,7 @@ export function MobileSettingsScreen({ user, event, sb, setGuests, setScreen }) 
 
       {/* שינוי סיסמה */}
       <div style={{background:"#fff",margin:"0 16px 12px",borderRadius:16,padding:"16px",boxShadow:"0 2px 8px rgba(0,0,0,.06)"}}>
-        <div style={{fontSize:14,fontWeight:900,color:"#1a1a1a",marginBottom:14}}>🔒 שינוי סיסמה</div>
+        <div style={{fontSize:14,fontWeight:900,color:"#1a1a1a",marginBottom:14}}><InIc id="lock"/>שינוי סיסמה</div>
         <div style={{display:"flex",flexDirection:"column",gap:10}}>
           <input type="password" placeholder="סיסמה חדשה" value={pwForm.newP} onChange={e=>setPwForm(f=>({...f,newP:e.target.value}))}
             style={{border:"1.5px solid #E2E8F0",borderRadius:10,padding:"10px 14px",fontSize:13,fontFamily:"inherit",outline:"none"}}/>
@@ -2587,7 +2601,7 @@ export function MobileSettingsScreen({ user, event, sb, setGuests, setScreen }) 
 
       {/* התראות */}
       <div style={{background:"#fff",margin:"0 16px 12px",borderRadius:16,padding:"16px",boxShadow:"0 2px 8px rgba(0,0,0,.06)"}}>
-        <div style={{fontSize:14,fontWeight:900,color:"#1a1a1a",marginBottom:14}}>🔔 הגדרת התראות</div>
+        <div style={{fontSize:14,fontWeight:900,color:"#1a1a1a",marginBottom:14}}><InIc id="bell"/>הגדרת התראות</div>
         <PushDevice/>
         {[
           {label:"אישורי הגעה",desc:"התראה כשאורח מאשר או מבטל הגעה בדף ההזמנה",val:notifyRsvp,onChange:v=>{setNotifyRsvp(v);saveNotify("notifyRsvp",v);}},
@@ -2602,19 +2616,19 @@ export function MobileSettingsScreen({ user, event, sb, setGuests, setScreen }) 
 
       {/* איפוס */}
       <div style={{background:"#fff",margin:"0 16px 12px",borderRadius:16,padding:"16px",boxShadow:"0 2px 8px rgba(0,0,0,.06)"}}>
-        <div style={{fontSize:14,fontWeight:900,color:"#1a1a1a",marginBottom:12}}>⚠️ איפוס</div>
+        <div style={{fontSize:14,fontWeight:900,color:"#1a1a1a",marginBottom:12}}><InIc id="warn"/>איפוס</div>
         <button onClick={async()=>{
           if(!window.confirm("למחוק את כל אישורי ההגעה?"))return;
           await sb.from("guests").update({rsvp:"pending"}).eq("event_id",event.id);
           setGuests(gs=>gs.map(g=>({...g,rsvp:"pending"})));
         }} style={{width:"100%",background:"#FFF5F5",color:"#C53030",border:"1px solid #FED7D7",borderRadius:10,padding:"11px",fontSize:13,fontWeight:700,cursor:"pointer",fontFamily:"inherit"}}>
-          🔄 איפוס טבלת אישורי הגעה
+          איפוס טבלת אישורי הגעה
         </button>
       </div>
 
       {/* מחיקת חשבון */}
       <div style={{background:"#fff",margin:"0 16px 12px",borderRadius:16,padding:"16px",boxShadow:"0 2px 8px rgba(0,0,0,.06)"}}>
-        <div style={{fontSize:14,fontWeight:900,color:"#C53030",marginBottom:8}}>🗑️ מחיקת חשבון</div>
+        <div style={{fontSize:14,fontWeight:900,color:"#C53030",marginBottom:8}}><InIc id="trash"/>מחיקת חשבון</div>
         <div style={{fontSize:12,color:"#6E6585",marginBottom:12,lineHeight:1.6}}>מחיקת החשבון תמחק לצמיתות את כל הנתונים  -  אורחים, שולחנות, אירוע ופרטי חשבון. לא ניתן לשחזר.</div>
         <button onClick={async()=>{
           const first=window.confirm("האם אתה בטוח שברצונך למחוק את החשבון לצמיתות?\nכל הנתונים יימחקו ולא ניתן לשחזרם.");
@@ -2634,7 +2648,7 @@ export function MobileSettingsScreen({ user, event, sb, setGuests, setScreen }) 
             alert("שגיאה במחיקה: "+e.message);
           }
         }} style={{width:"100%",background:"#FFF5F5",color:"#C53030",border:"2px solid #FC8181",borderRadius:10,padding:"11px",fontSize:13,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>
-          🗑️ מחק חשבון לצמיתות
+          <InIc id="trash"/>מחק חשבון לצמיתות
         </button>
       </div>
 
@@ -2642,7 +2656,7 @@ export function MobileSettingsScreen({ user, event, sb, setGuests, setScreen }) 
       <div style={{padding:"0 16px"}}>
         <button onClick={async()=>{await sb.auth.signOut();}}
           style={{width:"100%",background:"#FFF5F5",color:"#C53030",border:"1px solid #FED7D7",borderRadius:12,padding:"13px",fontSize:14,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>
-          🚪 התנתק
+          התנתק
         </button>
       </div>
     </div>
@@ -2652,7 +2666,7 @@ export function MobileSettingsScreen({ user, event, sb, setGuests, setScreen }) 
 // ─── MOBILE RSVP SCREEN ──────────────────────────────────────────────────────
 // ─── משימות לקראת האירוע (צ'קליסט) ─────────────────────────────────────────
 // ברירת מחדל לפי סוג האירוע: [ימים ביחס לאירוע (שלילי = לפני), משימה, קטגוריה]. נשמר באירוע: settings_json.tasks
-export const TASK_CATS={plan:["🗓️","תכנון"],vendor:["🤝","ספקים"],guests:["👥","מוזמנים"],look:["👗","לבוש ומראה"],admin:["📄","סידורים"],day:["🎉","יום האירוע"]};
+export const TASK_CATS={plan:[<AppIc id="cal" size={17} color="#7C4DDB"/>,"תכנון"],vendor:[<AppIc id="vendors" size={17} color="#7C4DDB"/>,"ספקים"],guests:[<AppIc id="rsvp" size={17} color="#7C4DDB"/>,"מוזמנים"],look:[<AppIc id="star" size={17} color="#7C4DDB"/>,"לבוש ומראה"],admin:[<AppIc id="settings" size={17} color="#7C4DDB"/>,"סידורים"],day:[<AppIc id="gifts" size={17} color="#7C4DDB"/>,"יום האירוע"]};
 export const TASK_DEFAULTS={
   wedding:[[-365,"קביעת תאריך ותקציב כללי","plan"],[-330,"רשימת מוזמנים ראשונית","guests"],[-300,"סגירת אולם / גן אירועים","vendor"],[-270,"סגירת צלם סטילס ווידאו","vendor"],[-270,"סגירת DJ / להקה","vendor"],[-240,"התחלת חיפוש שמלת כלה","look"],[-210,"סגירת עיצוב ופרחים","vendor"],[-180,"ניסיון איפור ושיער וסגירה","look"],[-180,"חליפת חתן","look"],[-150,"טבעות נישואין","look"],[-120,"עיצוב ההזמנה","guests"],[-90,"פתיחת תיק נישואין ברבנות","admin"],[-60,"שליחת הזמנות לאורחים","guests"],[-45,"סגירת רב / עורך טקס","admin"],[-30,"תזכורת לאורחים שלא אישרו הגעה","guests"],[-21,"סידור הושבה ראשוני","guests"],[-14,"מספר מנות סופי מול האולם","vendor"],[-7,"סידור הושבה סופי והדפסת כרטיסי שולחן","guests"],[-3,"תשלומים לספקים והכנת מעטפות","vendor"],[-1,"הכנת תיק לאירוע (טבעות, תעודות, מטען)","day"],[0,"שליחת מספרי שולחן לאורחים","day"],[2,"הודעות תודה לאורחים","guests"],[14,"רישום המתנות וסגירת חשבונות","plan"]],
   bar_mitzvah:[[-300,"קביעת תאריך ותקציב","plan"],[-270,"רשימת מוזמנים ראשונית","guests"],[-240,"סגירת אולם","vendor"],[-210,"סגירת צלם ו-DJ","vendor"],[-180,"תיאום עלייה לתורה / תפילין עם בית הכנסת","admin"],[-120,"התחלת לימוד הפרשה / הכנת דרשה","admin"],[-90,"לבוש לבר/בת המצווה ולמשפחה","look"],[-60,"שליחת הזמנות","guests"],[-30,"תזכורת לאורחים שלא אישרו","guests"],[-14,"מספר מנות סופי","vendor"],[-7,"סידור הושבה סופי והדפסה","guests"],[-3,"תשלומים לספקים","vendor"],[0,"שליחת מספרי שולחן לאורחים","day"],[2,"הודעות תודה לאורחים","guests"]],
@@ -2693,7 +2707,7 @@ export const saveTasks=async(event,next)=>{
   const settings={...(event.settings_json||{}),tasks:next};
   event.settings_json=settings;
   const{error}=await sb.from("events").update({settings_json:settings}).eq("id",event.id);
-  if(error)alert("❌ המשימות לא נשמרו: "+error.message);
+  if(error)alert("המשימות לא נשמרו: "+error.message);
 };
 
 export function TasksScreen({ event }) {
@@ -2737,14 +2751,14 @@ export function TasksScreen({ event }) {
     <div style={{direction:"rtl",maxWidth:760,margin:"0 auto",padding:16,paddingBottom:90}}>
       <div style={{background:GRAD,borderRadius:18,padding:"18px 20px",color:"#fff",marginBottom:14,display:"flex",alignItems:"center",gap:16}}>
         <div style={{flex:1}}>
-          <div style={{fontSize:18,fontWeight:900}}>✅ משימות לקראת האירוע</div>
+          <div style={{fontSize:18,fontWeight:900}}><InIc id="ok"/>משימות לקראת האירוע</div>
           <div style={{fontSize:13,opacity:.9,marginTop:2}}>{done} מתוך {list.length} הושלמו{late?` · ${late} באיחור`:""}</div>
           <div style={{height:8,background:"rgba(255,255,255,.3)",borderRadius:100,marginTop:10,overflow:"hidden"}}><div style={{height:"100%",width:pct+"%",background:"#fff",borderRadius:100,transition:"width .3s"}}/></div>
         </div>
         <div style={{fontSize:28,fontWeight:900}}>{pct}%</div>
       </div>
-      {!ev&&<div style={{background:"#FFFBEB",border:"1px solid #FDE68A",borderRadius:12,padding:"10px 14px",fontSize:13,color:"#B45309",marginBottom:12}}>⚠️ הגדירו תאריך אירוע ב"פרטי האירוע" כדי שלכל משימה יופיע תאריך יעד.</div>}
-      {eventPassed(event)&&<div style={{background:"#F7FAFC",border:"1px solid #E2E8F0",borderRadius:12,padding:"10px 14px",fontSize:13,color:"#4A5568",marginBottom:12}}>📅 תאריך {eventWord(event)} עבר. המשימות שלפני {eventWord(event)} כבר לא רלוונטיות, ונשארו רק המשימות שאחריה (תודות, מתנות).</div>}
+      {!ev&&<div style={{background:"#FFFBEB",border:"1px solid #FDE68A",borderRadius:12,padding:"10px 14px",fontSize:13,color:"#B45309",marginBottom:12}}><InIc id="warn"/>הגדירו תאריך אירוע ב"פרטי האירוע" כדי שלכל משימה יופיע תאריך יעד.</div>}
+      {eventPassed(event)&&<div style={{background:"#F7FAFC",border:"1px solid #E2E8F0",borderRadius:12,padding:"10px 14px",fontSize:13,color:"#4A5568",marginBottom:12}}><InIc id="cal"/>תאריך {eventWord(event)} עבר. המשימות שלפני {eventWord(event)} כבר לא רלוונטיות, ונשארו רק המשימות שאחריה (תודות, מתנות).</div>}
       <div style={{display:"flex",gap:8,flexWrap:"wrap",marginBottom:12}}>
         {[["all","הכל"],["open","פתוחות"],["late",`באיחור${late?` (${late})`:""}`],["done","הושלמו"]].map(([k,l])=>(
           <button key={k} onClick={()=>setFilter(k)} aria-pressed={filter===k} style={{background:filter===k?C.blue:"#fff",color:filter===k?"#fff":C.blue,border:`1.5px solid ${filter===k?C.blue:C.border}`,borderRadius:100,padding:"6px 14px",fontSize:13,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>{l}</button>
@@ -2752,7 +2766,7 @@ export function TasksScreen({ event }) {
         <button onClick={resetTimes} title="החזרת תאריכי היעד למועדים הרגילים לפי תאריך האירוע" style={{marginInlineStart:"auto",background:"#fff",color:C.blue,border:`1.5px solid ${C.border}`,borderRadius:100,padding:"6px 14px",fontSize:13,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>↺ איפוס זמנים</button>
       </div>
       <Card style={{padding:12,marginBottom:14,display:"flex",gap:8,flexWrap:"wrap",alignItems:"center"}}>
-        <input value={title} onChange={e=>setTitle(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")add();}} placeholder="➕ משימה חדשה..." aria-label="משימה חדשה" style={{...inp,flex:"2 1 200px"}}/>
+        <input value={title} onChange={e=>setTitle(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")add();}} placeholder="משימה חדשה..." aria-label="משימה חדשה" style={{...inp,flex:"2 1 200px"}}/>
         <DateField compact value={due} onChange={setDue} placeholder="תאריך יעד" style={{...inp,flex:"1 1 130px"}}/>
         <button onClick={add} disabled={!title.trim()} style={{background:title.trim()?GRAD:"#E2E8F0",color:title.trim()?"#fff":"#999",border:"none",borderRadius:10,padding:"10px 18px",fontSize:14,fontWeight:900,cursor:title.trim()?"pointer":"default",fontFamily:"inherit"}}>הוסף</button>
       </Card>
@@ -2769,16 +2783,16 @@ export function TasksScreen({ event }) {
                   ?<input autoFocus defaultValue={t.t} onBlur={e=>rename(t.id,e.target.value)} onKeyDown={e=>{if(e.key==="Enter")e.target.blur();if(e.key==="Escape")setEditId(null);}} style={{...inp,width:"100%",padding:"6px 10px"}}/>
                   :<div onDoubleClick={()=>setEditId(t.id)} style={{fontSize:14,fontWeight:700,color:t.done?"#5D6B63":C.text,textDecoration:t.done?"line-through":"none",textDecorationThickness:2,textDecorationColor:"#25D366"}}>{t.t}</div>}
                 {taskPastEvent(t,event)
-                  ?<div style={{fontSize:12,color:"#A0AEC0",fontWeight:700}}>📅 עבר תאריך {eventWord(event)}</div>
-                  :d&&<div style={{fontSize:12,color:lt?C.danger:taskCatchUp(t,event)?"#B45309":C.muted,fontWeight:lt||taskCatchUp(t,event)?800:500}}>{lt?"⚠️ באיחור · ":taskCatchUp(t,event)?"⏩ להשלים בהקדם · ":""}{fmtDue(d)}</div>}
+                  ?<div style={{fontSize:12,color:"#A0AEC0",fontWeight:700}}><InIc id="cal"/>עבר תאריך {eventWord(event)}</div>
+                  :d&&<div style={{fontSize:12,color:lt?C.danger:taskCatchUp(t,event)?"#B45309":C.muted,fontWeight:lt||taskCatchUp(t,event)?800:500}}>{lt?"באיחור · ":taskCatchUp(t,event)?"להשלים בהקדם · ":""}{fmtDue(d)}</div>}
               </div>
-              <button onClick={()=>setEditId(t.id)} aria-label={`עריכת ${t.t}`} style={{background:"none",border:"none",cursor:"pointer",fontSize:13,color:"#A0AEC0",padding:4}}>✏️</button>
-              <button onClick={()=>remove(t.id)} aria-label={`מחיקת ${t.t}`} style={{background:"none",border:"none",cursor:"pointer",fontSize:13,color:"#A0AEC0",padding:4}}>🗑️</button>
+              <button onClick={()=>setEditId(t.id)} aria-label={`עריכת ${t.t}`} style={{background:"none",border:"none",cursor:"pointer",fontSize:13,color:"#A0AEC0",padding:4}}><AppIc id="edit" size={16}/></button>
+              <button onClick={()=>remove(t.id)} aria-label={`מחיקת ${t.t}`} style={{background:"none",border:"none",cursor:"pointer",fontSize:13,color:"#A0AEC0",padding:4}}><AppIc id="trash" size={16}/></button>
             </Card>
           );})}
         </div>
       ))}
-      {!shown.length&&<div style={{textAlign:"center",color:C.muted,fontSize:14,padding:30}}>{filter==="late"?"🎉 אין משימות באיחור":filter==="open"?"🎉 כל המשימות הושלמו":"אין משימות"}</div>}
+      {!shown.length&&<div style={{textAlign:"center",color:C.muted,fontSize:14,padding:30}}>{filter==="late"?"אין משימות באיחור":filter==="open"?"כל המשימות הושלמו":"אין משימות"}</div>}
     </div>
   );
 }
@@ -3021,6 +3035,7 @@ ${AP_CSS}
 .sx-nav:hover .sx-ic{transform:none!important;border-color:rgba(155,107,255,.45)!important}
 .sx-nav.on .sx-ic{background:#D63F7B!important;border-color:#D63F7B!important;color:#fff}
 .mnav-it i{background:#fff!important;border:1px solid rgba(155,107,255,.2)}
+.ed .ed-inv-btns button:not([style*="rgb(15, 127, 64)"]):not([style*="#0F7F40"]){background:#D63F7B!important;box-shadow:none!important}
 /* כותרות המסכים (SMS, חבילות, ספקים, אירועים): זכוכית בהירה בלי בועות */
 .sm-bub,.pk-bub,.hm-bub,.ev-blobs{display:none!important}
 .sm-hero,.pk-hero,.vd-hero{background:linear-gradient(160deg,rgba(255,255,255,.85),rgba(255,244,250,.8) 60%,rgba(246,239,255,.82))!important;border:1px solid rgba(155,107,255,.18)!important;box-shadow:0 18px 44px -28px rgba(91,60,140,.38),inset 0 1px 0 rgba(255,255,255,.9)!important;-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%)}
@@ -3149,11 +3164,11 @@ export function HomeNews({ event, guests, onGo, style }) {
   const ago=(()=>{const h=Math.round((Date.now()-(prev.at||0))/36e5);const d=Math.round(h/24);return h<1?"לפני פחות משעה":h===1?"לפני שעה":h===2?"לפני שעתיים":h<24?`לפני ${h} שעות`:d===1?"לפני יום":d===2?"לפני יומיים":`לפני ${d} ימים`;})();
   return(
     <section role="status" aria-label="מה חדש מאז הביקור הקודם" style={{background:"#fff",borderRadius:24,padding:"16px 18px",boxShadow:"0 18px 40px -30px rgba(91,60,140,.55),inset 0 0 0 1px #F1E9F8",display:"flex",gap:14,alignItems:"flex-start",flexWrap:"wrap",...style}}>
-      <span aria-hidden="true" style={{width:42,height:42,borderRadius:14,background:"linear-gradient(135deg,#FFE0EE,#E9DDFF)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:20,flexShrink:0}}>🔔</span>
+      <span aria-hidden="true" style={{width:42,height:42,borderRadius:14,background:"linear-gradient(135deg,#FFE0EE,#E9DDFF)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:20,flexShrink:0}}><AppIc id="bell" size={16}/></span>
       <div style={{flex:"1 1 220px",minWidth:0}}>
         <div style={{font:"700 16px 'Fredoka','Heebo',sans-serif",color:"#2B1D3F",marginBottom:4}}>מאז הביקור הקודם <span style={{fontWeight:500,fontSize:13,color:"#6E6585"}}>({ago})</span></div>
-        {conf.length>0&&<div style={{fontSize:14,color:"#1F6B43",fontWeight:700,lineHeight:1.6}}>✅ {conf.length===1?"אישר/ה הגעה":`${conf.length} אישרו הגעה`} ({ppl(conf)} אנשים): <span style={{fontWeight:500,color:"#3E3555"}}>{names(conf)}</span></div>}
-        {dec.length>0&&<div style={{fontSize:14,color:"#B42318",fontWeight:700,lineHeight:1.6}}>✖️ {dec.length===1?"לא מגיע/ה":`${dec.length} לא מגיעים`}: <span style={{fontWeight:500,color:"#3E3555"}}>{names(dec)}</span></div>}
+        {conf.length>0&&<div style={{fontSize:14,color:"#1F6B43",fontWeight:700,lineHeight:1.6}}><InIc id="ok"/>{conf.length===1?"אישר/ה הגעה":`${conf.length} אישרו הגעה`} ({ppl(conf)} אנשים): <span style={{fontWeight:500,color:"#3E3555"}}>{names(conf)}</span></div>}
+        {dec.length>0&&<div style={{fontSize:14,color:"#B42318",fontWeight:700,lineHeight:1.6}}>{dec.length===1?"לא מגיע/ה":`${dec.length} לא מגיעים`}: <span style={{fontWeight:500,color:"#3E3555"}}>{names(dec)}</span></div>}
       </div>
       <div style={{display:"flex",gap:8,alignItems:"center",marginInlineStart:"auto"}}>
         <button type="button" className="hm-pill g" onClick={()=>onGo("rsvp")} style={{padding:"9px 16px",fontSize:14}}>לרשימת האורחים</button>
@@ -3198,7 +3213,7 @@ export function EventHomeHero({ event, inviteUrl, checksPct, onGo, noGuests=fals
         {checksPct===100&&<div style={{marginBottom:14,fontSize:15,fontWeight:700,color:"#1F6B43"}}>✓ כל שלבי ההכנה הושלמו</div>}
         {/* אירוע חדש בלי מוזמנים: הצעד הבא הוא להוסיף אותם — זה הכפתור הראשי. ההזמנה משנית עד שיש למי לשלוח */}
         {noGuests?<div className="hm-acts">
-          <button className="hm-pill w" onClick={()=>onGo("import")}>➕ הוספת מוזמנים</button>
+          <button className="hm-pill w" onClick={()=>onGo("import")}><InIc id="add"/>הוספת מוזמנים</button>
           <button className="hm-pill g" onClick={()=>onGo("invite")}><AppIc id="invite" size={17}/>צפייה בהזמנה</button>
         </div>:<div className="hm-acts">
           <button className="hm-pill w" onClick={()=>onGo("invite")}><AppIc id="invite" size={17}/>צפייה בהזמנה</button>
@@ -3237,10 +3252,10 @@ export function EventHomeTiles({ event, seated, total, people, tablesCount, onGo
   const list=taskList(event),done=list.filter(t=>t.done).length,late=list.filter(t=>taskLate(t,event)).length;
   const pct=(a,b)=>b>0?Math.min(100,Math.round(a/b*100)):0;
   const tiles=[
-    {go:"seating",ic:"🪑",img:"/img/u/1464366400600-7168b8af9bc3_640x360.webp",l:"סידורי הושבה",v:`${seated}/${total}`,s:`${tablesCount} שולחנות · ${total-seated} ממתינים לשיבוץ`,bg:"#FFE3EE",c:"#F0609E",bar:pct(seated,total)},
-    {go:"rsvp",ic:"👥",img:"/img/u/1519225421980-715cb0215aed_640x360.webp",l:"ניהול אורחים",v:people??total,s:"הוספה, ייבוא ועריכה",bg:"#EFE6FF",c:"#9B6BFF"},
-    {go:"invite",ic:"💌",img:"/img/u/1515934751635-c81c6bc9a2d8_640x360.webp",l:"הזמנה דיגיטלית",v:event.invite_image?"מוכנה":"לעיצוב",s:"עיצוב, נוסח וקישור לאורחים",bg:"#FFE9DC",c:"#FF8A65"},
-    {go:"tasks",ic:"📋",img:"/img/u/1506784983877-45594efa4cbe_640x360.webp",l:"משימות",v:`${done}/${list.length}`,s:late?`${late} באיחור`:"הכול בזמן",bg:"#DFF6EC",c:"#3CC8A0",bar:pct(done,list.length)},
+    {go:"seating",ic:<AppIc id="seating" size={18} color="#4A2C8F"/>,img:"/img/u/1464366400600-7168b8af9bc3_640x360.webp",l:"סידורי הושבה",v:`${seated}/${total}`,s:`${tablesCount} שולחנות · ${total-seated} ממתינים לשיבוץ`,bg:"#FFE3EE",c:"#F0609E",bar:pct(seated,total)},
+    {go:"rsvp",ic:<AppIc id="rsvp" size={18} color="#4A2C8F"/>,img:"/img/u/1519225421980-715cb0215aed_640x360.webp",l:"ניהול אורחים",v:people??total,s:"הוספה, ייבוא ועריכה",bg:"#EFE6FF",c:"#9B6BFF"},
+    {go:"invite",ic:<AppIc id="invite" size={18} color="#4A2C8F"/>,img:"/img/u/1515934751635-c81c6bc9a2d8_640x360.webp",l:"הזמנה דיגיטלית",v:event.invite_image?"מוכנה":"לעיצוב",s:"עיצוב, נוסח וקישור לאורחים",bg:"#FFE9DC",c:"#FF8A65"},
+    {go:"tasks",ic:<AppIc id="settings" size={18} color="#4A2C8F"/>,img:"/img/u/1506784983877-45594efa4cbe_640x360.webp",l:"משימות",v:`${done}/${list.length}`,s:late?`${late} באיחור`:"הכול בזמן",bg:"#DFF6EC",c:"#3CC8A0",bar:pct(done,list.length)},
   ];
   // lead: כרטיסים נוספים בראש (בטלפון: "הודעות לאורחים" ברוחב מלא)
   return(
@@ -3263,14 +3278,14 @@ export function HomeAutoSend({ event, records, onGo, style }) {
   const sm={background:"#fff",border:"1.5px solid #E9DDF7",color:"#3A2464",borderRadius:100,padding:"9px 16px",fontSize:14,fontWeight:800,cursor:"pointer",fontFamily:"inherit"};
   return(
     <section className="hm-auto" aria-labelledby="hm-auto-h" style={style}>
-      <h2 id="hm-auto-h">⏰ שליחה אוטומטית</h2>
+      <h2 id="hm-auto-h">שליחה אוטומטית</h2>
       <p>ההודעות לאורחים יכולות לצאת לבד, במועדים האלה:</p>
       <div className="hm-auto-tl">
-        {SCHEDULE_DEFAULTS.map(r=>(<div key={r.id}><i aria-hidden="true">{r.icon}</i><b>{r.desc}</b><small>{r.label} · {when(r.offset)}</small></div>))}
+        {SCHEDULE_DEFAULTS.map(r=>(<div key={r.id}><i aria-hidden="true"><AppIc id={{invite:"invite",reminder:"bell",table:"seating",thanks:"gifts"}[r.templateId]||"cal"} size={20} color="#4A2C8F"/></i><b>{r.desc}</b><small>{r.label} · {when(r.offset)}</small></div>))}
       </div>
       <div style={{display:"flex",gap:8,flexWrap:"wrap",marginTop:12}}>
-        <button type="button" style={sm} onClick={()=>onGo("whatsapp")}>💬 WhatsApp אוטומטי</button>
-        <button type="button" style={sm} onClick={()=>onGo("sms")}>📱 תזמון SMS</button>
+        <button type="button" style={sm} onClick={()=>onGo("whatsapp")}><InIc id="whatsapp"/>WhatsApp אוטומטי</button>
+        <button type="button" style={sm} onClick={()=>onGo("sms")}><InIc id="sms"/>תזמון SMS</button>
         <button type="button" style={{...sm,border:"none",background:"none",color:"#9147D6"}} onClick={()=>onGo("packages")}>חבילות ומחירים ←</button>
       </div>
     </section>
@@ -3298,7 +3313,7 @@ export function HomeMore({ event, children, style }) {
   const biz=eventWords(event).type==="business";
   return(
     <details className="hm-more" style={{marginTop:22,background:"#fff",border:"1px solid #EFE6F7",borderRadius:20,padding:"4px 18px",boxShadow:"0 2px 12px rgba(155,107,255,.06)",...style}}>
-      <summary style={{cursor:"pointer",padding:"14px 0",fontSize:15,fontWeight:800,color:"#3A2464"}}>{biz?"⭐ דרגו אותנו":"💝 קישורי מתנה ודירוג"}</summary>
+      <summary style={{cursor:"pointer",padding:"14px 0",fontSize:15,fontWeight:800,color:"#3A2464"}}>{biz?"דרגו אותנו":"קישורי מתנה ודירוג"}</summary>
       <div style={{display:"grid",gap:14,paddingBottom:16}}>{children}</div>
     </details>
   );
@@ -3361,14 +3376,14 @@ export function PostEventCard({ event, onGo, style }) {
   const btn={background:"#fff",color:"#3A2464",border:"1.5px solid #E9DDF7",borderRadius:12,padding:"9px 12px",fontSize:13,fontWeight:800,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center",gap:6,textDecoration:"none"};
   return(
     <div style={{background:"linear-gradient(135deg,#FFF7FB,#F6F0FF)",border:"1.5px solid #E9DDF7",borderRadius:20,padding:"18px 20px",boxShadow:"0 2px 12px rgba(155,107,255,.08)",...style}}>
-      <div style={{fontSize:16,fontWeight:900,color:"#2B1D3F",marginBottom:2}}>{biz?"🙏 האירוע הסתיים! מה עכשיו":"🙏 מזל טוב! מה עושים אחרי האירוע"}</div>
+      <div style={{fontSize:16,fontWeight:900,color:"#2B1D3F",marginBottom:2}}>{biz?"האירוע הסתיים! מה עכשיו":"מזל טוב! מה עושים אחרי האירוע"}</div>
       <div style={{fontSize:12,color:"#6E6585",marginBottom:12}}>הודעת תודה מוכנה לאורחים. אפשר לשלוח אותה בוואטסאפ לקבוצות או לסטטוס.</div>
       <div style={{background:"#fff",borderRadius:12,padding:"10px 12px",fontSize:13,color:"#3E3555",lineHeight:1.7,whiteSpace:"pre-line",marginBottom:10,border:"1px solid #F0E8F8"}}>{text}</div>
       <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(140px,1fr))",gap:8}}>
         <a href={waShareUrl(text)} target="_blank" rel="noopener noreferrer" style={{...btn,background:"#25D366",color:"#fff",border:"none"}}><WaIcon size={15}/> שליחה בוואטסאפ</a>
-        <button onClick={copy} style={btn}>{copied?"✓ הועתק":"📋 העתקת הנוסח"}</button>
-        {!biz&&<button onClick={()=>onGo("gifts")} style={btn}>🎁 רישום מתנות</button>}
-        <button onClick={()=>{document.querySelectorAll(".hm-more").forEach(d=>{d.open=true;});setTimeout(()=>document.querySelector(".hm-more .rt, .rt")?.scrollIntoView({behavior:"smooth",block:"center"}),50);}} style={btn}>⭐ דרגו אותנו</button>
+        <button onClick={copy} style={btn}>{copied?"✓ הועתק":"העתקת הנוסח"}</button>
+        {!biz&&<button onClick={()=>onGo("gifts")} style={btn}><InIc id="gifts"/>רישום מתנות</button>}
+        <button onClick={()=>{document.querySelectorAll(".hm-more").forEach(d=>{d.open=true;});setTimeout(()=>document.querySelector(".hm-more .rt, .rt")?.scrollIntoView({behavior:"smooth",block:"center"}),50);}} style={btn}><InIc id="star"/>דרגו אותנו</button>
       </div>
     </div>
   );
@@ -3395,11 +3410,11 @@ export function GiftLinksCard({ event, style }) {
   return(
     <div style={{background:"#fff",borderRadius:20,padding:"18px 20px",boxShadow:"0 2px 12px rgba(155,107,255,.08)",...style}}>
       <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,marginBottom:4}}>
-        <div style={{fontSize:15,fontWeight:900,color:"#2B1D3F"}}>💝 קישורי מתנה דיגיטלית</div>
+        <div style={{fontSize:15,fontWeight:900,color:"#2B1D3F"}}>קישורי מתנה דיגיטלית</div>
         {!edit&&<button onClick={()=>setEdit(true)} style={{background:"none",border:"none",color:"#9147D6",fontSize:13,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>עריכה</button>}
       </div>
       {edit?(<>
-        <div style={{fontSize:13,color:"#5F5675",marginBottom:12,lineHeight:1.6}}>הוסיפו Bit או PayBox: יופיע כפתור מתנה בהזמנה הדיגיטלית ושורת "💝 למתנה" בהודעות.<br/>
+        <div style={{fontSize:13,color:"#5F5675",marginBottom:12,lineHeight:1.6}}>הוסיפו Bit או PayBox: יופיע כפתור מתנה בהזמנה הדיגיטלית ושורת "למתנה" בהודעות.<br/>
           קישור לתשלום (מתחיל ב-https) נפתח ישר באפליקציה. מספר טלפון — האורח מעתיק אותו בלחיצה ומעביר באפליקציה.</div>
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:12}}>
           <div>{lbl("#1DB954","💚","Bit")}<input value={bit} onChange={e=>setBit(e.target.value)} placeholder="קישור לתשלום או מספר טלפון" style={inp}/></div>
@@ -3408,7 +3423,7 @@ export function GiftLinksCard({ event, style }) {
         {err&&<div style={{marginTop:10,fontSize:12,color:"#C53030"}}>שגיאה בשמירה: {err}</div>}
         <button onClick={save} disabled={saving} className="sx-btn" style={{width:"100%",marginTop:12,background:"linear-gradient(120deg,#F0609E,#9B6BFF)",color:"#fff",border:"none",borderRadius:12,padding:"11px",fontSize:14,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>{saving?"שומר...":"שמירה"}</button>
       </>):(
-        <div style={{marginTop:8,background:"#F0FFF4",border:"1px solid #9AE6B4",borderRadius:10,padding:"10px 14px",fontSize:13,color:"#276749",wordBreak:"break-all"}}>✅ {line}</div>
+        <div style={{marginTop:8,background:"#F0FFF4",border:"1px solid #9AE6B4",borderRadius:10,padding:"10px 14px",fontSize:13,color:"#276749",wordBreak:"break-all"}}><InIc id="ok"/>{line}</div>
       )}
     </div>
   );
@@ -3423,7 +3438,7 @@ export function UpcomingTasks({ event, onOpen, style }) {
     <div style={{background:"#fff",borderRadius:20,padding:"18px 20px",boxShadow:"0 2px 12px rgba(155,107,255,.08)",...style}}>
       <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:12}}>
         <div style={{flex:1}}>
-          <div style={{fontSize:15,fontWeight:900,color:"#2B1D3F"}}>✅ המשימות הקרובות</div>
+          <div style={{fontSize:15,fontWeight:900,color:"#2B1D3F"}}><InIc id="ok"/>המשימות הקרובות</div>
           <div style={{fontSize:12,color:"#5F5675"}}>{eventPassed(event)?`📅 עבר תאריך ${eventWord(event)}`:`${done} / ${list.length} הושלמו`}{late?<span style={{color:"#B42318",fontWeight:800}}> · {late} באיחור</span>:null}</div>
         </div>
         <button onClick={onOpen} style={{background:"#F6F0FF",border:"none",color:"#9147D6",borderRadius:10,padding:"7px 12px",fontSize:12,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>לכל המשימות ←</button>
@@ -3434,7 +3449,7 @@ export function UpcomingTasks({ event, onOpen, style }) {
           <span style={{flex:1,fontSize:13,fontWeight:700,color:"#2B1D3F"}}>{t.t}</span>
           {d&&<span style={{fontSize:12,color:lt?C.danger:taskCatchUp(t,event)?"#B45309":"#888",fontWeight:lt?800:500,whiteSpace:"nowrap"}}>{taskCatchUp(t,event)?"בהקדם":fmtDue(d)}</span>}
         </div>
-      );}):<div style={{fontSize:13,color:"#276749",fontWeight:700}}>{eventPassed(event)?"🎉 אין משימות פתוחות אחרי האירוע":"🎉 כל המשימות הושלמו"}</div>}
+      );}):<div style={{fontSize:13,color:"#276749",fontWeight:700}}>{eventPassed(event)?"אין משימות פתוחות אחרי האירוע":"כל המשימות הושלמו"}</div>}
     </div>
   );
 }
@@ -3520,15 +3535,15 @@ export function RsvpExtrasCard({ event, guests, style }) {
   return(
     <div style={{background:"#fff",borderRadius:16,padding:"14px 16px",boxShadow:"0 2px 10px rgba(155,107,255,.08)",border:"1px solid #EFE6F5",...style}}>
       <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:10,flexWrap:"wrap"}}>
-        <div style={{flex:1,fontWeight:900,fontSize:14,color:"#2B1D3F"}}>🍽️ תשובות נוספות מהאורחים <span style={{fontWeight:500,color:"#6E6585",fontSize:12}}>({s.answered} ענו)</span></div>
-        <button onClick={()=>printCateringReport(event,guests)} style={{background:"#2B1D3F",color:"#fff",border:"none",borderRadius:10,padding:"6px 12px",fontSize:12,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>🖨️ דוח לקייטרינג</button>
+        <div style={{flex:1,fontWeight:900,fontSize:14,color:"#2B1D3F"}}>תשובות נוספות מהאורחים <span style={{fontWeight:500,color:"#6E6585",fontSize:12}}>({s.answered} ענו)</span></div>
+        <button onClick={()=>printCateringReport(event,guests)} style={{background:"#2B1D3F",color:"#fff",border:"none",borderRadius:10,padding:"6px 12px",fontSize:12,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}><InIc id="print"/>דוח לקייטרינג</button>
       </div>
       <div style={{display:"flex",gap:6,flexWrap:"wrap"}}>
         {s.q.meal&&Object.entries(s.meals).map(([k,v])=><span key={k} style={chip}>{k}: {v}</span>)}
-        {s.q.gender&&<><span style={{...chip,background:"#E8F1FF",color:"#1B3A8C"}}>👨 גברים: {s.men}</span><span style={{...chip,background:"#FDECF4",color:"#A3245E"}}>👩 נשים: {s.women}</span>{s.genderUnknown>0&&<span style={chip}>לא צוין: {s.genderUnknown}</span>}</>}
-        {s.q.kids&&<span style={chip}>👶 ילדים: {s.kids}</span>}
-        {s.q.transport&&<span style={chip}>🚌 הסעה: {s.transport}</span>}
-        {s.q.allergies&&<span style={{...chip,background:s.allergies.length?"#FFF5F5":"#F7F3FB",color:s.allergies.length?"#C53030":"#2B1D3F"}}>⚠️ אלרגיות: {s.allergies.length}</span>}
+        {s.q.gender&&<><span style={{...chip,background:"#E8F1FF",color:"#1B3A8C"}}>גברים: {s.men}</span><span style={{...chip,background:"#FDECF4",color:"#A3245E"}}>נשים: {s.women}</span>{s.genderUnknown>0&&<span style={chip}>לא צוין: {s.genderUnknown}</span>}</>}
+        {s.q.kids&&<span style={chip}>ילדים: {s.kids}</span>}
+        {s.q.transport&&<span style={chip}>הסעה: {s.transport}</span>}
+        {s.q.allergies&&<span style={{...chip,background:s.allergies.length?"#FFF5F5":"#F7F3FB",color:s.allergies.length?"#C53030":"#2B1D3F"}}><InIc id="warn"/>אלרגיות: {s.allergies.length}</span>}
       </div>
     </div>
   );
@@ -3540,7 +3555,7 @@ export function printRsvpList(event,allGuests,tables,only="all"){
   const ppl=g=>g.guest_count||1;
   const statusOf=g=>g.rsvp==="confirmed"||g.rsvp==="declined"?g.rsvp:"pending";
   const tableOf=g=>{const t=tables.find(t=>t.id===g.table_id);return t?tableLabel(event.settings_json?.table_nums?.[t.id],t.name):"";};
-  const groups=[["confirmed","✓ מגיעים"],["pending","⏳ ממתינים לתשובה"],["declined","✗ לא מגיעים"]].filter(([k])=>only==="all"||only===k);
+  const groups=[["confirmed","✓ מגיעים"],["pending","ממתינים לתשובה"],["declined","✗ לא מגיעים"]].filter(([k])=>only==="all"||only===k);
   const sum=k=>allGuests.filter(g=>statusOf(g)===k).reduce((n,g)=>n+ppl(g),0);
   const sections=groups.map(([k,label])=>{
     const list=allGuests.filter(g=>statusOf(g)===k).sort((a,b)=>a.name.localeCompare(b.name,"he"));
@@ -3591,7 +3606,7 @@ export function MobileRsvpScreen({ guests, tables, event, sb, setGuests, setTabl
   const updateRsvp=async(g,stage)=>{
     const patch=stagePatch(stage);
     const{error}=await sb.from("guests").update(patch).eq("id",g.id);
-    if(error){alert("❌ לא נשמר: "+error.message);return;}
+    if(error){alert("לא נשמר: "+error.message);return;}
     setGuests(gs=>gs.map(x=>x.id===g.id?{...x,...patch}:x));
     setTables(ts=>ts.map(t=>({...t,guests:(t.guests||[]).map(x=>x.id===g.id?{...x,...patch}:x)})));
     setStatusModal(null);
@@ -3599,7 +3614,7 @@ export function MobileRsvpScreen({ guests, tables, event, sb, setGuests, setTabl
 
   const rsvpColor=(r)=>r==="confirmed"?"#276749":r==="declined"?"#C53030":"#888";
   const rsvpBg=(r)=>r==="confirmed"?"#F0FFF4":r==="declined"?"#FFF5F5":"#F7F7F7";
-  const rsvpLabel=(r)=>r==="confirmed"?"✓ מגיע":r==="declined"?"✗ לא מגיע":"⏳ ממתין";
+  const rsvpLabel=(r)=>r==="confirmed"?"✓ מגיע":r==="declined"?"✗ לא מגיע":"ממתין";
 
   return(
     <div style={{direction:"rtl",fontFamily:"'Heebo',sans-serif",paddingBottom:80}}>
@@ -3660,24 +3675,24 @@ export function MobileRsvpScreen({ guests, tables, event, sb, setGuests, setTabl
           {/* אירוע בהפרדה: פיצול משפחה לגברים ולנשים (כמו בחלון עריכת האורח בהושבה) */}
           {onSplit&&(()=>{const x=editModal.rsvp_extra||{},m=+x.men||0,w=+x.women||0;if(!(m>0&&w>0))return null;return(
             <div style={{background:"#F7F3FB",borderRadius:12,padding:"12px 14px",marginBottom:12}}>
-              <div style={{fontSize:13,fontWeight:800,color:"#2B1D3F",marginBottom:4}}>👨 {m} גברים · 👩 {w} נשים</div>
+              <div style={{fontSize:13,fontWeight:800,color:"#2B1D3F",marginBottom:4}}>{m} גברים · 👩 {w} נשים</div>
               <div style={{fontSize:12,color:"#5F5675",lineHeight:1.5,marginBottom:8}}>כדי להושיב את הגברים ואת הנשים בשולחנות נפרדים, מפצלים לשתי רשומות. ההודעות ימשיכו להגיע לנייד פעם אחת בלבד.</div>
               <button type="button" onClick={async()=>{await onSplit(editModal);setEditModal(null);}}
-                style={{width:"100%",background:"#fff",border:"1.5px solid #E4DAF0",borderRadius:12,padding:"10px",fontSize:14,fontWeight:800,color:"#2B1D3F",cursor:"pointer",fontFamily:"inherit"}}>✂️ פיצול לגברים ולנשים</button>
+                style={{width:"100%",background:"#fff",border:"1.5px solid #E4DAF0",borderRadius:12,padding:"10px",fontSize:14,fontWeight:800,color:"#2B1D3F",cursor:"pointer",fontFamily:"inherit"}}>פיצול לגברים ולנשים</button>
             </div>);})()}
 
           {/* כפתורים */}
           <button onClick={saveEdit}
             style={{width:"100%",background:"#3D5475",color:"#fff",border:"none",borderRadius:12,padding:"13px",fontSize:15,fontWeight:800,cursor:"pointer",fontFamily:"inherit",marginBottom:10}}>
-            💾 שמור שינויים
+            <InIc id="save"/>שמור שינויים
           </button>
           <button onClick={()=>{setStatusModal(editModal);setEditModal(null);}}
             style={{width:"100%",background:"#EEF2FF",color:"#3D5475",border:"1px solid #E9D9F7",borderRadius:12,padding:"13px",fontSize:14,fontWeight:700,cursor:"pointer",fontFamily:"inherit",marginBottom:10}}>
-            ✏️ שנה סטטוס הגעה
+            <InIc id="edit"/>שנה סטטוס הגעה
           </button>
           <button onClick={async()=>{if(!window.confirm("למחוק?"))return;await sb.from("guests").delete().eq("id",editModal.id);setGuests(gs=>gs.filter(x=>x.id!==editModal.id));setTables(ts=>ts.map(t=>({...t,guests:(t.guests||[]).filter(x=>x.id!==editModal.id)})));setEditModal(null);}}
             style={{width:"100%",background:"#FFF5F5",color:"#C53030",border:"1px solid #FED7D7",borderRadius:12,padding:"13px",fontSize:14,fontWeight:700,cursor:"pointer",fontFamily:"inherit"}}>
-            🗑️ מחק אורח
+            <InIc id="trash"/>מחק אורח
           </button>
         </div>
       </div>}
@@ -3707,7 +3722,7 @@ export function MobileRsvpScreen({ guests, tables, event, sb, setGuests, setTabl
           ))}
         </div>);})()}
         <div style={{display:"flex",gap:8}}>
-          <button onClick={()=>setModal("addGuest")} style={{flex:1,background:"#3D5475",color:"#fff",border:"none",borderRadius:50,padding:"10px",fontSize:13,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>➕ הוסף מוזמן</button>
+          <button onClick={()=>setModal("addGuest")} style={{flex:1,background:"#3D5475",color:"#fff",border:"none",borderRadius:50,padding:"10px",fontSize:13,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}><InIc id="add"/>הוסף מוזמן</button>
         </div>
       </div>
 
@@ -3716,14 +3731,14 @@ export function MobileRsvpScreen({ guests, tables, event, sb, setGuests, setTabl
       {/* חיפוש + ייבוא אורחים */}
       <div style={{padding:"10px 16px",display:"flex",gap:8}}>
         <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="חיפוש..." style={{flex:1,minWidth:0,border:"1px solid #e5e5e5",borderRadius:50,padding:"9px 16px",fontSize:13,fontFamily:"inherit",outline:"none",boxSizing:"border-box",background:"#f9f9f9"}}/>
-        {onImport&&<button onClick={onImport} style={{flexShrink:0,background:"#fff",color:C.blue,border:`1.5px solid ${C.border}`,borderRadius:50,padding:"8px 14px",fontSize:12,fontWeight:800,cursor:"pointer",fontFamily:"inherit",whiteSpace:"nowrap"}}>📊 ייבוא</button>}
-        <button onClick={()=>printRsvpList(event,allGuests,tables)} aria-label="הדפסת אישורי הגעה" style={{flexShrink:0,background:"#fff",color:C.blue,border:`1.5px solid ${C.border}`,borderRadius:50,padding:"8px 14px",fontSize:12,fontWeight:800,cursor:"pointer",fontFamily:"inherit",whiteSpace:"nowrap"}}>🖨️ הדפס</button>
+        {onImport&&<button onClick={onImport} style={{flexShrink:0,background:"#fff",color:C.blue,border:`1.5px solid ${C.border}`,borderRadius:50,padding:"8px 14px",fontSize:12,fontWeight:800,cursor:"pointer",fontFamily:"inherit",whiteSpace:"nowrap"}}><InIc id="import"/>ייבוא</button>}
+        <button onClick={()=>printRsvpList(event,allGuests,tables)} aria-label="הדפסת אישורי הגעה" style={{flexShrink:0,background:"#fff",color:C.blue,border:`1.5px solid ${C.border}`,borderRadius:50,padding:"8px 14px",fontSize:12,fontWeight:800,cursor:"pointer",fontFamily:"inherit",whiteSpace:"nowrap"}}><InIc id="print"/>הדפס</button>
       </div>
       {/* בחירת כמה אורחים לשליחת הודעה */}
       {onPickMany&&<div style={{padding:"0 16px 10px",display:"flex",gap:8,alignItems:"center"}}>
         <button onClick={()=>{setSelMode(m=>!m);setSel([]);}} aria-pressed={selMode}
           style={{background:selMode?"#5B3CC4":"#F3EEFF",color:selMode?"#fff":"#5B3CC4",border:"none",borderRadius:50,padding:"8px 14px",fontSize:12,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>
-          {selMode?"✓ מצב בחירה":"☑️ בחירת אורחים לשליחה"}</button>
+          {selMode?"✓ מצב בחירה":"בחירת אורחים לשליחה"}</button>
         {selMode&&(()=>{const ph=filtered.filter(g=>g.phone),all=ph.length>0&&ph.every(g=>sel.includes(g.id));return(
           <button onClick={()=>setSel(all?sel.filter(id=>!ph.some(g=>g.id===id)):[...new Set([...sel,...ph.map(g=>g.id)])])}
             style={{background:"none",border:"none",color:"#5B3CC4",fontSize:12,fontWeight:800,cursor:"pointer",fontFamily:"inherit",textDecoration:"underline"}}>
@@ -3755,7 +3770,7 @@ export function MobileRsvpScreen({ guests, tables, event, sb, setGuests, setTabl
       {selMode&&<div role="region" aria-label="שליחה לאורחים שנבחרו" style={{position:"fixed",left:12,right:12,bottom:"calc(76px + env(safe-area-inset-bottom))",zIndex:60,background:"#2B1D3F",color:"#fff",borderRadius:18,padding:"10px 12px 10px 14px",display:"flex",alignItems:"center",gap:10,boxShadow:"0 14px 30px -10px rgba(43,29,63,.6)"}}>
         <span style={{flex:1,fontSize:14,fontWeight:800}} aria-live="polite">{sel.length?`נבחרו ${sel.length}`:"סמנו אורחים"}</span>
         <button disabled={!sel.length} onClick={()=>{onPickMany(sel);setSelMode(false);setSel([]);}}
-          style={{background:sel.length?"linear-gradient(120deg,#FF8A65,#F0609E,#9B6BFF)":"#4A3D60",color:"#fff",border:"none",borderRadius:12,padding:"10px 14px",fontSize:14,fontWeight:800,cursor:sel.length?"pointer":"default",fontFamily:"inherit"}}>📱 שליחת SMS</button>
+          style={{background:sel.length?"linear-gradient(120deg,#FF8A65,#F0609E,#9B6BFF)":"#4A3D60",color:"#fff",border:"none",borderRadius:12,padding:"10px 14px",fontSize:14,fontWeight:800,cursor:sel.length?"pointer":"default",fontFamily:"inherit"}}><InIc id="sms"/>שליחת SMS</button>
         <button onClick={()=>{setSelMode(false);setSel([]);}} aria-label="סגירת מצב בחירה" style={{background:"none",border:"none",color:"#fff",fontSize:18,cursor:"pointer",padding:6}}>✕</button>
       </div>}
       {selMode&&<div style={{height:70}} aria-hidden="true"/>}
@@ -4083,7 +4098,7 @@ export function SeatingApp({ user, event, onBack, onUpdate, onLogout, onHome }) 
     const settings={...(event.settings_json||{}),hall:next};
     event.settings_json=settings;
     const{error}=await sb.from("events").update({settings_json:settings}).eq("id",event.id);
-    if(error&&!silent)alert("❌ פריסת האולם לא נשמרה: "+error.message);
+    if(error&&!silent)alert("פריסת האולם לא נשמרה: "+error.message);
   };
   // ─── סנכרון בין מכשירים: מה שהוזז בטלפון מופיע במחשב (ולהפך) ───
   // חוזרים לחלון/ללשונית, או כל 10 שניות כשמסך ההושבה פתוח: טוענים מחדש שולחנות, אורחים ופריסת האולם.
@@ -4540,7 +4555,7 @@ export function SeatingApp({ user, event, onBack, onUpdate, onLogout, onHome }) 
   const undo=async()=>{
     const top=undoStack[undoStack.length-1];if(!top||saving)return;
     setUndoStack(s=>s.slice(0,-1));setSaving(true);
-    try{await top.run();}catch(e){alert("❌ הביטול לא הצליח: "+(e?.message||e));}
+    try{await top.run();}catch(e){alert("הביטול לא הצליח: "+(e?.message||e));}
     setSaving(false);
   };
   const lastUndo=undoStack[undoStack.length-1];
@@ -4647,7 +4662,7 @@ export function SeatingApp({ user, event, onBack, onUpdate, onLogout, onHome }) 
     let{error:e2}=e1?{error:e1}:await sb.from("guests").insert(g.relation?{...row,relation:g.relation}:row);
     if(e2&&g.relation&&/relation/i.test(e2.message||""))({error:e2}=await sb.from("guests").insert(row)); // מסד ישן בלי עמודת קטגוריה
     setSaving(false);
-    if(e1||e2){alert("❌ הפיצול לא הצליח: "+(e1||e2).message);return;}
+    if(e1||e2){alert("הפיצול לא הצליח: "+(e1||e2).message);return;}
     setEditGuestData(null);await loadAll(true);
   };
   const editGuest=async(id,data)=>{
@@ -4675,7 +4690,7 @@ export function SeatingApp({ user, event, onBack, onUpdate, onLogout, onHome }) 
     return {x:Math.round(r[0]+HALL_MARGIN-off[0]),y:Math.round(y1+40-off[1])};
   };
   // x/y בטבלה הם מספרים שלמים — מעגלים (באירוע ריק המיקום הפנוי יוצא עם שבר והשמירה נכשלה)
-  const doAddTable=async(name,type)=>{if(!name?.trim())return;setSaving(true);const seats=TABLE_TYPES[type].defaultSeats;const spot=freeSpot(type);const{data,error}=await sb.from("tables").insert({name:name.trim(),type,seats,x:Math.round(spot.x),y:Math.round(spot.y),event_id:event.id}).select().single();setSaving(false);if(error){alert("❌ השולחן לא נוסף: "+error.message);return;}if(data)setTables(ts=>[...ts,{...data,guests:[]}]);setModal(null);};
+  const doAddTable=async(name,type)=>{if(!name?.trim())return;setSaving(true);const seats=TABLE_TYPES[type].defaultSeats;const spot=freeSpot(type);const{data,error}=await sb.from("tables").insert({name:name.trim(),type,seats,x:Math.round(spot.x),y:Math.round(spot.y),event_id:event.id}).select().single();setSaving(false);if(error){alert("השולחן לא נוסף: "+error.message);return;}if(data)setTables(ts=>[...ts,{...data,guests:[]}]);setModal(null);};
   // ─── תבניות אולם: שמירת מפת השולחנות (וגם במה/בר/כניסה) וטעינה לאירוע אחר באותו אולם ───
   const [tplOpen,setTplOpen]=useState(false),[tpls,setTpls]=useState(null);
   const saveTemplate=async()=>{
@@ -4684,7 +4699,7 @@ export function SeatingApp({ user, event, onBack, onUpdate, onLogout, onHome }) 
     if(!name?.trim())return;
     const data={tables:tablesNum.map(t=>({name:t.name,type:t.type,seats:t.seats,x:t.x,y:t.y,num:t.num})),hall:hallRef.current||{}};
     const{error}=await sb.from("hall_templates").insert({name:name.trim(),data});
-    alert(error?"❌ התבנית לא נשמרה: "+error.message:`✅ התבנית "${name.trim()}" נשמרה (${data.tables.length} שולחנות)`);
+    alert(error?"התבנית לא נשמרה: "+error.message:`✅ התבנית "${name.trim()}" נשמרה (${data.tables.length} שולחנות)`);
   };
   const openTemplates=async()=>{
     setTplOpen(true);setTpls(null);
@@ -4698,11 +4713,11 @@ export function SeatingApp({ user, event, onBack, onUpdate, onLogout, onHome }) 
     if(tables.length){
       await sb.from("guests").update({table_id:null}).eq("event_id",event.id);
       const{error}=await sb.from("tables").delete().eq("event_id",event.id);
-      if(error){setSaving(false);alert("❌ לא ניתן להחליף את השולחנות: "+error.message);await loadAll(true);return;}
+      if(error){setSaving(false);alert("לא ניתן להחליף את השולחנות: "+error.message);await loadAll(true);return;}
     }
     const src=tpl.data?.tables||[];
     const{data:rows,error}=await sb.from("tables").insert(src.map(t=>({name:t.name,type:t.type,seats:t.seats,x:t.x,y:t.y,event_id:event.id}))).select();
-    if(error){setSaving(false);alert("❌ טעינת התבנית נכשלה: "+error.message);await loadAll(true);return;}
+    if(error){setSaving(false);alert("טעינת התבנית נכשלה: "+error.message);await loadAll(true);return;}
     const nums={};(rows||[]).forEach((r,i)=>{nums[r.id]=src[i]?.num||i+1;});
     await saveTableNums(nums);
     await saveHall(tpl.data?.hall||{});
@@ -4717,12 +4732,12 @@ export function SeatingApp({ user, event, onBack, onUpdate, onLogout, onHome }) 
     if(tables.length){
       await sb.from("guests").update({table_id:null}).eq("event_id",event.id);
       const{error}=await sb.from("tables").delete().eq("event_id",event.id);
-      if(error){setSaving(false);alert("❌ לא ניתן להחליף את השולחנות: "+error.message);await loadAll(true);return;}
+      if(error){setSaving(false);alert("לא ניתן להחליף את השולחנות: "+error.message);await loadAll(true);return;}
     }
     let n=0;
     const rows=tpl.tables.flatMap(([type,seats,count])=>Array.from({length:count},()=>({name:`שולחן ${++n}`,type,seats,x:0,y:0,event_id:event.id})));
     const{data:ins,error}=await sb.from("tables").insert(rows).select();
-    if(error){setSaving(false);alert("❌ טעינת התבנית נכשלה: "+error.message);await loadAll(true);return;}
+    if(error){setSaving(false);alert("טעינת התבנית נכשלה: "+error.message);await loadAll(true);return;}
     const nums={};(ins||[]).forEach((r,i)=>{nums[r.id]=i+1;});
     await saveTableNums(nums);
     const stamp=Date.now().toString(36);
@@ -4741,11 +4756,11 @@ export function SeatingApp({ user, event, onBack, onUpdate, onLogout, onHome }) 
     <div style={{position:"fixed",inset:0,zIndex:330,background:"rgba(43,29,63,.5)",display:"flex",alignItems:"center",justifyContent:"center",padding:16}} onClick={()=>setTplOpen(false)}>
       <div onClick={e=>e.stopPropagation()} dir="rtl" role="dialog" aria-label="תבניות אולם" style={{background:"#fff",borderRadius:20,padding:20,width:"100%",maxWidth:520,maxHeight:"88vh",overflowY:"auto"}}>
         <div style={{display:"flex",alignItems:"center",marginBottom:6}}>
-          <div style={{flex:1,fontWeight:900,fontSize:17,color:C.text}}>🏛️ תבניות אולם</div>
+          <div style={{flex:1,fontWeight:900,fontSize:17,color:C.text}}>תבניות אולם</div>
           <button onClick={()=>setTplOpen(false)} aria-label="סגירה" style={{background:C.blueXL,border:"none",borderRadius:10,width:32,height:32,cursor:"pointer"}}>✕</button>
         </div>
         <div style={{fontSize:12,color:C.muted,marginBottom:14}}>טוענים מפת שולחנות שמורה (כולל מספרים, במה, בר וכניסה). האורחים לא נמחקים, רק חוזרים לממתינים להושבה.</div>
-        <div style={{fontSize:13,fontWeight:900,color:C.text,margin:"4px 0 8px"}}>✨ תבניות מוכנות</div>
+        <div style={{fontSize:13,fontWeight:900,color:C.text,margin:"4px 0 8px"}}><InIc id="ai"/>תבניות מוכנות</div>
         {BUILTIN_HALLS.map(t=>(
           <div key={t.id} style={{display:"flex",alignItems:"center",gap:10,border:`1px solid ${C.border}`,borderRadius:12,padding:"8px 10px",marginBottom:8}}>
             <HallPreview tpl={t}/>
@@ -4754,11 +4769,11 @@ export function SeatingApp({ user, event, onBack, onUpdate, onLogout, onHome }) 
               <div style={{fontSize:12,color:C.muted}}>{t.desc}</div>
               <div style={{fontSize:12,color:C.muted}}>{t.items.map(k=>HALL_ITEM_KINDS[k].icon).join(" ")}</div>
             </div>
-            <button onClick={()=>applyBuiltin(t)} disabled={saving} style={{background:C.blue,color:"#fff",border:"none",borderRadius:10,padding:"7px 12px",fontSize:12,fontWeight:800,cursor:"pointer",fontFamily:"inherit",flexShrink:0}}>📥 טען</button>
+            <button onClick={()=>applyBuiltin(t)} disabled={saving} style={{background:C.blue,color:"#fff",border:"none",borderRadius:10,padding:"7px 12px",fontSize:12,fontWeight:800,cursor:"pointer",fontFamily:"inherit",flexShrink:0}}>טען</button>
           </div>
         ))}
-        <div style={{fontSize:13,fontWeight:900,color:C.text,margin:"16px 0 8px"}}>💾 התבניות שלי</div>
-        <button onClick={saveTemplate} disabled={!tables.length} className="sx-btn" style={{width:"100%",background:tables.length?GRAD:"#E2E8F0",color:tables.length?"#fff":"#999",border:"none",borderRadius:12,padding:11,fontSize:14,fontWeight:900,cursor:tables.length?"pointer":"default",fontFamily:"inherit",marginBottom:14}}>💾 שמור את האולם הנוכחי כתבנית</button>
+        <div style={{fontSize:13,fontWeight:900,color:C.text,margin:"16px 0 8px"}}><InIc id="save"/>התבניות שלי</div>
+        <button onClick={saveTemplate} disabled={!tables.length} className="sx-btn" style={{width:"100%",background:tables.length?GRAD:"#E2E8F0",color:tables.length?"#fff":"#999",border:"none",borderRadius:12,padding:11,fontSize:14,fontWeight:900,cursor:tables.length?"pointer":"default",fontFamily:"inherit",marginBottom:14}}><InIc id="save"/>שמור את האולם הנוכחי כתבנית</button>
         {tpls===null?<div style={{textAlign:"center",padding:20}}><Spinner size={22}/></div>
           :!tpls.length?<div style={{textAlign:"center",color:C.muted,fontSize:13,padding:16}}>עוד אין תבניות שמורות</div>
           :tpls.map(t=>(
@@ -4768,8 +4783,8 @@ export function SeatingApp({ user, event, onBack, onUpdate, onLogout, onHome }) 
                 <div style={{fontWeight:800,fontSize:14,color:C.text}}>{t.name}</div>
                 <div style={{fontSize:12,color:C.muted}}>{(t.data?.tables||[]).length} שולחנות · {(t.data?.tables||[]).reduce((n,x)=>n+(x.seats||0),0)} מקומות · {new Date(t.created_at).toLocaleDateString("he-IL")}</div>
               </div>
-              <button onClick={()=>applyTemplate(t)} disabled={saving} style={{background:C.blue,color:"#fff",border:"none",borderRadius:10,padding:"7px 12px",fontSize:12,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>📥 טען</button>
-              <button onClick={()=>deleteTemplate(t)} aria-label={`מחיקת ${t.name}`} style={{background:"none",border:"none",cursor:"pointer",fontSize:14,color:"#A0AEC0"}}>🗑️</button>
+              <button onClick={()=>applyTemplate(t)} disabled={saving} style={{background:C.blue,color:"#fff",border:"none",borderRadius:10,padding:"7px 12px",fontSize:12,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>טען</button>
+              <button onClick={()=>deleteTemplate(t)} aria-label={`מחיקת ${t.name}`} style={{background:"none",border:"none",cursor:"pointer",fontSize:14,color:"#A0AEC0"}}><AppIc id="trash" size={16}/></button>
             </div>
           ))}
       </div>
@@ -4809,7 +4824,7 @@ export function SeatingApp({ user, event, onBack, onUpdate, onLogout, onHome }) 
     const err=res.find(r=>r.error)?.error;
     pushUndo(`הושבה אוטומטית (${assignments.length})`,()=>restoreGuests(assignments.map(a=>({id:a.guestId,table_id:null}))));
     await loadAll(true);setSaving(false);
-    if(err){alert("❌ חלק מהאורחים לא שובצו: "+err.message);return;}
+    if(err){alert("חלק מהאורחים לא שובצו: "+err.message);return;}
     setModal(null);
   };
   const autoSeatModal=modal==="autoSeat"&&(
@@ -4864,7 +4879,7 @@ export function SeatingApp({ user, event, onBack, onUpdate, onLogout, onHome }) 
           <h2 className="hm-h2" id="hm-short-m">קיצורי דרך</h2>
           <EventHomeTiles event={event} seated={seated} total={total} people={totalG} tablesCount={tables.length}
             onGo={id=>id==="msgs"?setNavSheet("msgs"):setScreen(id)}
-            lead={navVisible("sms")||navVisible("whatsapp")?[{go:"msgs",ic:"💬",img:"/img/u/messages_640x360.jpg",l:"הודעות לאורחים",s:"SMS ו-WhatsApp: הזמנה, תזכורת, מספר שולחן ותודה",bg:"#E9F7EF",c:"#25A55F",wide:true}]:[]}/>
+            lead={navVisible("sms")||navVisible("whatsapp")?[{go:"msgs",ic:<AppIc id="whatsapp" size={18} color="#4A2C8F"/>,img:"/img/u/messages_640x360.jpg",l:"הודעות לאורחים",s:"SMS ו-WhatsApp: הזמנה, תזכורת, מספר שולחן ותודה",bg:"#E9F7EF",c:"#25A55F",wide:true}]:[]}/>
         </section>
         <div className="hm-cardw" style={{padding:"0 14px",display:"grid",gap:12}}>
           <UpcomingTasks event={event} onOpen={()=>setScreen("tasks")}/>
@@ -4886,12 +4901,12 @@ export function SeatingApp({ user, event, onBack, onUpdate, onLogout, onHome }) 
           : <button onClick={()=>setScreen("home")} style={{background:"rgba(255,255,255,.2)",border:"1px solid rgba(255,255,255,.35)",color:"#fff",borderRadius:10,padding:"6px 12px",cursor:"pointer",fontSize:13,fontWeight:800,fontFamily:"inherit"}}>→ חזרה</button>
         }
         <TopTitleTag className="sx-title" style={{flex:1,margin:0,fontWeight:800,fontSize:15,color:"#fff",overflow:"hidden",whiteSpace:"nowrap",textOverflow:"ellipsis"}}>
-          {screen==="home"?event.name:screen==="seating"?"הושבה":screen==="add"?"➕ הוסף אורח":screen==="import"?"📊 ייבוא אורחים":screen==="rsvp"?"👥 ניהול אורחים":screen==="invite"?"💌 הזמנה דיגיטלית":screen==="budget"?"💰 ניהול תקציב":screen==="ai"?"🤖 AI סידור חכם":screen==="packages"?"📦 חבילות":screen==="sms"?"📱 הודעות SMS":screen==="whatsapp"?"💬 הודעות WhatsApp":screen==="checkin"?"📷 כניסה לאולם":screen==="gifts"?"🎁 מתנות":screen==="tasks"?"✅ משימות":screen==="settings"?"📋 פרטי האירוע":event.name}
+          {screen==="home"?event.name:screen==="seating"?"הושבה":screen==="add"?"הוסף אורח":screen==="import"?"ייבוא אורחים":screen==="rsvp"?"ניהול אורחים":screen==="invite"?"הזמנה דיגיטלית":screen==="budget"?"ניהול תקציב":screen==="ai"?"AI סידור חכם":screen==="packages"?"חבילות":screen==="sms"?"הודעות SMS":screen==="whatsapp"?"הודעות WhatsApp":screen==="checkin"?"כניסה לאולם":screen==="gifts"?"מתנות":screen==="tasks"?"משימות":screen==="settings"?"פרטי האירוע":event.name}
         </TopTitleTag>
         {saving&&<Spinner size={16} color="#9B6BFF"/>}
         {screen!=="seating"&&<SupportMenu event={event} compact/>}
         {screen==="seating"&&<button onClick={undo} disabled={!lastUndo||saving} aria-label="ביטול פעולה" title={lastUndo?`ביטול: ${lastUndo.label}`:"אין פעולה לבטל"} style={{background:"rgba(255,255,255,.2)",border:"1px solid rgba(255,255,255,.35)",color:"#fff",borderRadius:10,padding:"6px 10px",cursor:lastUndo?"pointer":"default",fontSize:12,fontWeight:800,fontFamily:"inherit",whiteSpace:"nowrap",opacity:lastUndo?1:.5}}>↩ בטל</button>}
-        {screen==="seating"&&<button onClick={()=>setModal("autoSeat")} className="sx-prim" style={{background:"rgba(255,255,255,.2)",border:"1px solid rgba(255,255,255,.35)",color:"#fff",borderRadius:10,padding:"6px 10px",cursor:"pointer",fontSize:12,fontWeight:800,fontFamily:"inherit",whiteSpace:"nowrap"}}>🤖 הושבה אוטומטית</button>}
+        {screen==="seating"&&<button onClick={()=>setModal("autoSeat")} className="sx-prim" style={{background:"rgba(255,255,255,.2)",border:"1px solid rgba(255,255,255,.35)",color:"#fff",borderRadius:10,padding:"6px 10px",cursor:"pointer",fontSize:12,fontWeight:800,fontFamily:"inherit",whiteSpace:"nowrap"}}><InIc id="ai"/>הושבה אוטומטית</button>}
       </div>
 
       <div className={["whatsapp","gifts","tasks","checkin","vendors","packages","user_settings","invite","import","contacts","add"].includes(screen)?"ap":undefined} style={{flex:1,overflow:"auto"}}>
@@ -4924,10 +4939,10 @@ export function SeatingApp({ user, event, onBack, onUpdate, onLogout, onHome }) 
               </Card>
             ))}
             <button onClick={()=>setModal("addGuest")} style={{width:"100%",background:`linear-gradient(135deg,${C.blueM},${C.blueL})`,color:"#fff",border:"none",borderRadius:14,padding:"14px",fontSize:16,fontWeight:700,cursor:"pointer",fontFamily:"inherit",marginTop:8,display:"flex",alignItems:"center",justifyContent:"center",gap:8,boxShadow:`0 4px 14px ${C.blueL}44`}}>
-              ➕ הוסף אורח חדש
+              <InIc id="add"/>הוסף אורח חדש
             </button>
             <button onClick={()=>setScreen("contacts")} style={{width:"100%",background:C.surface,color:C.blue,border:`2px solid ${C.blueL}`,borderRadius:14,padding:"13px",fontSize:15,fontWeight:700,cursor:"pointer",fontFamily:"inherit",marginTop:10,display:"flex",alignItems:"center",justifyContent:"center",gap:8}}>
-              📱 ייבא מאנשי קשר
+              <InIc id="sms"/>ייבא מאנשי קשר
             </button>
             <button onClick={()=>{loadAll();setScreen("home");}} style={{width:"100%",background:"transparent",color:C.blue,border:`2px solid ${C.border}`,borderRadius:14,padding:"12px",fontSize:14,fontWeight:700,cursor:"pointer",fontFamily:"inherit",marginTop:10}}>
               סיום ✓
@@ -4954,7 +4969,7 @@ export function SeatingApp({ user, event, onBack, onUpdate, onLogout, onHome }) 
               <div style={{fontSize:15,fontWeight:700,color:C.blue,marginBottom:4}}>ייבוא מ-Excel</div>
               <div style={{fontSize:12,color:C.muted,marginBottom:16}}>המערכת מזהה לבד שם, טלפון, כמות מוזמנים ואישור הגעה. אם משהו לא ברור, נבקש מכם לסמן איזו עמודה היא מה</div>
               <label style={{background:`linear-gradient(135deg,${C.blueM},${C.blueL})`,color:"#fff",borderRadius:12,padding:"11px 24px",fontSize:14,fontWeight:700,cursor:"pointer",display:"inline-block"}}>
-                📂 בחר קובץ Excel
+                בחר קובץ Excel
                 <input type="file" accept=".xlsx,.xls,.csv" style={{display:"none"}} onChange={e=>{const f=e.target.files[0];e.target.value="";if(f)importSheetFile(f);}}/>
               </label>
             </div>
@@ -4982,13 +4997,13 @@ export function SeatingApp({ user, event, onBack, onUpdate, onLogout, onHome }) 
             <div onClick={e=>e.stopPropagation()} style={{background:"#fff",borderRadius:"24px 24px 0 0",padding:"28px 24px 44px",width:"100%",maxWidth:480,direction:"rtl"}}>
               <div style={{width:40,height:4,borderRadius:2,background:"#E5E7EB",margin:"0 auto 20px"}}/>
               <div style={{textAlign:"center",marginBottom:20}}>
-                <div style={{fontSize:48,marginBottom:8}}>🔒</div>
+                <div style={{fontSize:48,marginBottom:8}}><AppIc id="lock" size={16}/></div>
                 <div style={{fontSize:18,fontWeight:900,color:C.text,marginBottom:6}}>סידורי הושבה מעל {FREE_SEATING_LIMIT} מוזמנים</div>
                 <div style={{fontSize:14,color:C.muted,lineHeight:1.7}}>סידורי הושבה בחינם עד {FREE_SEATING_LIMIT} מוזמנים.<br/>לאירוע גדול יותר: פתיחה חד-פעמית של ₪{BASIC_PRICE}, בלי הגבלת מוזמנים.</div>
               </div>
               <button onClick={()=>{setModal(null);setScreen("packages");}}
                 style={{width:"100%",background:`linear-gradient(135deg,#B45309,#D97706)`,color:"#fff",border:"none",borderRadius:14,padding:"14px",fontSize:16,fontWeight:700,cursor:"pointer",fontFamily:"inherit",marginBottom:10}}>
-                👑 צפה בחבילות
+                צפה בחבילות
               </button>
               <button onClick={()=>setModal(null)}
                 style={{width:"100%",background:"transparent",color:C.muted,border:`1px solid ${C.border}`,borderRadius:14,padding:"12px",fontSize:14,fontWeight:700,cursor:"pointer",fontFamily:"inherit"}}>
@@ -5068,7 +5083,7 @@ export function SeatingApp({ user, event, onBack, onUpdate, onLogout, onHome }) 
         </div>
         {viewTip&&<div role="status" style={{position:"absolute",top:"calc(100% + 10px)",right:0,zIndex:95,background:"#2B1D3F",color:"#fff",borderRadius:12,padding:"10px 14px",fontSize:13,fontWeight:700,width:260,boxShadow:"0 12px 30px -10px rgba(0,0,0,.4)",lineHeight:1.5}}>
           <span style={{position:"absolute",top:-6,right:28,width:12,height:12,background:"#2B1D3F",transform:"rotate(45deg)"}}/>
-          👆 כאן עוברים בין <b>מפת האולם</b> (גרירה על המפה) ל<b>רשימת השולחנות</b> (כרטיס לכל שולחן).
+          כאן עוברים בין <b>מפת האולם</b> (גרירה על המפה) ל<b>רשימת השולחנות</b> (כרטיס לכל שולחן).
           <button onClick={()=>setViewTip(false)} style={{display:"block",marginTop:8,background:"#fff",color:"#2B1D3F",border:"none",borderRadius:8,padding:"4px 12px",fontSize:12,fontWeight:900,cursor:"pointer",fontFamily:"inherit"}}>הבנתי</button>
         </div>}
       </div>}
@@ -5147,7 +5162,7 @@ export function SeatingApp({ user, event, onBack, onUpdate, onLogout, onHome }) 
                   }}>
                   <span className="sx-ic"><span><AppIc id={item.id} size={19}/></span></span>
                   <span style={{flex:1}}>{item.label}</span>
-                  {isLocked&&<span title="דורש חבילה" style={{fontSize:12,background:"#FFF4E0",color:"#B07A12",borderRadius:100,padding:"2px 7px",fontWeight:800}}>🔒</span>}
+                  {isLocked&&<span title="דורש חבילה" style={{fontSize:12,background:"#FFF4E0",color:"#B07A12",borderRadius:100,padding:"2px 7px",fontWeight:800}}><AppIc id="lock" size={16}/></span>}
                   {item.id==="tasks"&&(()=>{const n=taskList(event).filter(t=>taskLate(t,event)).length;return n>0&&<span title={`${n} משימות באיחור`} style={{fontSize:12,background:C.danger,color:"#fff",borderRadius:100,padding:"2px 7px",fontWeight:800}}>{n}</span>;})()}
                 </div>
               );
@@ -5293,7 +5308,7 @@ export function SeatingApp({ user, event, onBack, onUpdate, onLogout, onHome }) 
                     </div>
                   </div>
                   <div style={{display:"flex",gap:4,flexShrink:0}}>
-                    <button onClick={e=>{e.stopPropagation();setEditGuestData(g);}} style={{background:C.blueXL,border:`1px solid ${C.border}`,color:C.blue,borderRadius:7,padding:"4px 7px",fontSize:12,cursor:"pointer",fontFamily:"inherit",fontWeight:700}}>✏️</button>
+                    <button onClick={e=>{e.stopPropagation();setEditGuestData(g);}} style={{background:C.blueXL,border:`1px solid ${C.border}`,color:C.blue,borderRadius:7,padding:"4px 7px",fontSize:12,cursor:"pointer",fontFamily:"inherit",fontWeight:700}}><AppIc id="edit" size={16}/></button>
                     <button onClick={async e=>{e.stopPropagation();await removeFromTable(selTable.id,g);}}
                       style={{background:"#FFF5F5",border:`1px solid #FED7D7`,color:"#C53030",borderRadius:7,padding:"4px 8px",fontSize:12,cursor:"pointer",fontFamily:"inherit",fontWeight:700,whiteSpace:"nowrap"}}>
                       הוצא
@@ -5303,12 +5318,12 @@ export function SeatingApp({ user, event, onBack, onUpdate, onLogout, onHome }) 
               ))}
               <div onDragOver={e=>{e.preventDefault();e.stopPropagation();}} onDrop={e=>{e.preventDefault();e.stopPropagation();const gid=e.dataTransfer.getData("guestId");const f=e.dataTransfer.getData("fromTable")||null;if(gid)dropOnTable(selTable.id,gid,f);}}
                 style={{border:`2px dashed ${C.blueL}`,borderRadius:12,padding:"16px",textAlign:"center",color:C.blue,fontSize:13,marginTop:10,background:C.blueXL,fontWeight:700}}>
-                ⬇ שחרר אורח כאן
+                <InIc id="download"/>שחרר אורח כאן
               </div>
             </div>
             <div style={{padding:"10px 14px",borderTop:`1px solid ${C.border}`,flexShrink:0,background:"#fff"}}>
               <button onClick={()=>setModal("addGuest")} style={{width:"100%",background:`linear-gradient(135deg,${C.blueM},${C.blueL})`,color:"#fff",border:"none",borderRadius:10,padding:"9px",fontSize:13,fontWeight:700,cursor:"pointer",fontFamily:"inherit"}}>
-                ➕ הוסף אורח לשולחן
+                <InIc id="add"/>הוסף אורח לשולחן
               </button>
             </div>
           </div>
@@ -5322,7 +5337,7 @@ export function SeatingApp({ user, event, onBack, onUpdate, onLogout, onHome }) 
                 <button onClick={()=>setAsideOpen(false)} title="קיפול הרשימה — המפה תקבל את כל הרוחב" aria-label="קיפול רשימת האורחים"
                   style={{width:28,height:28,borderRadius:8,border:`1px solid ${C.border}`,background:"#fff",color:C.blue,cursor:"pointer",fontSize:15,fontWeight:900,lineHeight:1,flexShrink:0}}>›</button>
               </div>
-              <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="🔍 חיפוש..." style={{width:"100%",background:C.surface,border:`1.5px solid ${C.border}`,borderRadius:12,padding:"8px 12px",fontSize:13,color:C.text,outline:"none",fontFamily:"inherit",boxSizing:"border-box"}}/>
+              <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="חיפוש..." style={{width:"100%",background:C.surface,border:`1.5px solid ${C.border}`,borderRadius:12,padding:"8px 12px",fontSize:13,color:C.text,outline:"none",fontFamily:"inherit",boxSizing:"border-box"}}/>
             </div>
             <div style={{flex:1,overflowY:"auto",padding:"10px 14px"}}>
               {toSeat.length===0&&<div style={{textAlign:"center",marginTop:30}}><div style={{fontSize:40}}>🎉</div><p style={{color:C.success,fontWeight:700,fontSize:14,marginTop:8}}>כולם מוסבים!</p></div>}
@@ -5339,7 +5354,7 @@ export function SeatingApp({ user, event, onBack, onUpdate, onLogout, onHome }) 
                       <RsvpBadge rsvp={g.rsvp}/>
                     </div>
                   </div>
-                  <button onClick={e=>{e.stopPropagation();setEditGuestData(g);}} style={{background:C.blueXL,border:`1px solid ${C.border}`,color:C.blue,borderRadius:7,padding:"4px 8px",fontSize:12,cursor:"pointer",fontFamily:"inherit",fontWeight:700,flexShrink:0}}>✏️</button>
+                  <button onClick={e=>{e.stopPropagation();setEditGuestData(g);}} style={{background:C.blueXL,border:`1px solid ${C.border}`,color:C.blue,borderRadius:7,padding:"4px 8px",fontSize:12,cursor:"pointer",fontFamily:"inherit",fontWeight:700,flexShrink:0}}><AppIc id="edit" size={16}/></button>
                 </div>
               ))}
               {/* מי שסימן "לא מגיע": מקופל כברירת מחדל; אפשר עדיין לגרור לשולחן אם התוכניות השתנו */}
@@ -5362,7 +5377,7 @@ export function SeatingApp({ user, event, onBack, onUpdate, onLogout, onHome }) 
                           <RsvpBadge rsvp={g.rsvp}/>
                         </div>
                       </div>
-                      <button onClick={e=>{e.stopPropagation();setEditGuestData(g);}} aria-label={`עריכת ${g.name}`} style={{background:C.blueXL,border:`1px solid ${C.border}`,color:C.blue,borderRadius:7,padding:"4px 8px",fontSize:12,cursor:"pointer",fontFamily:"inherit",fontWeight:700,flexShrink:0}}>✏️</button>
+                      <button onClick={e=>{e.stopPropagation();setEditGuestData(g);}} aria-label={`עריכת ${g.name}`} style={{background:C.blueXL,border:`1px solid ${C.border}`,color:C.blue,borderRadius:7,padding:"4px 8px",fontSize:12,cursor:"pointer",fontFamily:"inherit",fontWeight:700,flexShrink:0}}><AppIc id="edit" size={16}/></button>
                     </div>
                   ))}
                 </>}
@@ -5376,7 +5391,7 @@ export function SeatingApp({ user, event, onBack, onUpdate, onLogout, onHome }) 
                 <button onClick={addGuest} style={{background:GRAD,color:"#fff",border:"none",borderRadius:12,padding:"9px 16px",cursor:"pointer",fontSize:16,fontWeight:700}}>+</button>
               </div>
               <button onClick={()=>setModal("addGuest")} style={{width:"100%",background:C.blueXL,color:C.blue,border:`1.5px solid ${C.border}`,borderRadius:12,padding:"8px",fontSize:13,fontWeight:700,cursor:"pointer",fontFamily:"inherit"}}>
-                ➕ הוסף עם פרטים מלאים
+                <InIc id="add"/>הוסף עם פרטים מלאים
               </button>
             </div>
           </div>
@@ -5406,11 +5421,11 @@ export function SeatingApp({ user, event, onBack, onUpdate, onLogout, onHome }) 
                   </div>
                 </div>
                 <button onClick={addTable} className="sx-btn sx-tb" title="הוספת שולחן חדש למפה">+ שולחן</button>
-                <button onClick={()=>setModal("autoSeat")} className="sx-btn sx-btn-primary sx-tb sx-tb-p" title="המערכת מושיבה את הממתינים לפי קבוצות">🤖 הושבה אוטומטית</button>
+                <button onClick={()=>setModal("autoSeat")} className="sx-btn sx-btn-primary sx-tb sx-tb-p" title="המערכת מושיבה את הממתינים לפי קבוצות"><InIc id="ai"/>הושבה אוטומטית</button>
                 {/* הוספת אלמנט לאולם: במה, רחבה, בר, כניסה... */}
                 <div style={{position:"relative"}}>
                   <button disabled={mapLocked} onClick={()=>{setAddItemOpen(o=>!o);setToolsOpen(false);}} className="sx-btn sx-tb" aria-expanded={addItemOpen} aria-haspopup="menu" title={mapLocked?"המפה נעולה":"במה, רחבה, בר, כניסה ועוד"}>
-                    ➕ הוסף לאולם ▾
+                    <InIc id="add"/>הוסף לאולם ▾
                   </button>
                   {addItemOpen&&<>
                     <div onClick={()=>setAddItemOpen(false)} style={{position:"fixed",inset:0,zIndex:40}}/>
@@ -5424,13 +5439,13 @@ export function SeatingApp({ user, event, onBack, onUpdate, onLogout, onHome }) 
                   </>}
                 </div>
                 <div style={{position:"relative",flex:"0 1 170px",minWidth:120}}>
-                  <input value={mapFind} onChange={e=>setMapFind(e.target.value)} placeholder="🔍 איפה יושב/ת?" aria-label="חיפוש אורח במפה"
+                  <input value={mapFind} onChange={e=>setMapFind(e.target.value)} placeholder="איפה יושב/ת?" aria-label="חיפוש אורח במפה"
                     style={{width:"100%",boxSizing:"border-box",background:C.blueXL,border:`1.5px solid ${q&&!found?C.danger:C.border}`,borderRadius:100,padding:"8px 12px",fontSize:13,color:C.text,outline:"none",fontFamily:"inherit",height:36}}/>
                   {q&&<span style={{position:"absolute",left:10,top:10,fontSize:12,fontWeight:800,color:found?C.success:C.danger}}>{found?`${found} ✓`:"לא נמצא"}</span>}
                 </div>
                 {/* כל כלי הסידור בתפריט אחד */}
                 <div style={{position:"relative"}}>
-                  <button onClick={()=>{setToolsOpen(o=>!o);setAddItemOpen(false);}} className="sx-btn sx-tb" aria-expanded={toolsOpen} aria-haspopup="menu">🛠 כלים{mapLocked?" · 🔒":""} ▾</button>
+                  <button onClick={()=>{setToolsOpen(o=>!o);setAddItemOpen(false);}} className="sx-btn sx-tb" aria-expanded={toolsOpen} aria-haspopup="menu">כלים{mapLocked?" · 🔒":""} ▾</button>
                   {toolsOpen&&<>
                     <div onClick={()=>setToolsOpen(false)} style={{position:"fixed",inset:0,zIndex:40}}/>
                     <div role="menu" className="sx-menu" style={{width:290,right:"auto",left:0}}>
@@ -5454,7 +5469,7 @@ export function SeatingApp({ user, event, onBack, onUpdate, onLogout, onHome }) 
                   {undoBtn({maxWidth:150,overflow:"hidden",textOverflow:"ellipsis",height:36,borderRadius:100})}
                   <button onClick={()=>setMapFull(f=>!f)} className={mapFull?"sx-btn sx-tb":"sx-btn sx-btn-primary sx-tb sx-tb-p"}
                     title={mapFull?"יציאה ממסך מלא (Esc)":"פתיחת המפה על כל המסך"}>
-                    {mapFull?"✕ יציאה":"⛶ מסך מלא"}
+                    {mapFull?"✕ יציאה":"מסך מלא"}
                   </button>
                 </div>
               </div>
@@ -5543,13 +5558,13 @@ export function SeatingApp({ user, event, onBack, onUpdate, onLogout, onHome }) 
                         {K.chairs&&<div style={{position:"absolute",top:"100%",left:"8%",right:"8%",marginTop:5,display:"flex",justifyContent:"space-around",pointerEvents:"none"}}>
                           {Array.from({length:Math.max(2,Math.min(12,Math.round(it.w/42)))}).map((_,i)=><span key={i} style={{width:16,height:10,borderRadius:4,background:LP.rose,opacity:.85}}/>)}
                         </div>}
-                        {it.locked&&!sel&&<span aria-label="נעול" style={{position:"absolute",top:-10,left:-10,width:24,height:24,borderRadius:"50%",background:"#FFF4E0",border:"2px solid #fff",boxShadow:"0 2px 6px rgba(0,0,0,.2)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:12,pointerEvents:"none"}}>🔒</span>}
+                        {it.locked&&!sel&&<span aria-label="נעול" style={{position:"absolute",top:-10,left:-10,width:24,height:24,borderRadius:"50%",background:"#FFF4E0",border:"2px solid #fff",boxShadow:"0 2px 6px rgba(0,0,0,.2)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:12,pointerEvents:"none"}}><AppIc id="lock" size={16}/></span>}
                         {sel&&!mapLocked&&<>
                           {/* כפתורי עריכה מעל האלמנט */}
                           <div onMouseDown={e=>e.stopPropagation()} onPointerDown={e=>e.stopPropagation()} style={{position:"absolute",top:-42,left:"50%",transform:"translateX(-50%)",display:"flex",gap:6,zIndex:12}}>
                             <button onClick={()=>toggleItemLock(it.id)} title={it.locked?"שחרור: אפשר להזיז שוב":"נעילה: לא יזוז, גם לא בסידור מושלם"} aria-pressed={!!it.locked} aria-label={`${it.locked?"שחרור":"נעילת"} ${label}`} style={{...hBtn,background:it.locked?"#FFF4E0":"#fff"}}>{it.locked?"🔒":"🔓"}</button>
-                            <button onClick={()=>renameItem(it.id)} title="שינוי שם" aria-label={`שינוי שם ל${label}`} style={hBtn}>✏️</button>
-                            {!it.locked&&<button onClick={()=>deleteItem(it.id)} title="מחיקה מהמפה" aria-label={`מחיקת ${label}`} style={{...hBtn,background:"#FFF0F0"}}>🗑</button>}
+                            <button onClick={()=>renameItem(it.id)} title="שינוי שם" aria-label={`שינוי שם ל${label}`} style={hBtn}><AppIc id="edit" size={16}/></button>
+                            {!it.locked&&<button onClick={()=>deleteItem(it.id)} title="מחיקה מהמפה" aria-label={`מחיקת ${label}`} style={{...hBtn,background:"#FFF0F0"}}><AppIc id="trash" size={16}/></button>}
                           </div>
                           {/* ידית שינוי גודל */}
                           {!it.locked&&<div onPointerDown={e=>startItem(e,"resize")} onMouseDown={e=>e.stopPropagation()} title="גררו לשינוי גודל" style={{position:"absolute",right:-9,bottom:-9,width:20,height:20,borderRadius:6,background:"#9B6BFF",border:"3px solid #fff",cursor:"nwse-resize",boxShadow:"0 2px 8px rgba(0,0,0,.25)",zIndex:12}}/>}
@@ -5557,7 +5572,7 @@ export function SeatingApp({ user, event, onBack, onUpdate, onLogout, onHome }) 
                       </div>
                     );
                   })}
-                  {mapLocked&&<div style={{position:"absolute",top:10,left:10,zIndex:6,background:"rgba(255,244,224,.95)",border:`1px solid ${C.gold}`,color:"#8A5A00",borderRadius:100,padding:"4px 12px",fontSize:12,fontWeight:900,pointerEvents:"none"}}>🔒 המפה נעולה · גרירת אורחים פעילה</div>}
+                  {mapLocked&&<div style={{position:"absolute",top:10,left:10,zIndex:6,background:"rgba(255,244,224,.95)",border:`1px solid ${C.gold}`,color:"#8A5A00",borderRadius:100,padding:"4px 12px",fontSize:12,fontWeight:900,pointerEvents:"none"}}><InIc id="lock"/>המפה נעולה · גרירת אורחים פעילה</div>}
 
                   {tables.length===0&&(
                     <div style={{position:"absolute",inset:0,display:"flex",alignItems:"center",justifyContent:"center",flexDirection:"column",gap:10,color:C.muted,pointerEvents:"none"}}>
@@ -5628,7 +5643,7 @@ export function SeatingApp({ user, event, onBack, onUpdate, onLogout, onHome }) 
                         <TableNode table={{...t,x:0,y:0,num:numOf(t),gender:genderOf(t)}} selected={selected===t.id} highlight={hit} locked={mapLocked} onMouseDown={hmd}
                           onDrop={e=>{const gid=e.dataTransfer.getData("guestId");const f=e.dataTransfer.getData("fromTable")||null;if(gid)dropOnTable(t.id,gid,f);}}/>
                         </div>
-                        {lockedTables.has(t.id)&&selected!==t.id&&<span aria-label="שולחן נעול" style={{position:"absolute",top:-8,left:-8,zIndex:30,width:22,height:22,borderRadius:"50%",background:"#FFF4E0",border:"2px solid #fff",boxShadow:"0 2px 6px rgba(0,0,0,.2)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:12,pointerEvents:"none"}}>🔒</span>}
+                        {lockedTables.has(t.id)&&selected!==t.id&&<span aria-label="שולחן נעול" style={{position:"absolute",top:-8,left:-8,zIndex:30,width:22,height:22,borderRadius:"50%",background:"#FFF4E0",border:"2px solid #fff",boxShadow:"0 2px 6px rgba(0,0,0,.2)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:12,pointerEvents:"none"}}><AppIc id="lock" size={16}/></span>}
                         {selected===t.id&&!mapLocked&&(
                           <button onMouseDown={e=>e.stopPropagation()} onPointerDown={e=>e.stopPropagation()} onClick={e=>{e.stopPropagation();toggleTableLock(t.id);}}
                             title={lockedTables.has(t.id)?"שחרור: אפשר להזיז שוב":"נעילה: השולחן לא יזוז (גם לא בסידור מושלם). אורחים עדיין אפשר להושיב"}
@@ -5642,7 +5657,7 @@ export function SeatingApp({ user, event, onBack, onUpdate, onLogout, onHome }) 
                             style={{position:"absolute",top:-14,right:-14,zIndex:30,width:28,height:28,
                               borderRadius:"50%",background:GRAD,border:"2px solid #fff",color:"#fff",
                               display:"flex",alignItems:"center",justifyContent:"center",
-                              cursor:"pointer",fontSize:12,boxShadow:`0 6px 14px -4px ${C.blueM}`}}>✏️</button>
+                              cursor:"pointer",fontSize:12,boxShadow:`0 6px 14px -4px ${C.blueM}`}}><AppIc id="edit" size={16}/></button>
                         )}
                       </div>
                     );
@@ -5687,7 +5702,7 @@ export function SeatingApp({ user, event, onBack, onUpdate, onLogout, onHome }) 
           {/* מקרא בשורה אחת (לא גונב גובה מהמפה) */}
           <div style={{padding:"6px 16px",background:C.surface,borderTop:`1px solid ${C.border}`,display:"flex",gap:"4px 14px",fontSize:12,color:"#4A4060",flexShrink:0,flexWrap:"nowrap",alignItems:"center",overflow:"hidden",whiteSpace:"nowrap"}}>
             {Object.entries(RELATION_COLORS).map(([k,c])=><span key={k} style={{display:"inline-flex",alignItems:"center",gap:5,fontWeight:700,flexShrink:0}}><span style={{width:10,height:10,borderRadius:3,background:c}}/>{k}</span>)}
-            <span style={{marginRight:"auto",overflow:"hidden",textOverflow:"ellipsis",minWidth:0}} title="גוררים אורח מהרשימה אל שולחן · גוררים שולחן כדי להזיז · גלגלת העכבר = זום · גרירת הרקע = הזזה">💡 גוררים אורח לשולחן · גלגלת = זום · גרירת הרקע = הזזה</span>
+            <span style={{marginRight:"auto",overflow:"hidden",textOverflow:"ellipsis",minWidth:0}} title="גוררים אורח מהרשימה אל שולחן · גוררים שולחן כדי להזיז · גלגלת העכבר = זום · גרירת הרקע = הזזה">גוררים אורח לשולחן · גלגלת = זום · גרירת הרקע = הזזה</span>
           </div>
           {celebrate&&(
             <div className="sx-anim" style={{position:"fixed",inset:0,pointerEvents:"none",zIndex:600,overflow:"hidden"}}>
@@ -5724,9 +5739,9 @@ export function SeatingApp({ user, event, onBack, onUpdate, onLogout, onHome }) 
                 <div style={{...panel,width:280}}>
                   <div style={{padding:"12px 14px",borderBottom:`1px solid ${C.border}`,background:`linear-gradient(160deg,${C.blueM}12,#fff)`}}>
                     <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:8}}>
-                      <span style={{fontSize:15,fontWeight:900,color:C.text,flex:1,minWidth:0,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>🪑 {selTable.name}</span>
+                      <span style={{fontSize:15,fontWeight:900,color:C.text,flex:1,minWidth:0,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}><InIc id="seating"/>{selTable.name}</span>
                       <span style={{background:fillColor(tg.length,selTable.seats)+"22",color:fullT?C.danger:C.text,borderRadius:100,fontSize:12,fontWeight:900,padding:"2px 9px"}}>{tg.length}/{selTable.seats}</span>
-                      <button onClick={()=>setEditTableData(selTable)} title="עריכת שולחן" style={smallBtn}>✏️</button>
+                      <button onClick={()=>setEditTableData(selTable)} title="עריכת שולחן" style={smallBtn}><AppIc id="edit" size={16}/></button>
                       <button onClick={()=>setSelected(null)} title="סגירה" style={{...smallBtn,background:"#fff"}}>✕</button>
                     </div>
                     <div style={{height:6,background:"#F1EAF8",borderRadius:100,overflow:"hidden"}}>
@@ -5743,16 +5758,16 @@ export function SeatingApp({ user, event, onBack, onUpdate, onLogout, onHome }) 
                           <div style={{fontSize:13,fontWeight:800,color:C.text,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{g.name}</div>
                           {g.relation&&<div style={{fontSize:12,color:"#5F5675"}}>{g.relation}</div>}
                         </div>
-                        <button onClick={()=>setEditGuestData(g)} title="עריכת אורח" style={smallBtn}>✏️</button>
+                        <button onClick={()=>setEditGuestData(g)} title="עריכת אורח" style={smallBtn}><AppIc id="edit" size={16}/></button>
                         <button onClick={()=>removeFromTable(selTable.id,g)} title="הוצאה מהשולחן" style={{...smallBtn,background:"#FFF2F4",color:C.danger,borderColor:"#F9D2D8"}}>הוצא</button>
                       </div>
                     ))}
                     <div style={{border:`2px dashed ${C.blueL}66`,borderRadius:12,padding:"10px",textAlign:"center",color:C.blue,fontSize:12,fontWeight:800,background:C.blueXL}}>
-                      ⬇ שחררו כאן אורח להושבה בשולחן
+                      <InIc id="download"/>שחררו כאן אורח להושבה בשולחן
                     </div>
                   </div>
                   <div style={{padding:"8px 12px",borderTop:`1px solid ${C.border}`,fontSize:12,color:C.muted,lineHeight:1.5}}>
-                    💡 להעברה: גררו אורח מהרשימה אל שולחן אחר במפה
+                    להעברה: גררו אורח מהרשימה אל שולחן אחר במפה
                   </div>
                 </div>
               );
@@ -5763,13 +5778,13 @@ export function SeatingApp({ user, event, onBack, onUpdate, onLogout, onHome }) 
               <div style={panel} {...dropTo(null)}>
                 <button onClick={()=>setFullListOpen(o=>!o)}
                   style={{display:"flex",alignItems:"center",gap:8,padding:"11px 14px",background:"none",border:"none",borderBottom:fullListOpen?`1px solid ${C.border}`:"none",cursor:"pointer",fontFamily:"inherit",fontSize:13,fontWeight:900,color:C.text}}>
-                  👥 ממתינים להושבה
+                  <InIc id="rsvp"/>ממתינים להושבה
                   <span style={{background:C.gold+"26",color:"#B07A12",borderRadius:100,padding:"1px 9px",fontSize:12}}>{toSeat.length}</span>
                   <span style={{marginRight:"auto",color:C.muted,fontSize:12}}>{fullListOpen?"▲":"▼"}</span>
                 </button>
                 {fullListOpen&&(
                   <div style={{overflowY:"auto",padding:10,display:"flex",flexDirection:"column",gap:6}}>
-                    {toSeat.length===0&&<div style={{textAlign:"center",padding:"18px 6px",color:C.success,fontWeight:800,fontSize:13}}>🎉 כולם הושבו!</div>}
+                    {toSeat.length===0&&<div style={{textAlign:"center",padding:"18px 6px",color:C.success,fontWeight:800,fontSize:13}}>כולם הושבו!</div>}
                     {toSeat.map(g=>(
                       <div key={g.id} draggable onDragStart={e=>{e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("guestId",String(g.id));}}
                         style={{display:"flex",alignItems:"center",gap:8,background:"#fff",border:`1px solid ${C.border}`,borderRadius:12,padding:"7px 10px",cursor:"grab"}}>
@@ -5778,10 +5793,10 @@ export function SeatingApp({ user, event, onBack, onUpdate, onLogout, onHome }) 
                           <div style={{fontSize:13,fontWeight:800,color:C.text,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{g.name}</div>
                           {g.relation&&<div style={{fontSize:12,color:"#5F5675"}}>{g.relation}</div>}
                         </div>
-                        <button onClick={()=>setEditGuestData(g)} title="עריכת אורח" style={smallBtn}>✏️</button>
+                        <button onClick={()=>setEditGuestData(g)} title="עריכת אורח" style={smallBtn}><AppIc id="edit" size={16}/></button>
                       </div>
                     ))}
-                    <div style={{fontSize:12,color:C.muted,textAlign:"center",padding:"4px 0 2px"}}>💡 לחצו על שולחן כדי לנהל את האורחים שבו</div>
+                    <div style={{fontSize:12,color:C.muted,textAlign:"center",padding:"4px 0 2px"}}>לחצו על שולחן כדי לנהל את האורחים שבו</div>
                   </div>
                 )}
               </div>
@@ -5791,32 +5806,32 @@ export function SeatingApp({ user, event, onBack, onUpdate, onLogout, onHome }) 
         {view!=="map"&&<div role="toolbar" aria-label="כלי ההושבה" className="sx-tbar">
                 <div className="sx-grp" aria-label="פעולות הושבה">
                   <button onClick={addTable} className="sx-btn" style={{background:"#fff",border:`1.5px solid ${C.border}`,color:C.blue,borderRadius:100,padding:"7px 14px",fontSize:12,fontWeight:900,cursor:"pointer",fontFamily:"inherit",whiteSpace:"nowrap"}}>+ הוספת שולחן</button>
-                  <button onClick={()=>setModal("autoSeat")} className="sx-btn sx-btn-primary" style={{background:GRAD,border:"none",color:"#fff",borderRadius:100,padding:"7px 14px",fontSize:12,fontWeight:900,cursor:"pointer",fontFamily:"inherit",whiteSpace:"nowrap"}}>🤖 הושבה אוטומטית</button>
-                  <button onClick={()=>setModal("receipt")} className="sx-btn" style={{background:"#fff",border:`1.5px solid ${C.border}`,color:C.blue,borderRadius:100,padding:"7px 14px",fontSize:12,fontWeight:900,cursor:"pointer",fontFamily:"inherit",whiteSpace:"nowrap"}} title="חיפוש אורח והדפסת פתק עם מספר השולחן">🖨️ פתק שולחן</button>
+                  <button onClick={()=>setModal("autoSeat")} className="sx-btn sx-btn-primary" style={{background:GRAD,border:"none",color:"#fff",borderRadius:100,padding:"7px 14px",fontSize:12,fontWeight:900,cursor:"pointer",fontFamily:"inherit",whiteSpace:"nowrap"}}><InIc id="ai"/>הושבה אוטומטית</button>
+                  <button onClick={()=>setModal("receipt")} className="sx-btn" style={{background:"#fff",border:`1.5px solid ${C.border}`,color:C.blue,borderRadius:100,padding:"7px 14px",fontSize:12,fontWeight:900,cursor:"pointer",fontFamily:"inherit",whiteSpace:"nowrap"}} title="חיפוש אורח והדפסת פתק עם מספר השולחן"><InIc id="print"/>פתק שולחן</button>
                   {undoBtn()}
                 </div>
         </div>}
         {view==="list"&&<div style={{flex:1,overflowY:"auto",padding:20}}>
           <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:14,flexWrap:"wrap"}}>
             <div style={{flex:1,minWidth:200}}>
-              <div style={{fontSize:16,fontWeight:900,color:C.text}}>📋 סידור ההושבה לפי מספר שולחן</div>
+              <div style={{fontSize:16,fontWeight:900,color:C.text}}><InIc id="settings"/>סידור ההושבה לפי מספר שולחן</div>
               <div style={{fontSize:12,color:C.muted}}>{tables.length} שולחנות · {seated} מתוך {total} הושבו · לשינוי מספר: ✏️ על השולחן</div>
             </div>
             <button onClick={printSeating} className="sx-btn sx-btn-primary"
               style={{background:GRAD,color:"#fff",border:"none",borderRadius:12,padding:"10px 18px",fontSize:14,fontWeight:900,cursor:"pointer",fontFamily:"inherit",boxShadow:`0 8px 18px -8px ${C.blueM}`}}>
-              🖨️ הדפס סידור הושבה
+              <InIc id="print"/>הדפס סידור הושבה
             </button>
             <button onClick={()=>printCards("tables")} className="sx-btn"
               style={{background:C.surface,color:C.blue,border:`1.5px solid ${C.blueL}`,borderRadius:12,padding:"10px 14px",fontSize:13,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>
-              🔢 כרטיסי שולחן
+              כרטיסי שולחן
             </button>
             <button onClick={()=>printCards("names")} className="sx-btn"
               style={{background:C.surface,color:C.blue,border:`1.5px solid ${C.blueL}`,borderRadius:12,padding:"10px 14px",fontSize:13,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>
-              🏷️ כרטיסי שם
+              כרטיסי שם
             </button>
             <button onClick={openTemplates} className="sx-btn"
               style={{background:C.surface,color:C.blue,border:`1.5px solid ${C.blueL}`,borderRadius:12,padding:"10px 14px",fontSize:13,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>
-              🏛️ תבניות אולם
+              תבניות אולם
             </button>
           </div>
           <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(280px,1fr))",gap:16}}>
@@ -5833,7 +5848,7 @@ export function SeatingApp({ user, event, onBack, onUpdate, onLogout, onHome }) 
                     <span title="מספר שולחן" style={{minWidth:30,height:30,borderRadius:9,background:tableTint(t,t.num),color:"#fff",display:"inline-flex",alignItems:"center",justifyContent:"center",fontWeight:900,fontSize:15,flexShrink:0,padding:"0 6px"}}>{t.num}</span>
                     <span style={{fontSize:16}}>{TABLE_TYPES[t.type]?.icon}</span>
                     <span title={String(t.name||"").replace(/^\s*\d+\s*/,"")||undefined} style={{fontWeight:800,fontSize:14,color:C.text,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{String(t.name||"").replace(/^\s*\d+\s*/,"")||`שולחן ${t.num}`}</span>
-                    <button onClick={()=>setEditTableData(t)} title="עריכת שולחן ומספר" style={{background:"none",border:"none",cursor:"pointer",fontSize:12,padding:2}}>✏️</button>
+                    <button onClick={()=>setEditTableData(t)} title="עריכת שולחן ומספר" style={{background:"none",border:"none",cursor:"pointer",fontSize:12,padding:2}}><AppIc id="edit" size={16}/></button>
                   </div>
                   <span style={{background:sColor(t)+"22",color:`color-mix(in srgb, ${sColor(t)} 55%, #000)`,borderRadius:100,fontSize:12,fontWeight:700,padding:"2px 10px"}}>{(t.guests||[]).length}/{t.seats}</span>
                 </div>
@@ -5848,7 +5863,7 @@ export function SeatingApp({ user, event, onBack, onUpdate, onLogout, onHome }) 
                 <div style={{display:"flex",flexWrap:"wrap",gap:5,marginBottom:10}}>
                   {(t.guests||[]).length===0?(
                     <div style={{border:`2px dashed ${C.border}`,borderRadius:10,padding:"10px",textAlign:"center",width:"100%",color:C.muted,fontSize:12}}>
-                      ⬇ שחרר אורח כאן
+                      <InIc id="download"/>שחרר אורח כאן
                     </div>
                   ):(t.guests||[]).map(g=>(
                     <div key={g.id} draggable
@@ -5871,7 +5886,7 @@ export function SeatingApp({ user, event, onBack, onUpdate, onLogout, onHome }) 
                 {/* אזור גרירה + drop */}
                 {(t.guests||[]).length>0&&(
                   <div style={{border:`2px dashed ${C.border}`,borderRadius:8,padding:"6px",textAlign:"center",color:C.muted,fontSize:12}}>
-                    ⬇ שחרר אורח לשולחן זה
+                    <InIc id="download"/>שחרר אורח לשולחן זה
                   </div>
                 )}
               </Card>
@@ -5901,11 +5916,11 @@ export function SeatingApp({ user, event, onBack, onUpdate, onLogout, onHome }) 
                     <div style={{fontSize:13,fontWeight:700,color:C.text}}>{g.name}</div>
                     <div style={{display:"flex",gap:4,flexWrap:"wrap",marginTop:2}}>
                       {g.relation&&<span style={{fontSize:12,background:C.blueXL,color:"#3A3050",borderRadius:100,padding:"1px 7px"}}>{g.relation}</span>}
-                      {tbl&&<span style={{fontSize:12,background:"#E9F7EF",color:"#1F7A4D",borderRadius:100,padding:"1px 7px"}}>🪑 שולחן {numOf(tbl)} · {tbl.name}</span>}
+                      {tbl&&<span style={{fontSize:12,background:"#E9F7EF",color:"#1F7A4D",borderRadius:100,padding:"1px 7px"}}><InIc id="seating"/>שולחן {numOf(tbl)} · {tbl.name}</span>}
                       <RsvpBadge rsvp={g.rsvp}/>
                     </div>
                   </div>
-                  <button onClick={()=>setEditGuestData(g)} style={{background:C.blueXL,border:`1px solid ${C.border}`,color:C.blue,borderRadius:7,padding:"4px 8px",fontSize:12,cursor:"pointer",fontFamily:"inherit",fontWeight:700,flexShrink:0}}>✏️</button>
+                  <button onClick={()=>setEditGuestData(g)} style={{background:C.blueXL,border:`1px solid ${C.border}`,color:C.blue,borderRadius:7,padding:"4px 8px",fontSize:12,cursor:"pointer",fontFamily:"inherit",fontWeight:700,flexShrink:0}}><AppIc id="edit" size={16}/></button>
                 </div>
               );
             })}
@@ -5935,7 +5950,7 @@ export function SeatingApp({ user, event, onBack, onUpdate, onLogout, onHome }) 
         {screen==="tasks"&&<TasksScreen event={event}/>}
         {screen==="vendors"&&<VendorsScreen user={user} event={event} mobile={mobile}/>}
         {screen==="invite"&&<InviteSettings event={event} onUpdate={()=>setScreen("home")}/>}
-        {screen==="add"&&<div style={{direction:"rtl"}}><button onClick={()=>setModal("addGuest")} style={{width:"100%",background:`linear-gradient(135deg,${C.blueM},${C.blueL})`,color:"#fff",border:"none",borderRadius:14,padding:"14px",fontSize:16,fontWeight:700,cursor:"pointer",fontFamily:"inherit",marginBottom:16}}>➕ הוסף אורח חדש</button>{guests.slice(-10).reverse().map(g=>(<Card key={g.id} style={{display:"flex",alignItems:"center",gap:10,padding:"10px 14px",marginBottom:8}}><div style={{width:32,height:32,borderRadius:"50%",background:`linear-gradient(135deg,${C.blueM},${C.blueL})`,color:"#fff",display:"flex",alignItems:"center",justifyContent:"center",fontSize:13,fontWeight:800}}>{ini(g.name)}</div><div style={{flex:1}}><div style={{fontSize:14,fontWeight:600}}>{g.name}</div>{g.phone&&<div style={{fontSize:12,color:C.muted}}>{g.phone}</div>}</div><RsvpBadge rsvp={g.rsvp}/></Card>))}</div>}
+        {screen==="add"&&<div style={{direction:"rtl"}}><button onClick={()=>setModal("addGuest")} style={{width:"100%",background:`linear-gradient(135deg,${C.blueM},${C.blueL})`,color:"#fff",border:"none",borderRadius:14,padding:"14px",fontSize:16,fontWeight:700,cursor:"pointer",fontFamily:"inherit",marginBottom:16}}><InIc id="add"/>הוסף אורח חדש</button>{guests.slice(-10).reverse().map(g=>(<Card key={g.id} style={{display:"flex",alignItems:"center",gap:10,padding:"10px 14px",marginBottom:8}}><div style={{width:32,height:32,borderRadius:"50%",background:`linear-gradient(135deg,${C.blueM},${C.blueL})`,color:"#fff",display:"flex",alignItems:"center",justifyContent:"center",fontSize:13,fontWeight:800}}>{ini(g.name)}</div><div style={{flex:1}}><div style={{fontSize:14,fontWeight:600}}>{g.name}</div>{g.phone&&<div style={{fontSize:12,color:C.muted}}>{g.phone}</div>}</div><RsvpBadge rsvp={g.rsvp}/></Card>))}</div>}
         {screen==="settings"&&<EventDetailsScreen event={event} sb={sb} user={user} onLogout={logout} onUpdate={updateEvent}/>}
         {screen==="user_settings"&&<MobileSettingsScreen user={user} event={event} sb={sb} setGuests={setGuests} setScreen={setScreen}/>}
         {screen==="rsvp"&&<DesktopRsvpTable guests={guests} tables={tables} event={event} sb={sb} loadAll={loadAll} setGuests={setGuests} setTables={setTables} onAddGuest={()=>setModal("addGuest")} onImport={()=>setScreen("import")}/>}
@@ -5948,7 +5963,7 @@ export function SeatingApp({ user, event, onBack, onUpdate, onLogout, onHome }) 
             <div style={{fontSize:16,fontWeight:800,color:C.blue,marginBottom:4}}>ייבוא מ-Excel</div>
             <div style={{fontSize:12,color:C.muted,marginBottom:16}}>המערכת מזהה לבד שם, טלפון, כמות מוזמנים ואישור הגעה. אם משהו לא ברור, נבקש מכם לסמן איזו עמודה היא מה</div>
             <label style={{background:`linear-gradient(135deg,${C.blueM},${C.blueL})`,color:"#fff",borderRadius:12,padding:"11px 24px",fontSize:14,fontWeight:700,cursor:"pointer",display:"inline-block"}}>
-              📂 בחר קובץ Excel
+              בחר קובץ Excel
               <input type="file" accept=".xlsx,.xls,.csv" style={{display:"none"}} onChange={e=>{const f=e.target.files[0];e.target.value="";if(f)importSheetFile(f);}}/>
             </label>
           </div>
@@ -5995,7 +6010,7 @@ export function ShareEventCard({ event, user }) {
   const setMemberRole=async(e,r)=>{const{error}=await sb.from("event_members").update({role:r}).eq("event_id",event.id).eq("email",e);if(error)alert("❌ "+error.message);else load();};
   useEffect(()=>{if(owner)load();},[event.id]);
   if(!owner)return(
-    <div style={{background:"#EEF7FF",border:"1.5px solid #BEE3F8",borderRadius:14,padding:"12px 16px",marginBottom:16,fontSize:13,color:"#2B6CB0",fontWeight:700}}>🤝 האירוע הזה שותף איתך. אפשר לערוך הכול חוץ ממחיקת האירוע.</div>
+    <div style={{background:"#EEF7FF",border:"1.5px solid #BEE3F8",borderRadius:14,padding:"12px 16px",marginBottom:16,fontSize:13,color:"#2B6CB0",fontWeight:700}}>האירוע הזה שותף איתך. אפשר לערוך הכול חוץ ממחיקת האירוע.</div>
   );
   const valid=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
   const add=async()=>{
@@ -6004,17 +6019,17 @@ export function ShareEventCard({ event, user }) {
     setBusy(true);
     const{error}=await sb.from("event_members").insert({event_id:event.id,email:e,role});
     setBusy(false);
-    if(error&&!/duplicate/i.test(error.message)){alert("❌ השיתוף נכשל: "+error.message);return;}
+    if(error&&!/duplicate/i.test(error.message)){alert("השיתוף נכשל: "+error.message);return;}
     setEmail("");load();
   };
   const remove=async e=>{
     if(!confirm(`להסיר את הגישה של ${e}?`))return;
     const{error}=await sb.from("event_members").delete().eq("event_id",event.id).eq("email",e);
-    if(error)alert("❌ ההסרה נכשלה: "+error.message);else load();
+    if(error)alert("ההסרה נכשלה: "+error.message);else load();
   };
   return(
     <div style={{background:"#fff",borderRadius:14,padding:"20px 24px",marginBottom:16,boxShadow:"0 1px 8px rgba(0,0,0,.05)"}}>
-      <div style={{fontSize:15,fontWeight:800,color:"#1A202C",marginBottom:4}}>🤝 שיתוף האירוע</div>
+      <div style={{fontSize:15,fontWeight:800,color:"#1A202C",marginBottom:4}}>שיתוף האירוע</div>
       <div style={{fontSize:12,color:"#5F6B7D",marginBottom:12}}>הוסיפו את המייל של בן/בת הזוג או ההורים. אחרי שיתחברו עם המייל הזה, האירוע יופיע אצלם ויוכלו לנהל אותו יחד איתכם.<br/><b>גישה מוגבלת</b>: מנהלים אורחים, אישורי הגעה והושבה, אבל בלי למחוק אורחים ושולחנות ובלי הודעות וחבילות. מתאים למפיק שמשתף את הזוג.</div>
       {(list||[]).map(m=>(
         <div key={m.email} style={{display:"flex",alignItems:"center",gap:8,padding:"7px 10px",marginBottom:6,borderRadius:10,background:"#F7FAFC",fontSize:13,flexWrap:"wrap"}}>
@@ -6147,28 +6162,28 @@ export function EventDetailsScreen({ event, sb, user, onLogout, onUpdate }) {
         {/* מצב השמירה */}
         <div role="status" aria-live="polite" style={{flexShrink:0}}>
           {saveErr
-            ?<button onClick={save} title={saveErr} style={{background:"#FFF5F5",color:"#C53030",border:"1.5px solid #FEB2B2",borderRadius:100,padding:"8px 14px",fontSize:13,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>⚠️ לא נשמר · נסו שוב</button>
+            ?<button onClick={save} title={saveErr} style={{background:"#FFF5F5",color:"#C53030",border:"1.5px solid #FEB2B2",borderRadius:100,padding:"8px 14px",fontSize:13,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}><InIc id="warn"/>לא נשמר · נסו שוב</button>
             :<span style={{display:"inline-block",background:saving?"#EBF8FF":saved?"#F0FFF4":"#F7FAFC",color:saving?"#2B6CB0":saved?"#276749":"#5F6B7D",border:"none",borderRadius:100,padding:"9px 16px",fontSize:14,fontWeight:700,fontFamily:"'Fredoka','Heebo',sans-serif"}}>
-              {saving?"⏳ שומר...":saved?"✓ נשמר":"💾 שמירה אוטומטית"}
+              {saving?"שומר...":saved?"✓ נשמר":"שמירה אוטומטית"}
             </span>}
         </div>
       </div>
 
       {/* סגנון ההזמנה הדיגיטלית */}
       <div className="ed-card" style={{"--t":"#FFE6F0",background:"#fff",borderRadius:28,padding:"24px",marginBottom:18,boxShadow:"0 18px 40px -28px rgba(91,60,140,.5)"}}>
-        <div style={{fontSize:15,fontWeight:800,color:"#1A202C",marginBottom:4}}>💌 הזמנה דיגיטלית</div>
+        <div style={{fontSize:15,fontWeight:800,color:"#1A202C",marginBottom:4}}><InIc id="invite"/>הזמנה דיגיטלית</div>
         <div style={{fontSize:13,color:"#5E5470",margin:"0 0 14px"}}>הקישור שהאורחים מקבלים, הסגנון ותמונת הפתיחה. הכל נשמר אוטומטית.</div>
         <div className="ed-inv">
           <div className="ed-inv-url" dir="ltr">{inviteUrl||"טוען..."}</div>
           <div className="ed-inv-btns">
-            <button type="button" onClick={copyInvite} className={linkCopied?"ok":undefined}>{linkCopied?"✓ הועתק":"📋 העתקת הקישור"}</button>
-            <button type="button" onClick={()=>inviteUrl&&shareInviteWA(event,inviteUrl)} className="wa">💬 WhatsApp</button>
-            <button type="button" onClick={()=>inviteUrl&&window.open(inviteUrl,"_blank","noopener")}>👁️ צפייה בהזמנה</button>
+            <button type="button" onClick={copyInvite} className={linkCopied?"ok":undefined}>{linkCopied?"✓ הועתק":"העתקת הקישור"}</button>
+            <button type="button" onClick={()=>inviteUrl&&shareInviteWA(event,inviteUrl)} className="wa"><InIc id="whatsapp"/>WhatsApp</button>
+            <button type="button" onClick={()=>inviteUrl&&window.open(inviteUrl,"_blank","noopener")}><InIc id="eye"/>צפייה בהזמנה</button>
           </div>
         </div>
-        <div style={{fontFamily:"'Fredoka','Heebo',sans-serif",fontSize:16,fontWeight:700,color:"#2B1D3F",margin:"20px 0 10px"}}>🎨 סגנון ההזמנה</div>
+        <div style={{fontFamily:"'Fredoka','Heebo',sans-serif",fontSize:16,fontWeight:700,color:"#2B1D3F",margin:"20px 0 10px"}}>סגנון ההזמנה</div>
         <InviteStylePicker value={settings.inviteStyle} onChange={id=>setSettings(s=>({...s,inviteStyle:id}))} img={coverImgOf(event.event_type,form.template_id)} title={form.bride_name&&form.groom_name?`${form.groom_name} & ${form.bride_name}`:form.name}/>
-        <div style={{fontFamily:"'Fredoka','Heebo',sans-serif",fontSize:16,fontWeight:700,color:"#2B1D3F",margin:"20px 0 10px"}}>🖼️ תמונת הפתיחה</div>
+        <div style={{fontFamily:"'Fredoka','Heebo',sans-serif",fontSize:16,fontWeight:700,color:"#2B1D3F",margin:"20px 0 10px"}}><InIc id="photo"/>תמונת הפתיחה</div>
         <InviteCoverPicker eventType={event.event_type} value={form.template_id} onChange={id=>setForm(f=>({...f,template_id:id}))}/>
       </div>
 
@@ -6182,7 +6197,7 @@ export function EventDetailsScreen({ event, sb, user, onLogout, onUpdate }) {
         {(event.event_type==="bar_mitzvah"||event.event_type==="brit")&&<div style={{marginBottom:16}}>
           <div style={{fontSize:12,color:"#5F6B7D",fontWeight:700,marginBottom:8}}>בן או בת:</div>
           <div role="radiogroup" aria-label="בן או בת" style={{display:"flex",gap:8}}>
-            {[["m",event.event_type==="brit"?"👦 ברית לבן":"👦 בר מצווה"],["f",event.event_type==="brit"?"👧 שמחת בת":"👧 בת מצווה"]].map(([v,l])=>{const on=settings.childGender===v;return(
+            {[["m",event.event_type==="brit"?"ברית לבן":"בר מצווה"],["f",event.event_type==="brit"?"שמחת בת":"בת מצווה"]].map(([v,l])=>{const on=settings.childGender===v;return(
               <button key={v} type="button" role="radio" aria-checked={on} onClick={()=>setSettings(s=>({...s,childGender:v}))}
                 style={{flex:1,background:on?"#FFE6F0":"#fff",color:"#2B1D3F",border:`2px solid ${on?"#F0609E":"#EFE8F7"}`,borderRadius:100,padding:"10px 14px",fontSize:15,fontWeight:700,cursor:"pointer",fontFamily:"'Fredoka','Heebo',sans-serif"}}>{on?"✓ ":""}{l}</button>);})}
           </div>
@@ -6234,7 +6249,7 @@ export function EventDetailsScreen({ event, sb, user, onLogout, onUpdate }) {
 
         {/* נייד של בעל השמחה — ליצירת קשר (מוצג גם בהגדרות ובאדמין) */}
         <div style={{marginTop:16}}>
-          <div style={{fontSize:12,color:"#5F6B7D",fontWeight:700,marginBottom:8}}>📱 מספר נייד של בעל/ת השמחה <span style={{color:"#6E6585",fontWeight:400}}>(ליצירת קשר בנוגע לאירוע)</span></div>
+          <div style={{fontSize:12,color:"#5F6B7D",fontWeight:700,marginBottom:8}}><InIc id="sms"/>מספר נייד של בעל/ת השמחה <span style={{color:"#6E6585",fontWeight:400}}>(ליצירת קשר בנוגע לאירוע)</span></div>
           <input aria-label="מספר נייד של בעל/ת השמחה" value={form.host_phone} onChange={e=>setForm(f=>({...f,host_phone:e.target.value}))} placeholder="050-0000000" type="tel" dir="ltr" inputMode="tel" maxLength={20}
             style={{width:"100%",maxWidth:260,border:`1.5px solid ${form.host_phone&&!normPhone(form.host_phone)?"#FC8181":"#E2E8F0"}`,borderRadius:10,padding:"10px 14px",fontSize:14,outline:"none",fontFamily:"inherit",boxSizing:"border-box",textAlign:"right"}}/>
           {form.host_phone&&!normPhone(form.host_phone)&&<div style={{fontSize:12,color:"#C53030",marginTop:4}}>מספר נייד לא תקין</div>}
@@ -6244,7 +6259,7 @@ export function EventDetailsScreen({ event, sb, user, onLogout, onUpdate }) {
 
       {/* תאריך ושעה */}
       <div className="ed-card" style={{"--t":"#FFE3EE",background:"#fff",borderRadius:28,padding:"24px",marginBottom:18,boxShadow:"0 18px 40px -28px rgba(91,60,140,.5)"}}>
-        <div style={{fontSize:15,fontWeight:800,color:"#1A202C",marginBottom:16,borderBottom:"1px solid #F7FAFC",paddingBottom:12}}>📅 תאריך האירוע</div>
+        <div style={{fontSize:15,fontWeight:800,color:"#1A202C",marginBottom:16,borderBottom:"1px solid #F7FAFC",paddingBottom:12}}><InIc id="cal"/>תאריך האירוע</div>
         <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:16}}>
           <div>
             <div style={{fontSize:12,color:"#5F6B7D",fontWeight:700,marginBottom:6}}>תאריך האירוע</div>
@@ -6267,7 +6282,7 @@ export function EventDetailsScreen({ event, sb, user, onLogout, onUpdate }) {
 
       {/* מקום */}
       <div className="ed-card" style={{"--t":"#FFE9DC",background:"#fff",borderRadius:28,padding:"24px",marginBottom:18,boxShadow:"0 18px 40px -28px rgba(91,60,140,.5)"}}>
-        <div style={{fontSize:15,fontWeight:800,color:"#1A202C",marginBottom:16,borderBottom:"1px solid #F7FAFC",paddingBottom:12}}>📍 מקום האירוע</div>
+        <div style={{fontSize:15,fontWeight:800,color:"#1A202C",marginBottom:16,borderBottom:"1px solid #F7FAFC",paddingBottom:12}}><InIc id="pin"/>מקום האירוע</div>
         <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:16,marginBottom:12}}>
           <div>
             <div style={{fontSize:12,color:"#5F6B7D",fontWeight:700,marginBottom:6}}>שם מקום האירוע: * <span style={{color:"#6E6585",fontWeight:400}}>({(form.venue||"").length}/55)</span></div>
@@ -6296,7 +6311,7 @@ export function EventDetailsScreen({ event, sb, user, onLogout, onUpdate }) {
 
       {/* נוסח הזמנה */}
       <div className="ed-card" style={{"--t":"#DFF6EC",background:"#fff",borderRadius:28,padding:"24px",marginBottom:18,boxShadow:"0 18px 40px -28px rgba(91,60,140,.5)"}}>
-        <div style={{fontSize:15,fontWeight:800,color:"#1A202C",marginBottom:4,borderBottom:"1px solid #F7FAFC",paddingBottom:12}}>💌 נוסח להזמנה הדיגיטלית</div>
+        <div style={{fontSize:15,fontWeight:800,color:"#1A202C",marginBottom:4,borderBottom:"1px solid #F7FAFC",paddingBottom:12}}><InIc id="invite"/>נוסח להזמנה הדיגיטלית</div>
         <div style={{fontSize:12,color:"#5F6B7D",marginBottom:12}}>טקסט זה יחליף את הטקסט ברירת המחדל שיופיע בגוף ההזמנה הדיגיטלית. הטקסט יוצג בתבניות "דיגיטלי" ו"פורטרט" בלבד.</div>
         <div style={{display:"flex",justifyContent:"space-between",marginBottom:6,alignItems:"center"}}>
           <div style={{fontSize:12,color:"#5F6B7D",fontWeight:700}}>נוסח ההזמנה</div>
@@ -6328,7 +6343,7 @@ export function EventDetailsScreen({ event, sb, user, onLogout, onUpdate }) {
 
       {/* העלאת תמונת הזמנה */}
       <div className="ed-card" style={{"--t":"#E2F1FF",background:"#fff",borderRadius:28,padding:"24px",marginBottom:18,boxShadow:"0 18px 40px -28px rgba(91,60,140,.5)"}}>
-        <div style={{fontSize:15,fontWeight:800,color:"#1A202C",marginBottom:4,borderBottom:"1px solid #F7FAFC",paddingBottom:12}}>🖼️ תמונת הזמנה</div>
+        <div style={{fontSize:15,fontWeight:800,color:"#1A202C",marginBottom:4,borderBottom:"1px solid #F7FAFC",paddingBottom:12}}><InIc id="photo"/>תמונת הזמנה</div>
         <div style={{fontSize:12,color:"#5F6B7D",marginBottom:14}}>העלו תמונת הזמנה שתופיע בהזמנה הדיגיטלית ובמסך הבית של האירוע. כל תמונה מוקטנת אוטומטית לגודל המתאים, כך שאפשר להעלות גם תמונה ישירות מהטלפון.</div>
 
         {/* תצוגה מקדימה */}
@@ -6344,7 +6359,7 @@ export function EventDetailsScreen({ event, sb, user, onLogout, onUpdate }) {
         {/* העלאה */}
         <div style={{display:"flex",gap:10,flexWrap:"wrap"}}>
           <label style={{display:"flex",alignItems:"center",gap:8,padding:"11px 18px",background:"#F6F0FF",border:"none",borderRadius:100,cursor:"pointer",fontSize:14,fontWeight:700,color:"#4A2C8F"}}>
-            📁 העלה מהמחשב
+            העלה מהמחשב
             <input type="file" accept="image/*" style={{position:"absolute",width:1,height:1,opacity:0,overflow:"hidden"}} onChange={async e=>{
               const file=e.target.files[0];e.target.value="";
               if(!file)return;
@@ -6362,8 +6377,8 @@ export function EventDetailsScreen({ event, sb, user, onLogout, onUpdate }) {
 
       {/* קישורי תשלום  -  Bit / Paybox */}
       <div className="ed-card" style={{"--t":"#FFF1D6",background:"#fff",borderRadius:28,padding:"24px",marginBottom:18,boxShadow:"0 18px 40px -28px rgba(91,60,140,.5)"}}>
-        <div style={{fontSize:15,fontWeight:800,color:"#1A202C",marginBottom:4,borderBottom:"1px solid #F7FAFC",paddingBottom:12}}>💝 קישורי מתנה דיגיטלית</div>
-        <div style={{fontSize:12,color:"#5F6B7D",marginBottom:16}}>הוסף קישור לBit או Paybox  -  יופיע כפתור "תן מתנה" בהזמנה הדיגיטלית, וגם שורת "💝 למתנה" בהודעות (הזמנה ומספר שולחן ב-SMS ובוואטסאפ).</div>
+        <div style={{fontSize:15,fontWeight:800,color:"#1A202C",marginBottom:4,borderBottom:"1px solid #F7FAFC",paddingBottom:12}}>קישורי מתנה דיגיטלית</div>
+        <div style={{fontSize:12,color:"#5F6B7D",marginBottom:16}}>הוסף קישור לBit או Paybox  -  יופיע כפתור "תן מתנה" בהזמנה הדיגיטלית, וגם שורת "למתנה" בהודעות (הזמנה ומספר שולחן ב-SMS ובוואטסאפ).</div>
 
         <div style={{display:"flex",flexDirection:"column",gap:12}}>
           {/* Bit */}
@@ -6391,14 +6406,14 @@ export function EventDetailsScreen({ event, sb, user, onLogout, onUpdate }) {
 
         {(form.bit_link||form.paybox_link)&&(
           <div style={{marginTop:14,background:"#F0FFF4",border:"1px solid #9AE6B4",borderRadius:10,padding:"10px 14px",fontSize:12,color:"#276749"}}>
-            ✅ כפתור "תן מתנה" יופיע בהזמנה הדיגיטלית, ובהודעות תתווסף השורה: <b>{giftLine(form)}</b>
+            <InIc id="ok"/>כפתור "תן מתנה" יופיע בהזמנה הדיגיטלית, ובהודעות תתווסף השורה: <b>{giftLine(form)}</b>
           </div>
         )}
       </div>
 
       {/* שאלות נוספות באישור ההגעה */}
       <div className="ed-card" style={{"--t":"#F1EAFF",background:"#fff",borderRadius:28,padding:"24px",marginBottom:18,boxShadow:"0 18px 40px -28px rgba(91,60,140,.5)"}}>
-        <div style={{fontSize:15,fontWeight:800,color:"#1A202C",marginBottom:4,borderBottom:"1px solid #F7FAFC",paddingBottom:12}}>🍽️ שאלות נוספות באישור ההגעה</div>
+        <div style={{fontSize:15,fontWeight:800,color:"#1A202C",marginBottom:4,borderBottom:"1px solid #F7FAFC",paddingBottom:12}}>שאלות נוספות באישור ההגעה</div>
         <div style={{fontSize:12,color:"#5F6B7D",margin:"8px 0 12px"}}>אורח שמאשר הגעה יענה גם על השאלות שתסמנו. התשובות מסוכמות במסך אישורי ההגעה, עם דוח מוכן לקייטרינג ולאולם.</div>
         {[
           {key:"meal",label:"סוג מנה",desc:"כמה מנות מכל סוג (לפי מספר המגיעים)"},
@@ -6427,7 +6442,7 @@ export function EventDetailsScreen({ event, sb, user, onLogout, onUpdate }) {
 
       {/* הגדרות נוספות */}
       <div className="ed-card" style={{"--t":"#E3F8EF",background:"#fff",borderRadius:28,padding:"24px",marginBottom:18,boxShadow:"0 18px 40px -28px rgba(91,60,140,.5)"}}>
-        <div style={{fontSize:15,fontWeight:800,color:"#1A202C",marginBottom:16,borderBottom:"1px solid #F7FAFC",paddingBottom:12}}>⚙️ הגדרות נוספות</div>
+        <div style={{fontSize:15,fontWeight:800,color:"#1A202C",marginBottom:16,borderBottom:"1px solid #F7FAFC",paddingBottom:12}}><InIc id="user_settings"/>הגדרות נוספות</div>
         {[
           {key:"confetti",label:"אפקט קונפטי",desc:"מציג אפקט קונפטי מעל תמונת הקאבר בהזמנה"},
           {key:"popupRsvp",label:"אישורי הגעה POPUP",desc:"מציג הודעה קופצת המכילה את האורח האחרון שאישר הגעה"},
@@ -6457,7 +6472,7 @@ export function EventDetailsScreen({ event, sb, user, onLogout, onUpdate }) {
         <div style={{fontSize:13,color:"#5F6B7D"}}>מחובר כ: <strong>{user.email}</strong></div>
         <button onClick={onLogout}
           style={{background:"#FFF5F5",color:"#C53030",border:"1.5px solid #FEB2B2",borderRadius:10,padding:"9px 18px",fontSize:13,fontWeight:700,cursor:"pointer",fontFamily:"inherit"}}>
-          🚪 התנתק
+          התנתק
         </button>
       </div>
     </div>
@@ -6509,7 +6524,7 @@ export function DesktopRsvpTable({ guests, tables, event, sb, loadAll, setGuests
   const langOfG=g=>guestLangOf(event,g);
   const setGuestLang=async(g,l)=>{
     const{error}=await sb.from("guests").update({lang:l}).eq("id",g.id);
-    if(error){alert("❌ השפה לא נשמרה: "+error.message);return;}
+    if(error){alert("השפה לא נשמרה: "+error.message);return;}
     const fix=x=>x.id===g.id?{...x,lang:l}:x;
     setGuests(gs=>gs.map(fix));setTables(ts=>ts.map(t=>({...t,guests:(t.guests||[]).map(fix)})));
   };
@@ -6525,7 +6540,7 @@ export function DesktopRsvpTable({ guests, tables, event, sb, loadAll, setGuests
   const updateRsvp=async(g,stage)=>{
     const patch=stagePatch(stage);
     const{error}=await sb.from("guests").update(patch).eq("id",g.id);
-    if(error){alert("❌ לא נשמר: "+error.message);return;}
+    if(error){alert("לא נשמר: "+error.message);return;}
     setGuests(gs=>gs.map(x=>x.id===g.id?{...x,...patch}:x));
     setTables(ts=>ts.map(t=>({...t,guests:(t.guests||[]).map(x=>x.id===g.id?{...x,...patch}:x)})));
   };
@@ -6538,7 +6553,7 @@ export function DesktopRsvpTable({ guests, tables, event, sb, loadAll, setGuests
     if(field==="phone"){val=String(raw).trim()?formatPhone(raw)||String(raw).trim():null;
       const dup=val&&findByPhone(allGuests,val,g.id);if(dup){alert(`המספר כבר שייך ל"${dup.name}"`);return;}}
     const{error}=await sb.from("guests").update({[field]:val}).eq("id",g.id);
-    if(error){alert("❌ לא נשמר: "+error.message);return;}
+    if(error){alert("לא נשמר: "+error.message);return;}
     const fix=x=>x.id===g.id?{...x,[field]:val}:x;
     setGuests(gs=>gs.map(fix));setTables(ts=>ts.map(t=>({...t,guests:(t.guests||[]).map(fix)})));
   };
@@ -6568,7 +6583,7 @@ export function DesktopRsvpTable({ guests, tables, event, sb, loadAll, setGuests
       let{error}=await sb.from("guests").insert(row);
       // בסיס נתונים ישן בלי עמודת relation  -  שומרים בלעדיה
       if(error&&/relation/.test(error.message||"")){const{relation,...r}=row;({error}=await sb.from("guests").insert(r));}
-      if(error){alert("❌ האורח לא נשמר: "+error.message);setSaving(false);return;}
+      if(error){alert("האורח לא נשמר: "+error.message);setSaving(false);return;}
     }else{
     const res=await saveGuestRow(editG.id,{
       name:editG.name,phone:editG.phone,rsvp:editG.rsvp,
@@ -6616,15 +6631,15 @@ export function DesktopRsvpTable({ guests, tables, event, sb, loadAll, setGuests
         <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
           <button onClick={()=>setShowCats(s=>!s)} aria-pressed={showCats}
             style={{background:showCats?"#F1EAFF":"#fff",color:"#4A2C8F",border:"none",borderRadius:100,padding:"10px 18px",fontSize:14,fontWeight:700,cursor:"pointer",display:"flex",alignItems:"center",gap:6,boxShadow:"0 10px 22px -16px rgba(43,29,63,.55)"}}>
-            🏷️ קטגוריות
+            קטגוריות
           </button>
           {onImport&&<button onClick={onImport}
             style={{background:"#fff",color:"#4A2C8F",border:"none",borderRadius:100,padding:"10px 18px",fontSize:14,fontWeight:700,cursor:"pointer",display:"flex",alignItems:"center",gap:6,boxShadow:"0 10px 22px -16px rgba(43,29,63,.55)"}}>
-            📊 ייבוא אורחים
+            <InIc id="import"/>ייבוא אורחים
           </button>}
           <button onClick={()=>printRsvpList(event,allGuests,tables,filterRsvp)} title={filterRsvp==="all"?"הדפסת כל רשימת האורחים":"הדפסת הסינון הנוכחי"}
             style={{background:"#fff",color:"#4A2C8F",border:"none",borderRadius:100,padding:"10px 18px",fontSize:14,fontWeight:700,cursor:"pointer",display:"flex",alignItems:"center",gap:6,boxShadow:"0 10px 22px -16px rgba(43,29,63,.55)"}}>
-            🖨️ הדפסה
+            <InIc id="print"/>הדפסה
           </button>
           <button onClick={openAdd} className="hm-pill p" style={{padding:"10px 22px",fontSize:14}}>
             + הוספת אורח
@@ -6635,7 +6650,7 @@ export function DesktopRsvpTable({ guests, tables, event, sb, loadAll, setGuests
       {/* פאנל קטגוריות */}
       {showCats&&(
         <div style={{background:"#fff",borderRadius:28,padding:22,marginBottom:16,boxShadow:"0 18px 40px -28px rgba(91,60,140,.5)"}}>
-          <h2 style={{fontSize:18,fontWeight:700,color:"#2B1D3F",margin:"0 0 14px"}}>🏷️ קטגוריות קרבה</h2>
+          <h2 style={{fontSize:18,fontWeight:700,color:"#2B1D3F",margin:"0 0 14px"}}>קטגוריות קרבה</h2>
 
           {/* קטגוריות קיימות */}
           <div style={{display:"flex",flexWrap:"wrap",gap:8,marginBottom:16}}>
@@ -6672,7 +6687,7 @@ export function DesktopRsvpTable({ guests, tables, event, sb, loadAll, setGuests
                   <div style={{width:10,height:10,borderRadius:"50%",background:color,flexShrink:0}}/>
                   <span style={{fontSize:13,fontWeight:700,color:color}}>{name}</span>
                   <button onClick={()=>setEditingCat({oldName:name,newName:name,color})}
-                    style={{background:"none",border:"none",cursor:"pointer",color:"#6E6585",fontSize:12,padding:"0 2px",lineHeight:1}}>✏️</button>
+                    style={{background:"none",border:"none",cursor:"pointer",color:"#6E6585",fontSize:12,padding:"0 2px",lineHeight:1}}><AppIc id="edit" size={16}/></button>
                   <button onClick={()=>{const c={...customCats};delete c[name];setCustomCats(c);delete RELATION_COLORS[name];}}
                     style={{background:"none",border:"none",cursor:"pointer",color:"#6E6585",fontSize:14,padding:0,lineHeight:1}}>×</button>
                 </div>
@@ -6717,10 +6732,10 @@ export function DesktopRsvpTable({ guests, tables, event, sb, loadAll, setGuests
       {/* סטטיסטיקות */}
       <div className="hm-stats" style={{marginBottom:16}} role="group" aria-label="סינון לפי תשובה">
         {[
-          {ic:"👥",label:"כל המוזמנים",value:total,bg:"#EFE6FF",ring:"#9B6BFF",filter:"all"},
-          {ic:"✅",label:"מגיעים",value:confirmed,bg:"#DFF6EC",ring:"#25A55F",filter:"confirmed"},
-          {ic:"⏳",label:"ממתינים לתשובה",value:allGuests.filter(g=>!g.rsvp||g.rsvp==="pending").reduce((s,g)=>s+(g.guest_count||1),0),bg:"#FFF1D6",ring:"#E8A93A",filter:"pending"},
-          {ic:"✖️",label:"לא מגיעים",value:declined,bg:"#FFE3EE",ring:"#E5566F",filter:"declined"},
+          {ic:<AppIc id="rsvp" size={18} color="#4A2C8F"/>,label:"כל המוזמנים",value:total,bg:"#EFE6FF",ring:"#9B6BFF",filter:"all"},
+          {ic:<AppIc id="ok" size={18} color="#4A2C8F"/>,label:"מגיעים",value:confirmed,bg:"#DFF6EC",ring:"#25A55F",filter:"confirmed"},
+          {ic:<AppIc id="wait" size={18} color="#4A2C8F"/>,label:"ממתינים לתשובה",value:allGuests.filter(g=>!g.rsvp||g.rsvp==="pending").reduce((s,g)=>s+(g.guest_count||1),0),bg:"#FFF1D6",ring:"#E8A93A",filter:"pending"},
+          {ic:<AppIc id="no" size={18} color="#4A2C8F"/>,label:"לא מגיעים",value:declined,bg:"#FFE3EE",ring:"#E5566F",filter:"declined"},
         ].map(s=>{const on=filterRsvp===s.filter;return(
           <button key={s.label} className="hm-stat" aria-pressed={on} onClick={()=>setFilterRsvp(s.filter)}
             style={{"--bg":s.bg,boxShadow:on?`0 0 0 3px ${s.ring}`:"none",padding:"14px 18px"}}>
@@ -6732,17 +6747,17 @@ export function DesktopRsvpTable({ guests, tables, event, sb, loadAll, setGuests
 
       {/* חיפוש */}
       <div style={{background:"#fff",borderRadius:100,padding:"11px 20px",display:"flex",alignItems:"center",gap:10,marginBottom:16,boxShadow:"0 14px 30px -24px rgba(43,29,63,.6)"}}>
-        <span aria-hidden="true">🔍</span>
+        <span aria-hidden="true"><AppIc id="search" size={16}/></span>
         <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="חיפוש לפי שם או טלפון..." aria-label="חיפוש אורח"
           style={{border:"none",outline:"none",fontSize:14,color:"#1A202C",flex:1,fontFamily:"inherit",background:"transparent"}}/>
         {search&&<button onClick={()=>setSearch("")} aria-label="ניקוי החיפוש" style={{background:"none",border:"none",cursor:"pointer",color:"#6E6585",fontSize:16}}>×</button>}
       </div>
       <div role="group" aria-label="מסננים" style={{display:"flex",alignItems:"center",gap:8,flexWrap:"wrap",marginBottom:16}}>
-        <span style={{fontFamily:"'Fredoka','Heebo',sans-serif",fontSize:15,fontWeight:700,color:"#2B1D3F",marginLeft:4}}>🎚️ סינון:</span>
+        <span style={{fontFamily:"'Fredoka','Heebo',sans-serif",fontSize:15,fontWeight:700,color:"#2B1D3F",marginLeft:4}}>סינון:</span>
         {[["קרבה",fRel,setFRel,[["all","כל הקרבות"],...[...new Set([...Object.keys(customCats),...allGuests.map(g=>g.relation||"ללא שיוך")])].map(r=>[r,r])]],
           ["שולחן",fSeat,setFSeat,[["all","שולחן: הכל"],["seated","שובצו לשולחן"],["unseated","עוד לא שובצו"]]],
           ["צפייה בהזמנה",fView,setFView,[["all","צפייה: הכל"],["viewed","צפו בהזמנה"],["not","לא צפו בהזמנה"]]],
-          ["שפת ההודעות",fLang,setFLang,[["all","🌍 כל השפות"],...MSG_LANGS.map(([c,n,fl])=>[c,`${fl} ${n}`])]]].map(([l,v,set,opts])=>(
+          ["שפת ההודעות",fLang,setFLang,[["all","כל השפות"],...MSG_LANGS.map(([c,n,fl])=>[c,`${fl} ${n}`])]]].map(([l,v,set,opts])=>(
           <select key={l} aria-label={`סינון לפי ${l}`} value={v} onChange={e=>set(e.target.value)}
             style={{border:"none",borderRadius:100,padding:"9px 14px",fontSize:14,fontWeight:700,fontFamily:"inherit",cursor:"pointer",outline:"none",
               background:v!=="all"?"#FFE6F0":"#fff",color:"#2B1D3F",boxShadow:v!=="all"?"0 0 0 2px #F0609E":"0 10px 22px -18px rgba(43,29,63,.6)"}}>
@@ -6831,8 +6846,8 @@ export function DesktopRsvpTable({ guests, tables, event, sb, loadAll, setGuests
                 </td>
                 <td style={{padding:"11px 6px"}}>
                   <div style={{display:"flex",gap:3}}>
-                    <button onClick={()=>setEditG({...g})} aria-label={`עריכת ${g.name}`} style={{background:"#F6F0FF",border:"none",borderRadius:100,width:32,height:32,fontSize:13,cursor:"pointer",flexShrink:0}}>✏️</button>
-                    <button onClick={()=>deleteGuest(g)} aria-label={`מחיקת ${g.name}`} style={{background:"#FFEFF2",border:"none",borderRadius:100,width:32,height:32,fontSize:13,cursor:"pointer",flexShrink:0}}>🗑️</button>
+                    <button onClick={()=>setEditG({...g})} aria-label={`עריכת ${g.name}`} style={{background:"#F6F0FF",border:"none",borderRadius:100,width:32,height:32,fontSize:13,cursor:"pointer",flexShrink:0}}><AppIc id="edit" size={16}/></button>
+                    <button onClick={()=>deleteGuest(g)} aria-label={`מחיקת ${g.name}`} style={{background:"#FFEFF2",border:"none",borderRadius:100,width:32,height:32,fontSize:13,cursor:"pointer",flexShrink:0}}><AppIc id="trash" size={16}/></button>
                   </div>
                 </td>
               </tr>
@@ -6859,7 +6874,7 @@ export function DesktopRsvpTable({ guests, tables, event, sb, loadAll, setGuests
         <div style={{position:"fixed",inset:0,background:"rgba(0,0,0,.5)",zIndex:1000,display:"flex",alignItems:"center",justifyContent:"center"}} onClick={()=>setEditG(null)}>
           <div onClick={e=>e.stopPropagation()} style={{background:"#fff",borderRadius:20,padding:32,width:500,maxWidth:"95vw",direction:"rtl",maxHeight:"90vh",overflowY:"auto",boxShadow:"0 20px 60px rgba(0,0,0,.2)"}}>
             <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:20}}>
-              <div style={{border:"1.5px solid #E2E8F0",borderRadius:20,padding:"5px 16px",fontSize:13,fontWeight:700,color:"#1A202C"}}>{editG._new?"➕ הוספת אורח":"עריכת אורח"}</div>
+              <div style={{border:"1.5px solid #E2E8F0",borderRadius:20,padding:"5px 16px",fontSize:13,fontWeight:700,color:"#1A202C"}}>{editG._new?"הוספת אורח":"עריכת אורח"}</div>
               <button onClick={()=>setEditG(null)} style={{background:"#F7FAFC",border:"none",borderRadius:"50%",width:32,height:32,cursor:"pointer",fontSize:18,color:"#5F6B7D",display:"flex",alignItems:"center",justifyContent:"center"}}>×</button>
             </div>
 
@@ -6940,7 +6955,7 @@ export function DesktopRsvpTable({ guests, tables, event, sb, loadAll, setGuests
             <div style={{display:"flex",gap:10}}>
               <button onClick={saveEdit} disabled={saving} className="sx-btn sx-btn-primary"
                 style={{flex:2,background:GRAD,color:"#fff",border:"none",borderRadius:12,padding:"13px",fontSize:15,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>
-                {saving?"שומר...":editG._new?"➕ הוספת אורח":"שמירת השינויים"}
+                {saving?"שומר...":editG._new?"הוספת אורח":"שמירת השינויים"}
               </button>
               <button onClick={()=>setEditG(null)}
                 style={{flex:1,background:"#F7FAFC",color:"#5F6B7D",border:"1.5px solid #E2E8F0",borderRadius:12,padding:"12px",fontSize:14,fontWeight:700,cursor:"pointer",fontFamily:"inherit"}}>
@@ -7063,7 +7078,7 @@ export function BudgetScreen({ event }) {
         <div style={{display:"flex",gap:8,flexWrap:"wrap",justifyContent:"flex-end"}}>
           {(own.length>0||gifts.sum>0)&&<button onClick={exportXlsx}
             style={{background:"#fff",color:"#4A2C8F",border:"none",borderRadius:100,padding:"10px 18px",fontSize:14,fontWeight:700,cursor:"pointer",boxShadow:"0 10px 22px -16px rgba(43,29,63,.55)"}}>
-            ⬇️ ייצוא לאקסל
+            <InIc id="download"/>ייצוא לאקסל
           </button>}
           <button onClick={()=>openNew()} className="hm-pill p" style={{padding:"10px 22px",fontSize:14}}>
             + הוספת הוצאה
@@ -7075,10 +7090,10 @@ export function BudgetScreen({ event }) {
       <div className="hm-stats" style={{marginBottom:16}}>
         {/* הוצאות → כמה עוד לשלם → הכנסות ומתנות → מאזן (הכנסות פחות הוצאות; "רווח" לא מתאים לחתונה) */}
         {[
-          {ic:"💸",label:"סה״כ הוצאות",value:totalExpenses,bg:"#FFE3EE",sub:own.filter(i=>i.type==="expense").length?`${own.filter(i=>i.type==="expense").length} ספקים ושירותים`:"עוד לא נוספו"},
-          {ic:"⏳",label:"נשאר לשלם",value:leftToPay,bg:"#FFF1D6",sub:totalExpenses>0?`שולמו ${paidPct}% מההוצאות`:"—"},
-          {ic:"🎁",label:"הכנסות ומתנות",value:totalIncome,bg:"#DFF6EC",sub:gifts.count?`כולל ${gifts.count} מתנות מאורחים`:"מתעדכן ממסך המתנות"},
-          {ic:"⚖️",label:"מאזן",value:profit,bg:"#EFE6FF",sign:true,sub:profit>=0?"הכנסות פחות הוצאות":"ההוצאות גבוהות מההכנסות"},
+          {ic:<AppIc id="budget" size={18} color="#4A2C8F"/>,label:"סה״כ הוצאות",value:totalExpenses,bg:"#FFE3EE",sub:own.filter(i=>i.type==="expense").length?`${own.filter(i=>i.type==="expense").length} ספקים ושירותים`:"עוד לא נוספו"},
+          {ic:<AppIc id="wait" size={18} color="#4A2C8F"/>,label:"נשאר לשלם",value:leftToPay,bg:"#FFF1D6",sub:totalExpenses>0?`שולמו ${paidPct}% מההוצאות`:"—"},
+          {ic:<AppIc id="gifts" size={18} color="#4A2C8F"/>,label:"הכנסות ומתנות",value:totalIncome,bg:"#DFF6EC",sub:gifts.count?`כולל ${gifts.count} מתנות מאורחים`:"מתעדכן ממסך המתנות"},
+          {ic:<AppIc id="budget" size={18} color="#4A2C8F"/>,label:"מאזן",value:profit,bg:"#EFE6FF",sign:true,sub:profit>=0?"הכנסות פחות הוצאות":"ההוצאות גבוהות מההכנסות"},
         ].map(s=>(
           <div key={s.label} className="hm-stat" style={{"--bg":s.bg,cursor:"default"}}>
             <span className="t"><i aria-hidden="true">{s.ic}</i>{s.label}</span>
@@ -7147,7 +7162,7 @@ export function BudgetScreen({ event }) {
             {showGifts&&(
               <tr style={{borderBottom:"1px solid #F0EBF5",background:"#F2FBF6"}}>
                 <td style={{padding:"10px 12px",borderRight:"1px solid #E2E8F0"}}>
-                  <div style={{fontWeight:800,color:"#1A202C",fontSize:13}}>🎁 מתנות מאורחים ({gifts.count})</div>
+                  <div style={{fontWeight:800,color:"#1A202C",fontSize:13}}><InIc id="gifts"/>מתנות מאורחים ({gifts.count})</div>
                   <div style={{fontSize:12,color:"#1F7A4D",marginTop:2,fontWeight:600}}>הכנסה · מתעדכן אוטומטית ממסך המתנות</div>
                 </td>
                 <td style={{padding:"10px 8px",textAlign:"center",fontWeight:800,fontSize:13,color:"#276749",borderRight:"1px solid #E2E8F0"}}>₪{gifts.sum.toLocaleString()}</td>
@@ -7176,9 +7191,9 @@ export function BudgetScreen({ event }) {
                   <td style={{padding:"10px 8px"}}>
                     <div style={{display:"flex",gap:4,justifyContent:"center"}}>
                       <button onClick={()=>{setEditItem(item);setForm({name:item.name,amount:String(item.amount),advance:String(item.advance||0),type:item.type,category:item.category,note:item.note||""});setShowForm(true);}}
-                        aria-label={`עריכת ${item.name}`} style={{background:"#F6F0FF",color:"#4A2C8F",border:"none",borderRadius:100,width:34,height:34,fontSize:13,cursor:"pointer"}}>✏️</button>
+                        aria-label={`עריכת ${item.name}`} style={{background:"#F6F0FF",color:"#4A2C8F",border:"none",borderRadius:100,width:34,height:34,fontSize:13,cursor:"pointer"}}><AppIc id="edit" size={16}/></button>
                       <button onClick={()=>deleteItem(item.id)} aria-label={`מחיקת ${item.name}`}
-                        style={{background:"#FFEFF2",color:"#B42318",border:"none",borderRadius:100,width:34,height:34,fontSize:13,cursor:"pointer"}}>🗑️</button>
+                        style={{background:"#FFEFF2",color:"#B42318",border:"none",borderRadius:100,width:34,height:34,fontSize:13,cursor:"pointer"}}><AppIc id="trash" size={16}/></button>
                     </div>
                   </td>
                 </tr>
@@ -7308,7 +7323,7 @@ export function ContactsScreen({ event, onAdd }) {
         {!supported?(
           <>
             <div style={{textAlign:"center",padding:"30px 0 20px"}}>
-              <div style={{fontSize:52,marginBottom:12}}>📱</div>
+              <div style={{fontSize:52,marginBottom:12}}><AppIc id="sms" size={16}/></div>
               <div style={{fontSize:16,fontWeight:800,color:C.text,marginBottom:8}}>ייבוא מאנשי קשר</div>
               <div style={{fontSize:13,color:C.muted,marginBottom:20,lineHeight:1.7}}>
                 דפדפן זה לא תומך בגישה לאנשי קשר ישירות.<br/>
@@ -7316,7 +7331,7 @@ export function ContactsScreen({ event, onAdd }) {
               </div>
             </div>
             <div style={{background:C.blueXL,borderRadius:14,padding:16,marginBottom:14}}>
-              <div style={{fontSize:13,fontWeight:700,color:C.text,marginBottom:8}}>💡 הדבק שמות ידנית</div>
+              <div style={{fontSize:13,fontWeight:700,color:C.text,marginBottom:8}}>הדבק שמות ידנית</div>
               <div style={{fontSize:12,color:C.muted,marginBottom:10}}>שם אחד בכל שורה, אפשר להוסיף טלפון אחרי פסיק</div>
               <textarea id="manualContacts" placeholder={"ישראל ישראלי, 050-1234567\nרונית לוי\nמשפחת כהן, 052-9876543"}
                 style={{width:"100%",background:"#fff",border:`1.5px solid ${C.border}`,borderRadius:11,padding:12,fontSize:14,color:C.text,outline:"none",fontFamily:"inherit",minHeight:140,boxSizing:"border-box",resize:"vertical",marginBottom:10}}/>
@@ -7326,17 +7341,17 @@ export function ContactsScreen({ event, onAdd }) {
                 const parsed=lines.map((l,i)=>{const parts=l.split(",");return{id:i,name:parts[0].trim(),phone:parts[1]?.trim()||""};}).filter(c=>c.name.length>1);
                 if(parsed.length>0)onAdd(parsed);
               }} style={{width:"100%",background:`linear-gradient(135deg,${C.blueM},${C.blueL})`,color:"#fff",border:"none",borderRadius:12,padding:"12px",fontSize:15,fontWeight:700,cursor:"pointer",fontFamily:"inherit"}}>
-                ➕ הוסף לרשימה
+                <InIc id="add"/>הוסף לרשימה
               </button>
             </div>
           </>
         ):(
           <div style={{textAlign:"center",padding:"40px 0"}}>
-            <div style={{fontSize:52,marginBottom:12}}>📱</div>
+            <div style={{fontSize:52,marginBottom:12}}><AppIc id="sms" size={16}/></div>
             <div style={{fontSize:16,fontWeight:800,color:C.text,marginBottom:8}}>טעינת אנשי קשר</div>
             <div style={{fontSize:13,color:C.muted,marginBottom:24}}>לחץ לפתיחת אנשי הקשר בטלפון</div>
             <button onClick={loadContacts} disabled={loading} style={{background:`linear-gradient(135deg,${C.blueM},${C.blueL})`,color:"#fff",border:"none",borderRadius:14,padding:"14px 32px",fontSize:16,fontWeight:700,cursor:"pointer",fontFamily:"inherit",display:"inline-flex",alignItems:"center",gap:8}}>
-              {loading?<><Spinner size={18} color="#fff"/>טוען...</>:"📲 פתח אנשי קשר"}
+              {loading?<><Spinner size={18} color="#fff"/>טוען...</>:"פתח אנשי קשר"}
             </button>
           </div>
         )}
@@ -7348,7 +7363,7 @@ export function ContactsScreen({ event, onAdd }) {
     <div style={{direction:"rtl",fontFamily:"'Heebo',sans-serif",display:"flex",flexDirection:"column",height:"calc(100vh - 108px)"}}>
       {/* חיפוש + בחר הכל */}
       <div style={{padding:"12px 16px",background:C.surface,borderBottom:`1px solid ${C.border}`,flexShrink:0}}>
-        <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="🔍 חיפוש שם..."
+        <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="חיפוש שם..."
           style={{width:"100%",background:C.blueXL,border:`1.5px solid ${C.border}`,borderRadius:12,padding:"10px 14px",fontSize:14,color:C.text,outline:"none",fontFamily:"inherit",boxSizing:"border-box",marginBottom:10}}/>
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
           <span style={{fontSize:13,color:C.muted}}>{selected.size} נבחרו מתוך {filtered.length}</span>
@@ -7376,7 +7391,7 @@ export function ContactsScreen({ event, onAdd }) {
       {/* כפתור הוספה */}
       {selected.size>0&&<div style={{padding:"12px 16px",background:C.surface,borderTop:`1px solid ${C.border}`,flexShrink:0}}>
         <button onClick={handleAdd} style={{width:"100%",background:`linear-gradient(135deg,${C.blueM},${C.blueL})`,color:"#fff",border:"none",borderRadius:14,padding:"14px",fontSize:16,fontWeight:700,cursor:"pointer",fontFamily:"inherit",boxShadow:`0 4px 14px ${C.blueL}44`}}>
-          ➕ הוסף {selected.size} אורחים לרשימה
+          <InIc id="add"/>הוסף {selected.size} אורחים לרשימה
         </button>
       </div>}
     </div>
@@ -7404,20 +7419,20 @@ export function PackagesScreen({ event, onBack, userPackages=[], recordCount=0 }
       id:"free", name:"חינם", price:0, priceLabel:"₪0", color:"#276749", icon:"🎁",
       badge:`עד ${FREE_SEATING_LIMIT} מוזמנים`, featured:false,
       desc:"כל הכלים פתוחים מההרשמה",
-      features:["✅ אישורי הגעה עם קישור אישי לכל אורח","✅ הזמנה דיגיטלית יפה ושליחה דרך קישור","✅ רשימת מוזמנים ללא הגבלה, ייבוא מאקסל ואנשי קשר","✅ תקציב, משימות, מתנות וכניסה לאולם",`✅ סידורי הושבה ומפת אולם עד ${FREE_SEATING_LIMIT} מוזמנים`],
+      features:["אישורי הגעה עם קישור אישי לכל אורח","הזמנה דיגיטלית יפה ושליחה דרך קישור","✅ רשימת מוזמנים ללא הגבלה, ייבוא מאקסל ואנשי קשר","תקציב, משימות, מתנות וכניסה לאולם",`✅ סידורי הושבה ומפת אולם עד ${FREE_SEATING_LIMIT} מוזמנים`],
     },
     {
       id:"basic", name:"פתיחת הושבה", price:BASIC_PRICE, priceLabel:fmtShekel(BASIC_PRICE), color:C.blue, icon:"🪑",
       badge:"לאירוע", featured:true,
       desc:`סידורי הושבה מעל ${FREE_SEATING_LIMIT} מוזמנים · תשלום חד-פעמי`,
-      features:["✅ סידורי הושבה ללא הגבלת מוזמנים","✅ מפת אולם, גרירה והושבה אוטומטית","✅ מספרי שולחנות והדפסת סידור ההושבה","✅ כל מה שבחבילה החינמית"],
+      features:["סידורי הושבה ללא הגבלת מוזמנים","מפת אולם, גרירה והושבה אוטומטית","מספרי שולחנות והדפסת סידור ההושבה","כל מה שבחבילה החינמית"],
     },
     {
       id:"sms", name:"SMS", price:null, priceLabel:`${fmtShekel(SMS_UNIT_PRICE)} להודעה`, color:"#059669", icon:"📱",
       badge:"לפי כמות", featured:false,
       desc:"בוחרים כמות · בלי חבילה",
       smsPicker:true,
-      features:["✅ שליחת SMS לכל האורחים","✅ תזכורות לפני האירוע","✅ מספר שולחן ב-SMS ביום האירוע","✅ הודעת תודה אחרי האירוע",`📞 אפשר להוסיף מוקד מתקשר (+${fmtShekel(CALL_RECORD_PRICE)} לרשומה)`],
+      features:["שליחת SMS לכל האורחים","תזכורות לפני האירוע","מספר שולחן ב-SMS ביום האירוע","הודעת תודה אחרי האירוע",`📞 אפשר להוסיף מוקד מתקשר (+${fmtShekel(CALL_RECORD_PRICE)} לרשומה)`],
     },
     {
       id:"auto", name:"הודעות WhatsApp", price:null, priceLabel:`${fmtShekel(WA_RECORD_PRICE)} לרשומה`, color:"#25D366", icon:"💬",
@@ -7431,13 +7446,13 @@ export function PackagesScreen({ event, onBack, userPackages=[], recordCount=0 }
       id:"staff", name:"צוות הושבה", price:1800, priceLabel:"החל מ ₪1,800", color:"#7C3AED", icon:"👥",
       badge:"שירות פרימיום", featured:false,
       desc:"2 אנשי צוות ביום האירוע",
-      features:["✅ 2 אנשי צוות מקצועיים ביום האירוע","✅ חלוקת פתקי הושבה לאורחים","✅ ניהול תורים בכניסה","✅ הכוונה ועזרה במציאת מקום לאורחים","⚠️ תיתכן תוספת מרחק"],
+      features:["2 אנשי צוות מקצועיים ביום האירוע","חלוקת פתקי הושבה לאורחים","ניהול תורים בכניסה","הכוונה ועזרה במציאת מקום לאורחים","תיתכן תוספת מרחק"],
     },
     {
       id:"kiosk", name:"עמדת טאבלט", price:1000, priceLabel:"החל מ ₪1,000", color:"#2B6CB0", icon:"📟",
       badge:"שירות עצמי", featured:false,
       desc:"2 טאבלטים בכניסה · האורחים מוציאים פתק לבד",
-      features:["✅ 2 טאבלטים בכניסה לאולם","✅ האורח מקליד את השם ורואה את מספר השולחן","✅ הדפסת פתק הושבה לבד, בלי לחכות בתור","✅ סימון אוטומטי של מי שהגיע","✅ קל מאוד לתפעול","⚠️ תיתכן תוספת מרחק"],
+      features:["2 טאבלטים בכניסה לאולם","האורח מקליד את השם ורואה את מספר השולחן","הדפסת פתק הושבה לבד, בלי לחכות בתור","סימון אוטומטי של מי שהגיע","קל מאוד לתפעול","תיתכן תוספת מרחק"],
     },
   ];
 
@@ -7470,7 +7485,7 @@ export function PackagesScreen({ event, onBack, userPackages=[], recordCount=0 }
           const isOpen=selectedPkg?.id===pkg.id;
           return(<Fragment key={pkg.id}>
             <div className={`pk-card${isOpen?" on":""}${pkg.featured?" feat":""}`} style={{"--c":pkg.id==="auto"?"#178A45":pkg.color}}>
-              {pkg.featured&&<span className="pk-pop">⭐ הכי פופולרי</span>}
+              {pkg.featured&&<span className="pk-pop"><InIc id="star"/>הכי פופולרי</span>}
               <div className="pk-top">
                 <span className="pk-ic" aria-hidden="true">{pkg.icon}</span>
                 {pkg.badge&&<span className="pk-badge">{pkg.badge}</span>}
@@ -7486,7 +7501,7 @@ export function PackagesScreen({ event, onBack, userPackages=[], recordCount=0 }
             {isOpen&&(
               <div ref={panelRef} className="pk-panel" style={{"--c":pkg.id==="auto"?"#178A45":pkg.color}}>
                 <div className="pk-panel-h"><span aria-hidden="true">{pkg.icon}</span>{pkg.name}<small>{pkg.priceLabel}</small></div>
-                {pkg.note&&<div className="pk-note">⚠️ {pkg.note}</div>}
+                {pkg.note&&<div className="pk-note"><InIc id="warn"/>{pkg.note}</div>}
                 <ul className="pk-all">{pkg.features.map(x=><li key={x} className={x.startsWith("⚠️")?"warn":x.startsWith("📞")?"plus":undefined}>{clean(x)}</li>)}</ul>
                 {pkg.tiers&&(
                   <div style={{marginBottom:14}}>
@@ -7516,7 +7531,7 @@ export function PackagesScreen({ event, onBack, userPackages=[], recordCount=0 }
                   </div>
                 )}
                 <button onClick={e=>{e.stopPropagation();handleBuy(pkg);}} disabled={!!pkg.tiers&&!selectedTier} className="pk-buy">
-                  {pkg.tiers&&!selectedTier?"בחר כמות רשומות תחילה":SUPPORT_WA?"💬 פנה לרכישה בוואטסאפ":"✉️ פנה לרכישה במייל"}
+                  {pkg.tiers&&!selectedTier?"בחר כמות רשומות תחילה":SUPPORT_WA?"פנה לרכישה בוואטסאפ":"פנה לרכישה במייל"}
                   {pkg.waPicker?` - ${fmtShekel(waSum())}`:pkg.smsPicker?` - ${fmtShekel(smsSum())}`:selectedTier&&` - ₪${selectedTier[1].toLocaleString()}`}
                 </button>
               </div>
@@ -7525,7 +7540,7 @@ export function PackagesScreen({ event, onBack, userPackages=[], recordCount=0 }
         })}
       </div>
 
-      <div className="pk-pay">💳 תשלום מאובטח · Apple Pay · Google Pay · Bit · Visa · Mastercard</div>
+      <div className="pk-pay">תשלום מאובטח · Apple Pay · Google Pay · Bit · Visa · Mastercard</div>
     </div>
   );
 }
@@ -7614,7 +7629,7 @@ export function ScheduleEditor({ event, storeKey, templates, accent, onPickTempl
     if(r?.status==="sending")return{c:C.blue,bg:"#F4EEFC",t:`⏳ שולח עכשיו…${r.recipients?` (${r.recipients} כבר קיבלו)`:""}`};
     if(!s.enabled)return null;
     const to=toMap[s.templateId]||toMap.invite;
-    if(!s.date||!s.time)return{c:"#8A5A00",bg:"#FFF8E8",t:"⚠️ חסר תאריך או שעה — לא יישלח"};
+    if(!s.date||!s.time)return{c:"#8A5A00",bg:"#FFF8E8",t:"חסר תאריך או שעה — לא יישלח"};
     const due=new Date(`${s.date}T${s.time}:00`);
     if(due>new Date())return{c:C.blue,bg:"#F4EEFC",t:`🤖 יישלח אוטומטית אל: ${to}`};
     if(Date.now()-due<SCHEDULE_LATE_HOURS*3600e3)return{c:C.blue,bg:"#F4EEFC",t:`⏳ יישלח בדקות הקרובות אל: ${to}`};
@@ -7647,7 +7662,7 @@ export function ScheduleEditor({ event, storeKey, templates, accent, onPickTempl
       :{id:s.id,templateId:s.templateId,date:s.date,off:offOf(s.date),time:s.time,enabled:s.enabled});
     const settings={...(event.settings_json||{}),[storeKey]:payload};
     const{error}=await sb.from("events").update({settings_json:settings}).eq("id",event.id);
-    if(error){setStatus("error");alert("❌ התזמונים לא נשמרו: "+error.message);return false;}
+    if(error){setStatus("error");alert("התזמונים לא נשמרו: "+error.message);return false;}
     event.settings_json=settings;
     setStatus("saved");setTimeout(()=>setStatus(s=>s==="saved"?"":s),2200);
     return true;
@@ -7678,7 +7693,7 @@ export function ScheduleEditor({ event, storeKey, templates, accent, onPickTempl
   return(
     <div style={{background:"#fff",borderRadius:14,padding:16,marginBottom:12,border:`1px solid ${C.border}`}}>
       <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,marginBottom:10}}>
-        <div style={{fontSize:14,fontWeight:800,color:C.text}}>⏰ תזמון שליחות</div>
+        <div style={{fontSize:14,fontWeight:800,color:C.text}}>תזמון שליחות</div>
         <div style={{display:"flex",alignItems:"center",gap:8}}>
           {status==="saving"&&<span style={{fontSize:12,color:C.muted}}>שומר…</span>}
           {status==="saved"&&<span style={{fontSize:12,color:C.success,fontWeight:800}}>✓ נשמר</span>}
@@ -7688,13 +7703,13 @@ export function ScheduleEditor({ event, storeKey, templates, accent, onPickTempl
           </button>
           <button onClick={()=>editing?save():setEditing(true)} className="sx-btn"
             style={{background:editing?accent:"#F7F1FD",color:editing?"#fff":C.blue,border:`1px solid ${editing?accent:C.border}`,borderRadius:8,padding:"5px 12px",fontSize:12,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>
-            {editing?"💾 שמור תזמונים":"✏️ ערוך תזמונים"}
+            {editing?"שמור תזמונים":"ערוך תזמונים"}
           </button>
         </div>
       </div>
       <div style={{fontSize:12,color:C.muted,marginTop:-4,marginBottom:10,lineHeight:1.6}}>
         {autoNote||(auto?"🤖 תזמון פעיל נשלח אוטומטית במועד (שעון ישראל), פעם אחת, וכל אורח = 1 מהיתרה. ודאו שיש מספיק יתרה.":"🔔 תזכורת בלבד: הודעות וואטסאפ לא נשלחות אוטומטית, צריך לשלוח אותן מכאן במועד.")}
-        {auto&&langNote&&<div style={{marginTop:4,color:"#4A2C8F",fontWeight:700}}>🌍 {langNote}</div>}
+        {auto&&langNote&&<div style={{marginTop:4,color:"#4A2C8F",fontWeight:700}}>{langNote}</div>}
       </div>
       <div style={{display:"flex",flexDirection:"column",gap:8}}>
         {items.map(s=>{
@@ -7723,7 +7738,7 @@ export function ScheduleEditor({ event, storeKey, templates, accent, onPickTempl
               </div>
               {s.enabled&&<>
                 <div style={{background:"#F4EEFC",borderRadius:8,padding:"6px 10px",fontSize:12,color:"#4A3D66",lineHeight:1.5,marginBottom:editing?8:0}}>
-                  📝 {preview}
+                  {preview}
                   {onPickTemplate&&<button onClick={()=>onPickTemplate(s.templateId)} style={{display:"inline-block",marginRight:6,background:"#fff",color:"#3A2464",border:"1px solid #D9C8EE",borderRadius:6,padding:"3px 8px",fontSize:12,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>ערוך נוסח</button>}
                 </div>
                 {auto&&!editing&&(()=>{const st=autoStatus(s);return st&&<div style={{marginTop:6,background:st.bg,color:st.c,borderRadius:8,padding:"5px 10px",fontSize:12,fontWeight:700,lineHeight:1.5}}>{st.t}</div>;})()}
@@ -7740,8 +7755,8 @@ export function ScheduleEditor({ event, storeKey, templates, accent, onPickTempl
           );
         })}
         {editing&&<button onClick={addCustom} className="sx-btn" style={{background:"#fff",border:`1.5px dashed ${accent}`,color:C.blue,borderRadius:10,padding:"9px",fontSize:13,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>+ הוסף תזמון נוסף</button>}
-        {editing&&<button onClick={save} className="sx-btn sx-btn-primary" style={{background:GRAD,color:"#fff",border:"none",borderRadius:10,padding:"11px",fontSize:13,fontWeight:900,cursor:"pointer",fontFamily:"inherit"}}>💾 שמור תזמונים</button>}
-        {!eventD&&<div style={{background:"#FFFBEB",border:"1px solid #FDE68A",borderRadius:8,padding:"7px 10px",fontSize:12,color:"#B45309"}}>⚠️ הגדר תאריך אירוע בפרטי האירוע כדי לחשב תאריכים אוטומטית</div>}
+        {editing&&<button onClick={save} className="sx-btn sx-btn-primary" style={{background:GRAD,color:"#fff",border:"none",borderRadius:10,padding:"11px",fontSize:13,fontWeight:900,cursor:"pointer",fontFamily:"inherit"}}><InIc id="save"/>שמור תזמונים</button>}
+        {!eventD&&<div style={{background:"#FFFBEB",border:"1px solid #FDE68A",borderRadius:8,padding:"7px 10px",fontSize:12,color:"#B45309"}}><InIc id="warn"/>הגדר תאריך אירוע בפרטי האירוע כדי לחשב תאריכים אוטומטית</div>}
       </div>
     </div>
   );
@@ -7823,7 +7838,7 @@ export function MsgToneLangBar({ tone, onTone, langs, activeLang, onLang, accent
         {MSG_TONES.map(([v,l])=>(
           <button key={v} type="button" role="radio" aria-checked={tone===v} onClick={()=>onTone(v)}
             style={{border:"none",borderRadius:100,padding:"8px 14px",fontSize:14,fontWeight:700,cursor:"pointer",background:tone===v?accent:"#fff",color:tone===v?"#fff":"#3E3555",boxShadow:tone===v?"none":"inset 0 0 0 1.5px #E6DDF5"}}>
-            {v==="classic"?"✨":v==="warm"?"💛":"🎉"} {l}
+            {l}
           </button>))}
       </div>
       {langs.length>1&&<div role="tablist" aria-label="שפת הנוסח" style={{display:"flex",gap:6,flexWrap:"wrap"}}>
@@ -7853,12 +7868,12 @@ export const markSent=async(ids,tid)=>{
 // מצב ההגעה לתצוגה: תשובה, ואם אין — מה נשלח אחרון
 export const rsvpStage=g=>g.rsvp==="confirmed"?{t:"✓ מגיע",c:"#276749",bg:"#F0FFF4",b:"#9AE6B4"}
   :g.rsvp==="declined"?{t:"✗ לא מגיע",c:"#C53030",bg:"#FFF5F5",b:"#FEB2B2"}
-  :g.last_msg==="reminder"?{t:"🔔 תזכורת",c:"#B45309",bg:"#FFF8E8",b:"#F5DDA6"}
-  :g.last_msg==="invite"?{t:"💌 הזמנה ראשונה",c:"#2B6CB0",bg:"#EBF8FF",b:"#BEE3F8"}
+  :g.last_msg==="reminder"?{t:"תזכורת",c:"#B45309",bg:"#FFF8E8",b:"#F5DDA6"}
+  :g.last_msg==="invite"?{t:"הזמנה ראשונה",c:"#2B6CB0",bg:"#EBF8FF",b:"#BEE3F8"}
   :{t:"לא הופצה",c:"#525A66",bg:"#F2F4F7",b:"#CBD5E0"};
 // 4 שלבים לבחירה באישורי הגעה: הזמנה ראשונה → תזכורת → מגיע / לא מגיע.
 // "הזמנה" ו"תזכורת" = עוד לא ענה (rsvp pending) + מה נשלח אחרון (last_msg); כך יודעים באיזה שלב האורח לא אישר
-export const RSVP_STAGES=[["invite","💌 הזמנה ראשונה"],["reminder","🔔 תזכורת"],["confirmed","✓ מגיע"],["declined","✗ לא מגיע"]];
+export const RSVP_STAGES=[["invite","הזמנה ראשונה"],["reminder","תזכורת"],["confirmed","✓ מגיע"],["declined","✗ לא מגיע"]];
 export const stageOf=g=>g.rsvp==="confirmed"||g.rsvp==="declined"?g.rsvp:g.last_msg==="reminder"||g.last_msg==="invite"?g.last_msg:"";
 export const stagePatch=v=>v==="confirmed"||v==="declined"?{rsvp:v}:{rsvp:"pending",last_msg:v,last_msg_at:new Date().toISOString()};
 // "אורחים מסוימים": sel=["pick"] + רשימת מזהים שסומנו. בחירה ידנית נשלחת כמו שסומנה (גם תזכורת — המשתמש בחר במפורש)
@@ -7882,7 +7897,7 @@ export const useSavedTexts=(event,storeKey,base)=>{
     if(text.trim()&&text.trim()!==base.find(t=>t.id===id)?.text.trim())next[id]=text;else delete next[id];
     const settings={...(event.settings_json||{}),[storeKey]:next};
     const{error}=await sb.from("events").update({settings_json:settings}).eq("id",event.id);
-    if(error){alert("❌ הנוסח לא נשמר: "+error.message);return false;}
+    if(error){alert("הנוסח לא נשמר: "+error.message);return false;}
     event.settings_json=settings;setSaved(next);return true;
   };
   return [templates,save];
@@ -7902,7 +7917,7 @@ export function TemplateTextBar({ tpl, text, onSave, onReset, accent, autoNote }
       {(tpl.custom||dirty)&&<button onClick={onReset} style={{...b,background:"#F7F1FD",color:C.blue}}>↺ נוסח מקורי</button>}
       {st==="saved"&&<span style={{fontSize:12,color:C.success,fontWeight:800}}>✓ נשמר{autoNote?" · ישמש גם בשליחה האוטומטית":""}</span>}
       {!st&&dirty&&<span style={{fontSize:12,color:"#8A5A00"}}>יש שינויים שלא נשמרו</span>}
-      {!st&&!dirty&&tpl.custom&&<span style={{fontSize:12,color:C.muted}}>✏️ נוסח אישי שלך</span>}
+      {!st&&!dirty&&tpl.custom&&<span style={{fontSize:12,color:C.muted}}><InIc id="edit"/>נוסח אישי שלך</span>}
     </div>
   );
 }
@@ -7996,22 +8011,22 @@ export function SMSScreen({ event, guests, tables=[], userPackages=[] }) {
   const BASE_TEMPLATES = [
     {
       id:"invite",
-      label:"💌 הזמנה לאירוע",
+      label:"הזמנה לאירוע",
       text:smsInviteText,
     },
     {
       id:"reminder",
-      label:"🔔 תזכורת לממתינים",
+      label:"תזכורת לממתינים",
       text:`שלום {שם}! עוד לא אישרתם הגעה ל${eventName}.\nנשמח לדעת אם תגיעו 🙏\nלאישור הגעה: {קישור}`,
     },
     {
       id:"table",
-      label:"🪑 מספר שולחן",
+      label:"מספר שולחן",
       text:giftAdd(`שלום {שם}! מחכים לכם ב${eventName}! 🎊\nהשולחן שלכם: מספר {שולחן}\n📅 ${eventDate}\n📍 ${event.venue||""}`),
     },
     {
       id:"thanks",
-      label:"💙 תודה אחרי האירוע",
+      label:"תודה אחרי האירוע",
       text:`שלום {שם}! תודה רבה שהגעתם ל${eventName}! 💙\nשמחנו לחגוג איתכם.\nבאהבה, ${coupleRef} ${eventEmoji}`,
     },
   ];
@@ -8087,7 +8102,7 @@ export function SMSScreen({ event, guests, tables=[], userPackages=[] }) {
     if(text.trim())next[lang][tid]=text;else delete next[lang][tid];
     const settings={...(event.settings_json||{}),sms_texts_lang:next};
     const{error}=await sb.from("events").update({settings_json:settings}).eq("id",event.id);
-    if(error){alert("❌ הנוסח לא נשמר: "+error.message);return false;}
+    if(error){alert("הנוסח לא נשמר: "+error.message);return false;}
     event.settings_json=settings;setLangSaved(next);return true;
   };
 
@@ -8121,7 +8136,7 @@ export function SMSScreen({ event, guests, tables=[], userPackages=[] }) {
   const confirmPurchase=async()=>{
     const{amount,price}=buyPack;
     const{error}=await sb.rpc("request_sms",{p_event:event.id,p_amount:amount,p_price:price});
-    if(error){alert("❌ לא הצלחנו לשלוח את הבקשה: "+error.message);return;}
+    if(error){alert("לא הצלחנו לשלוח את הבקשה: "+error.message);return;}
     const msg=`היי! אני רוצה לרכוש ${amount} הודעות SMS${buyCall?` + מוקד מתקשר ל-${buyCallRecs} רשומות`:""}${smsBase?` + החבילה הבסיסית`:""} ב-${fmtShekel(Number(price))} לאירוע "${event.name}".`;
     openContact(msg,"בקשת רכישה ב-Sidor-IL");
     setBuyPack(null);await loadBalance();
@@ -8182,7 +8197,7 @@ export function SMSScreen({ event, guests, tables=[], userPackages=[] }) {
         <span className="sm-bub" aria-hidden="true" style={{width:60,height:60,bottom:-18,left:"40%"}}/>
         <div style={{minWidth:0,position:"relative"}}>
           <h1 style={{fontSize:"clamp(26px,2.6vw,34px)",fontWeight:700,margin:"0 0 4px",color:"#2B1D3F"}}>שליחת SMS</h1>
-          <div style={{fontSize:15,color:"#3E3555"}}>{ew.hosts} {ew.emoji} · {withPhone.length} אורחים עם טלפון</div>
+          <div style={{fontSize:15,color:"#3E3555"}}>{ew.hosts} · {withPhone.length} אורחים עם טלפון</div>
         </div>
         <div style={{display:"flex",alignItems:"center",gap:14,position:"relative"}}>
           <div className="sm-bal">
@@ -8197,7 +8212,7 @@ export function SMSScreen({ event, guests, tables=[], userPackages=[] }) {
 
       {pendingReq.length>0&&(
         <div style={{background:"#FFF1D6",border:"none",borderRadius:20,padding:"12px 16px",marginBottom:16,fontSize:14,color:"#7A4E00",fontWeight:700}}>
-          ⏳ ממתין לאישור תשלום: {pendingReq.map(r=>`${r.amount} הודעות (₪${r.price})`).join(" · ")}
+          <InIc id="wait"/>ממתין לאישור תשלום: {pendingReq.map(r=>`${r.amount} הודעות (₪${r.price})`).join(" · ")}
           <div style={{fontWeight:500,marginTop:3}}>היתרה תיטען מיד אחרי שהתשלום יאושר.</div>
         </div>
       )}
@@ -8208,7 +8223,7 @@ export function SMSScreen({ event, guests, tables=[], userPackages=[] }) {
         {buyPack&&(
           <div style={{position:"fixed",inset:0,zIndex:320,background:"rgba(43,29,63,.5)",backdropFilter:"blur(6px)",display:"flex",alignItems:"center",justifyContent:"center",padding:16}} onClick={()=>setBuyPack(null)}>
             <div onClick={e=>e.stopPropagation()} style={{background:"#fff",borderRadius:22,padding:"24px 22px",width:"100%",maxWidth:400,textAlign:"center",boxShadow:"0 30px 70px -20px rgba(91,60,140,.55)"}}>
-              <div style={{fontSize:40,marginBottom:6}}>📱</div>
+              <div style={{fontSize:40,marginBottom:6}}><AppIc id="sms" size={16}/></div>
               <div style={{fontSize:19,fontWeight:900,color:C.text}}>{buyPack.amount} הודעות SMS</div>
               <div style={{fontSize:28,fontWeight:900,background:GRAD,WebkitBackgroundClip:"text",backgroundClip:"text",WebkitTextFillColor:"transparent",margin:"4px 0 12px"}}>{fmtShekel(Number(buyPack.price))}</div>
               <div style={{fontSize:13,color:C.muted,lineHeight:1.7,marginBottom:16,textAlign:"right",background:C.blueXL,borderRadius:12,padding:"10px 12px"}}>
@@ -8227,10 +8242,10 @@ export function SMSScreen({ event, guests, tables=[], userPackages=[] }) {
           callOn={buyCall} onCallOn={setBuyCall} callRecords={buyCallRecs} onCallRecords={setBuyCallRecs}/>
         <button onClick={()=>buyPackage(buyQty,buySum)} className="sx-btn sx-btn-primary"
           style={{width:"100%",marginTop:10,background:GRAD,color:"#fff",border:"none",borderRadius:12,padding:"12px",fontSize:15,fontWeight:900,cursor:"pointer",fontFamily:"inherit"}}>
-          🛒 רכישת {buyQty.toLocaleString()} הודעות{buyCall?" + מוקד":""}{smsBase?" + בסיסית":""} · {fmtShekel(buySum)}
+          רכישת {buyQty.toLocaleString()} הודעות{buyCall?" + מוקד":""}{smsBase?" + בסיסית":""} · {fmtShekel(buySum)}
         </button>
         <div style={{fontSize:12,color:"#5F5675",textAlign:"center",marginTop:10}}>
-          💳 תשלום ב-Bit או בהעברה · ההודעות נטענות אחרי אישור התשלום
+          תשלום ב-Bit או בהעברה · ההודעות נטענות אחרי אישור התשלום
         </div>
       </div>}
 
@@ -8284,12 +8299,12 @@ export function SMSScreen({ event, guests, tables=[], userPackages=[] }) {
               const bb={border:"none",borderRadius:9,padding:"7px 12px",fontSize:12,fontWeight:800,cursor:"pointer",fontFamily:"inherit"};
               return <div style={{display:"flex",alignItems:"center",gap:8,flexWrap:"wrap",marginTop:8}}>
                 <button disabled={!dirty} onClick={async()=>{if(tooLong){alert(`ההודעה ארוכה מ-${SMS_MAX} תווים. קצרו לפני השמירה.`);return;}if(await saveLangText(activeLang,selectedTemplate,cur===auto?"":cur))setLangEdits(x=>{const n={...x};delete n[activeLang];return n;});}} className="sx-btn"
-                  style={{...bb,background:dirty?C.blueM:"#E9E4EF",color:dirty?"#fff":"#4A4060",cursor:dirty?"pointer":"default"}}>💾 שמירת הנוסח ({L?.[1]||activeLang})</button>
+                  style={{...bb,background:dirty?C.blueM:"#E9E4EF",color:dirty?"#fff":"#4A4060",cursor:dirty?"pointer":"default"}}><InIc id="save"/>שמירת הנוסח ({L?.[1]||activeLang})</button>
                 {saved&&<button onClick={async()=>{if(!confirm("לחזור לנוסח המקורי בשפה הזו?"))return;if(await saveLangText(activeLang,selectedTemplate,""))setLangEdits(x=>{const n={...x};delete n[activeLang];return n;});}} style={{...bb,background:"#F7F1FD",color:C.blue}}>↺ נוסח מקורי</button>}
-                {!dirty&&saved&&<span style={{fontSize:12,color:C.muted}}>✏️ נוסח אישי שלך · ישמש גם בשליחה האוטומטית</span>}
+                {!dirty&&saved&&<span style={{fontSize:12,color:C.muted}}><InIc id="edit"/>נוסח אישי שלך · ישמש גם בשליחה האוטומטית</span>}
                 {dirty&&<span style={{fontSize:12,color:"#8A5A00"}}>יש שינויים שלא נשמרו</span>}
               </div>;})()}
-            {langsUsed.length>1&&<div style={{fontSize:12,color:"#5E5470",marginTop:8}}>🌍 כל אורח יקבל את ההודעה בשפה שנבחרה לו בניהול אורחים, גם בשליחה ידנית וגם בשליחה האוטומטית</div>}
+            {langsUsed.length>1&&<div style={{fontSize:12,color:"#5E5470",marginTop:8}}>כל אורח יקבל את ההודעה בשפה שנבחרה לו בניהול אורחים, גם בשליחה ידנית וגם בשליחה האוטומטית</div>}
           </div>
 
           {/* פילטר */}
@@ -8298,7 +8313,7 @@ export function SMSScreen({ event, guests, tables=[], userPackages=[] }) {
             <RecipientPicker withPhone={withPhone} value={sendTo} onChange={setSendTo} picked={picked} onPicked={setPicked}/>
             <div style={{fontSize:13,color:"#5F5675",marginTop:8}}>
               {sendTo.length?`${toSend.length} אורחים, ${totalSmsNeeded} הודעות`:"עוד לא נבחרו נמענים"}
-              {selectedTemplate==="reminder"&&<div style={{color:"#7A4E00",fontWeight:700,marginTop:3}}>🔔 תזכורת נשלחת רק לממתינים. מי שכבר אישר או סירב לא יקבל.</div>}
+              {selectedTemplate==="reminder"&&<div style={{color:"#7A4E00",fontWeight:700,marginTop:3}}><InIc id="bell"/>תזכורת נשלחת רק לממתינים. מי שכבר אישר או סירב לא יקבל.</div>}
             </div>
           </div>
 
@@ -8435,22 +8450,22 @@ export function WhatsAppScreen({ event, guests, userPackages=[] }) {
   const BASE_TEMPLATES = [
     {
       id:"invite",
-      label:"💌 הזמנה לאירוע",
+      label:"הזמנה לאירוע",
       text:inviteText,
     },
     {
       id:"reminder",
-      label:"🔔 תזכורת לממתינים",
+      label:"תזכורת לממתינים",
       text:`שלום {שם}! 👋\n\nעוד לא אישרתם הגעה ל${eventName}.\nנשמח מאוד לדעת אם תוכלו להגיע 🙏\n\n📅 ${eventDate}\n\n👇 לאישור הגעה לחצו כאן:\n{קישור}\n\nמחכים לכם! 💙`,
     },
     {
       id:"table",
-      label:"🪑 מספר שולחן",
+      label:"מספר שולחן",
       text:giftAdd(`שלום {שם}! 🎊\n\nמחכים לכם היום ב${eventName}!\n\n🪑 השולחן שלכם: מספר {שולחן}\n\n📅 ${eventDate}\n📍 ${event.venue||""}\n\n👇 לפרטים נוספים:\n{קישור}\n\nנתראה בקרוב! 🥂`),
     },
     {
       id:"thanks",
-      label:"💙 תודה אחרי האירוע",
+      label:"תודה אחרי האירוע",
       text:`שלום {שם}! 💙\n\nתודה רבה שהגעתם ל${eventName}!\nשמחנו כל כך לחגוג איתכם את היום המיוחד הזה 🥰\n\nבאהבה רבה,\n${coupleRef} ${eventEmoji}`,
     },
   ];
@@ -8569,7 +8584,7 @@ export function WhatsAppScreen({ event, guests, userPackages=[] }) {
     setBuying(true);
     const{error}=await sb.rpc("request_wa",{p_event:event.id,p_records:waQty,p_price:waSum});
     setBuying(false);
-    if(error){alert("❌ לא הצלחנו לשלוח את הבקשה: "+error.message);return;}
+    if(error){alert("לא הצלחנו לשלוח את הבקשה: "+error.message);return;}
     const msg=`שלום, אני מעוניין בחבילת "הודעות WhatsApp" - ${waQty.toLocaleString()} רשומות × ${fmtShekel(WA_RECORD_PRICE)} (סבב של 4 הודעות לכל רשומה)${waCall?` + מוקד מתקשר ל-${waQty.toLocaleString()} רשומות × ${fmtShekel(CALL_RECORD_PRICE)}`:""}${smsBase?` + חבילה בסיסית ${fmtShekel(smsBase)}`:""} - סה"כ ${fmtShekel(waSum)} לאירוע "${event.name}"`;
     openContact(msg,"בקשת רכישה ב-Sidor-IL");
     setBuyOpen(false);await loadWa();
@@ -8606,12 +8621,12 @@ export function WhatsAppScreen({ event, guests, userPackages=[] }) {
       <div style={{padding:"0 16px 16px",borderTop:"1px solid #f0f0f0"}}>
         {waPending.length>0&&(
           <div style={{background:"#FFF8E8",border:"1px solid #F5DDA6",borderRadius:12,padding:"10px 12px",margin:"14px 0 0",fontSize:12,color:"#8A5A00",fontWeight:700}}>
-            ⏳ ממתין לאישור תשלום: {waPending.map(r=>`${r.records} רשומות (₪${r.price})`).join(" · ")}
+            <InIc id="wait"/>ממתין לאישור תשלום: {waPending.map(r=>`${r.records} רשומות (₪${r.price})`).join(" · ")}
             <div style={{fontWeight:500,marginTop:3}}>היתרה תיטען מיד אחרי שהתשלום יאושר.</div>
           </div>
         )}
         <div style={{margin:"14px 0 8px"}}>
-          {WA_ROUNDS.map(r=><div key={r} style={{fontSize:13,color:"#1a1a1a",marginBottom:6}}>💬 {r}</div>)}
+          {WA_ROUNDS.map(r=><div key={r} style={{fontSize:13,color:"#1a1a1a",marginBottom:6}}><InIc id="whatsapp"/>{r}</div>)}
         </div>
         <div style={{marginBottom:12}}>
           <SmsQuantityPicker value={waQty} onChange={setWaQty} color={WA_GREEN} baseFee={smsBase} baseOn={baseOn} onBaseOn={setBaseOn} baseOwned={baseOwned}
@@ -8619,16 +8634,16 @@ export function WhatsAppScreen({ event, guests, userPackages=[] }) {
         </div>
         <button onClick={()=>setBuyOpen(true)} className="sx-btn"
           style={{display:"flex",alignItems:"center",justifyContent:"center",gap:8,width:"100%",boxSizing:"border-box",background:`linear-gradient(135deg,${WA_GREEN},${WA_GREEN}CC)`,color:"#fff",border:"none",borderRadius:12,padding:13,fontSize:15,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>
-          🛒 רכישת {waQty.toLocaleString()} רשומות{waCall?" + מוקד":""}{smsBase?" + בסיסית":""} · {fmtShekel(waSum)}
+          רכישת {waQty.toLocaleString()} רשומות{waCall?" + מוקד":""}{smsBase?" + בסיסית":""} · {fmtShekel(waSum)}
         </button>
-        <div style={{fontSize:12,color:C.muted,textAlign:"center",marginTop:8}}>💳 תשלום ב-Bit או בהעברה · הרשומות נטענות אחרי אישור התשלום</div>
+        <div style={{fontSize:12,color:C.muted,textAlign:"center",marginTop:8}}>תשלום ב-Bit או בהעברה · הרשומות נטענות אחרי אישור התשלום</div>
       </div>
     </div>
 
     {buyOpen&&(
       <div style={{position:"fixed",inset:0,zIndex:320,background:"rgba(43,29,63,.5)",backdropFilter:"blur(6px)",display:"flex",alignItems:"center",justifyContent:"center",padding:16}} onClick={()=>setBuyOpen(false)}>
         <div onClick={e=>e.stopPropagation()} style={{background:"#fff",borderRadius:22,padding:"24px 22px",width:"100%",maxWidth:400,textAlign:"center",boxShadow:"0 30px 70px -20px rgba(91,60,140,.55)"}}>
-          <div style={{fontSize:40,marginBottom:6}}>💬</div>
+          <div style={{fontSize:40,marginBottom:6}}><AppIc id="whatsapp" size={16}/></div>
           <div style={{fontSize:19,fontWeight:900,color:C.text}}>{waQty.toLocaleString()} רשומות WhatsApp</div>
           <div style={{fontSize:13,color:C.muted,marginTop:2}}>סבב של 4 הודעות לכל רשומה</div>
           <div style={{fontSize:28,fontWeight:900,color:"#075E54",margin:"6px 0 12px"}}>{fmtShekel(waSum)}</div>
@@ -8716,7 +8731,7 @@ export function WhatsAppScreen({ event, guests, userPackages=[] }) {
                 boxSizing:"border-box",color:C.text}}/>
             {activeLang==="he"&&tone==="classic"&&<TemplateTextBar tpl={TEMPLATES.find(t=>t.id===selectedTemplate)} text={msgText} accent={WA_GREEN} onSave={t=>saveText(selectedTemplate,t)}
               onReset={async()=>{const tp=TEMPLATES.find(t=>t.id===selectedTemplate);if(tp.custom&&!confirm("לחזור לנוסח המקורי?"))return;if(tp.custom)await saveText(selectedTemplate,"");setMsgText(tp.def);}}/>}
-            {langsUsed.length>1&&<div style={{fontSize:12,color:"#2F4F43",marginTop:8}}>🌍 כל אורח יקבל את ההודעה בשפה שנבחרה לו בניהול אורחים</div>}
+            {langsUsed.length>1&&<div style={{fontSize:12,color:"#2F4F43",marginTop:8}}>כל אורח יקבל את ההודעה בשפה שנבחרה לו בניהול אורחים</div>}
           </div>
 
           {/* פילטר */}
@@ -8725,7 +8740,7 @@ export function WhatsAppScreen({ event, guests, userPackages=[] }) {
             <RecipientPicker withPhone={withPhone} value={sendTo} onChange={setSendTo} picked={picked} onPicked={setPicked}/>
             <div style={{fontSize:12,color:C.muted,marginTop:8}}>
               {sendTo.length?`${toSend.length} אורחים`:"לא נבחרו נמענים  -  לא יישלח כלום"}
-              {selectedTemplate==="reminder"&&<div style={{color:"#8A5A00",fontWeight:700,marginTop:3}}>🔔 תזכורת נשלחת רק לממתינים. מי שכבר אישר או סירב לא יקבל.</div>}
+              {selectedTemplate==="reminder"&&<div style={{color:"#8A5A00",fontWeight:700,marginTop:3}}><InIc id="bell"/>תזכורת נשלחת רק לממתינים. מי שכבר אישר או סירב לא יקבל.</div>}
             </div>
           </div>
 
@@ -8737,10 +8752,10 @@ export function WhatsAppScreen({ event, guests, userPackages=[] }) {
           {/* בדיקה בלי שליחה: כמה רשומות יירדו, מי יקבל ומי ידולג */}
           <button type="button" onClick={runCheck} disabled={checking||sending||toSend.length===0} className="sx-btn"
             style={{width:"100%",marginBottom:10,background:"#fff",color:"#0F5F32",border:"1.5px solid #9FDDB8",borderRadius:100,padding:"13px",fontSize:15,fontWeight:700,cursor:toSend.length?"pointer":"default",fontFamily:"inherit",opacity:toSend.length?1:.6}}>
-            {checking?"בודק...":"🧪 בדיקה בלי שליחה"}
+            {checking?"בודק...":"בדיקה בלי שליחה"}
           </button>
           {check&&<div className="sm-card" role="status" style={{"--t":"#FFF4D9",marginBottom:12}}>
-            <h2 style={{fontSize:15,fontWeight:800,color:C.text,margin:"0 0 10px"}}>🧪 תוצאת הבדיקה · {TEMPLATES.find(t=>t.id===selectedTemplate)?.label}</h2>
+            <h2 style={{fontSize:15,fontWeight:800,color:C.text,margin:"0 0 10px"}}>תוצאת הבדיקה · {TEMPLATES.find(t=>t.id===selectedTemplate)?.label}</h2>
             {check.error&&!check.will_send?.length?<div style={{color:"#B42318",fontWeight:700,fontSize:14}}>{check.error}</div>:<>
             <div style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:8,marginBottom:10}}>
               {[[check.will_send.length,"יקבלו את ההודעה","#156B45","#E9FBF2"],[check.new_records,"רשומות יירדו מהיתרה",check.enough?"#7A4E00":"#B42318",check.enough?"#FFF8E8":"#FFF2F4"],[check.skipped.length,"ידולגו","#525A66","#F2F4F7"]].map(([v,l,c,bg])=>(
@@ -8749,7 +8764,7 @@ export function WhatsAppScreen({ event, guests, userPackages=[] }) {
             <div style={{fontSize:13,color:"#3E3555",lineHeight:1.7,marginBottom:8}}>
               {check.free>0&&<div>✓ {check.free} אורחים כבר שולמו ברשומה ויקבלו בלי חיוב נוסף</div>}
               <div>יתרה עכשיו: <b>{check.balance??waBalance??0}</b> רשומות{check.new_records>0&&check.enough&&<> · אחרי השליחה: <b>{(check.balance??0)-check.new_records}</b></>}</div>
-              {!check.enough&&<div style={{color:"#B42318",fontWeight:800}}>⚠️ אין מספיק רשומות. צריך עוד {check.new_records-(check.balance??0)}, והשליחה לא תצא.</div>}
+              {!check.enough&&<div style={{color:"#B42318",fontWeight:800}}><InIc id="warn"/>אין מספיק רשומות. צריך עוד {check.new_records-(check.balance??0)}, והשליחה לא תצא.</div>}
             </div>
             <div style={{maxHeight:220,overflowY:"auto",borderTop:`1px solid ${C.border}`}}>
               {check.will_send.map(g=><div key={g.id} style={{display:"flex",justifyContent:"space-between",gap:8,padding:"6px 4px",fontSize:12.5,borderBottom:`1px solid ${C.border}`}}><span style={{fontWeight:700}}>{g.name}</span><span style={{color:g.charged?"#7A4E00":"#156B45",fontWeight:700}}>סבב {g.round_no} מתוך 4 · {g.charged?"רשומה חדשה":"בלי חיוב"}</span></div>)}
@@ -8963,7 +8978,7 @@ export function QrScanner({ onScan }) {
     })();
     return()=>{stop=true;clearTimeout(timer);stream?.getTracks().forEach(t=>t.stop());};
   },[]);
-  return err?<div style={{background:"#FFF5F5",border:"1px solid #FED7D7",color:"#C53030",borderRadius:14,padding:16,fontSize:13,fontWeight:700,textAlign:"center"}}>📷 {err}</div>
+  return err?<div style={{background:"#FFF5F5",border:"1px solid #FED7D7",color:"#C53030",borderRadius:14,padding:16,fontSize:13,fontWeight:700,textAlign:"center"}}><InIc id="photo"/>{err}</div>
     :<div style={{position:"relative",borderRadius:16,overflow:"hidden",background:"#000",aspectRatio:"4/3"}}>
       <video ref={videoRef} playsInline muted style={{width:"100%",height:"100%",objectFit:"cover",display:"block"}}/>
       <div style={{position:"absolute",inset:"18%",border:"3px solid rgba(255,255,255,.85)",borderRadius:18,boxShadow:"0 0 0 999px rgba(0,0,0,.25)"}}/>
@@ -9038,13 +9053,13 @@ export function KioskMode({ event, guests, tables, onPick, autoPrint, showPrint,
   return(
     <div dir="rtl" role="dialog" aria-label="עמדת קבלת פנים" style={{position:"fixed",inset:0,zIndex:600,background:"linear-gradient(160deg,#2B1D3F,#5B3C8C 55%,#9B6BFF)",color:"#fff",display:"flex",flexDirection:"column",alignItems:"center",padding:"5vh 24px",fontFamily:"'Heebo',sans-serif",overflowY:"auto"}}>
       <button onClick={()=>{setPinBoth("");setPinErr(false);setPinOpen(true);}}
-        title="יציאה עם קוד" style={{position:"absolute",top:14,left:14,background:"rgba(255,255,255,.12)",border:"1px solid rgba(255,255,255,.25)",color:"rgba(255,255,255,.7)",borderRadius:10,padding:"6px 12px",fontSize:12,cursor:"pointer",fontFamily:"inherit"}}>🔒 יציאה</button>
-      {awake===false&&<div style={{position:"absolute",top:16,right:16,fontSize:12,color:"rgba(255,255,255,.88)",maxWidth:220,lineHeight:1.5}}>💡 המכשיר לא מאפשר לאתר להשאיר את המסך דלוק. כבו את נעילת המסך בהגדרות הטאבלט.</div>}
+        title="יציאה עם קוד" style={{position:"absolute",top:14,left:14,background:"rgba(255,255,255,.12)",border:"1px solid rgba(255,255,255,.25)",color:"rgba(255,255,255,.7)",borderRadius:10,padding:"6px 12px",fontSize:12,cursor:"pointer",fontFamily:"inherit"}}><InIc id="lock"/>יציאה</button>
+      {awake===false&&<div style={{position:"absolute",top:16,right:16,fontSize:12,color:"rgba(255,255,255,.88)",maxWidth:220,lineHeight:1.5}}>המכשיר לא מאפשר לאתר להשאיר את המסך דלוק. כבו את נעילת המסך בהגדרות הטאבלט.</div>}
       {pinOpen&&(
         <div onClick={()=>setPinOpen(false)} style={{position:"fixed",inset:0,zIndex:10,background:"rgba(20,12,35,.7)",display:"flex",alignItems:"center",justifyContent:"center",padding:16}}>
           <div onClick={e=>e.stopPropagation()} style={{background:"#fff",color:"#2B1D3F",borderRadius:22,padding:"22px 20px",width:"100%",maxWidth:320,textAlign:"center",animation:pinErr?"shake .35s":"none"}}>
             <style>{`@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}`}</style>
-            <div style={{fontSize:17,fontWeight:900,marginBottom:4}}>🔒 יציאה מהעמדה</div>
+            <div style={{fontSize:17,fontWeight:900,marginBottom:4}}><InIc id="lock"/>יציאה מהעמדה</div>
             <div style={{fontSize:13,color:"#6E6585",marginBottom:14}}>הקלידו את הקוד</div>
             <div style={{display:"flex",justifyContent:"center",gap:10,marginBottom:16,direction:"ltr"}}>
               {Array.from({length:getKioskPin(event.id).length}).map((_,i)=>(
@@ -9072,7 +9087,7 @@ export function KioskMode({ event, guests, tables, onPick, autoPrint, showPrint,
             {String(tableOf(shown).name||"").replace(/^\s*\d+\s*/,"").trim()&&<div style={{fontSize:"clamp(16px,2.4vw,24px)",opacity:.8}}>{String(tableOf(shown).name).replace(/^\s*\d+\s*/,"").trim()}</div>}
           </>:<div style={{fontSize:"clamp(20px,3vw,30px)",background:"rgba(255,255,255,.15)",borderRadius:16,padding:"16px 24px"}}>גשו בבקשה לצוות הקבלה 🙏</div>}
           {showPrint&&<button onClick={e=>{e.stopPropagation();printSeatSlip(event,shown,tableOf(shown));}}
-            style={{marginTop:24,background:"rgba(255,255,255,.95)",color:"#2B1D3F",border:"none",borderRadius:14,padding:"12px 26px",fontSize:18,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>🖨️ הדפסת פתק שולחן</button>}
+            style={{marginTop:24,background:"rgba(255,255,255,.95)",color:"#2B1D3F",border:"none",borderRadius:14,padding:"12px 26px",fontSize:18,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}><InIc id="print"/>הדפסת פתק שולחן</button>}
           <div style={{fontSize:14,opacity:.85,marginTop:20}}>לחצו כדי לחפש שם אחר</div>
         </div>
       ):(
@@ -9106,7 +9121,7 @@ export function CheckinScreen({ event, guests, tables, onReload }) {
     const arrived_at=on?new Date().toISOString():null;
     setList(l=>l.map(x=>x.id===g.id?{...x,arrived_at}:x));
     const{error}=await sb.from("guests").update({arrived_at}).eq("id",g.id);
-    if(error)alert("❌ לא נשמר: "+error.message);else onReload?.();
+    if(error)alert("לא נשמר: "+error.message);else onReload?.();
   };
   const onScan=text=>{
     const now=Date.now();
@@ -9135,15 +9150,15 @@ export function CheckinScreen({ event, guests, tables, onReload }) {
         ))}
       </div>
       <button onClick={()=>{setScan(s=>!s);setFound(null);}} style={{width:"100%",background:scan?C.surface:GRAD,color:scan?C.blue:"#fff",border:scan?`2px solid ${C.blueL}`:"none",borderRadius:14,padding:14,fontSize:16,fontWeight:900,cursor:"pointer",fontFamily:"inherit",marginBottom:12}}>
-        {scan?"✕ סגור מצלמה":"📷 סריקת QR של אורח"}
+        {scan?"✕ סגור מצלמה":"סריקת QR של אורח"}
       </button>
       <div style={{background:C.surface,border:`1.5px solid ${C.blueL}`,borderRadius:14,padding:12,marginBottom:12}}>
         <button onClick={()=>{if(kioskPin.length<4){alert("קוד היציאה צריך להיות לפחות 4 ספרות");return;}setKiosk(true);}} style={{width:"100%",background:GRAD,color:"#fff",border:"none",borderRadius:12,padding:12,fontSize:14,fontWeight:800,cursor:"pointer",fontFamily:"inherit",marginBottom:10}}>
-          📟 עמדת קבלת פנים לטאבלט (האורח מקליד את שמו ורואה שולחן)
+          עמדת קבלת פנים לטאבלט (האורח מקליד את שמו ורואה שולחן)
         </button>
         <div style={{display:"grid",gap:8,fontSize:13,color:C.text}}>
           <label style={{display:"flex",alignItems:"center",gap:8}}>
-            🔒 קוד יציאה:
+            <InIc id="lock"/>קוד יציאה:
             <input value={kioskPin} onChange={e=>saveKioskPin(e.target.value)} inputMode="numeric" aria-label="קוד יציאה מהעמדה"
               style={{width:90,padding:"6px 10px",borderRadius:10,border:`1.5px solid ${kioskPin.length<4?"#FC8181":C.border}`,fontSize:15,fontWeight:800,letterSpacing:3,textAlign:"center",fontFamily:"inherit",direction:"ltr"}}/>
             <span style={{fontSize:12,color:C.muted}}>4–6 ספרות</span>
@@ -9152,7 +9167,7 @@ export function CheckinScreen({ event, guests, tables, onReload }) {
             <input type="checkbox" checked={markOnKiosk} onChange={e=>setMarkOnKiosk(e.target.checked)}/> לסמן "הגיע" כשאורח בוחר את שמו
           </label>
           <label style={{display:"flex",alignItems:"center",gap:8}}>
-            🖨️ הדפסת פתק שולחן:
+            <InIc id="print"/>הדפסת פתק שולחן:
             <select value={kioskPrint} onChange={e=>setKioskPrint(e.target.value)} style={{padding:"6px 10px",borderRadius:10,border:`1.5px solid ${C.border}`,fontSize:13,fontFamily:"inherit",background:"#fff"}}>
               <option value="off">בלי הדפסה</option>
               <option value="button">כפתור הדפסה לאורח</option>
@@ -9164,13 +9179,13 @@ export function CheckinScreen({ event, guests, tables, onReload }) {
       {kiosk&&<KioskMode event={event} guests={list} tables={tables} onPick={g=>{if(markOnKiosk&&!g.arrived_at)setArrived(g,true);}} autoPrint={kioskPrint==="auto"} showPrint={kioskPrint!=="off"} onClose={()=>setKiosk(false)}/>}
       {scan&&<QrScanner onScan={onScan}/>}
       {found&&(found.miss
-        ?<div style={{marginTop:12,background:"#FFF5F5",border:"1.5px solid #FED7D7",borderRadius:16,padding:16,textAlign:"center",color:"#C53030",fontWeight:800}}>❓ הקוד לא שייך לאורח באירוע הזה</div>
+        ?<div style={{marginTop:12,background:"#FFF5F5",border:"1.5px solid #FED7D7",borderRadius:16,padding:16,textAlign:"center",color:"#C53030",fontWeight:800}}>הקוד לא שייך לאורח באירוע הזה</div>
         :<div style={{marginTop:12,background:found.already?"#FFFBEB":"#F0FFF4",border:`1.5px solid ${found.already?"#FDE68A":"#9AE6B4"}`,borderRadius:16,padding:18,textAlign:"center"}}>
           <div style={{fontSize:22,fontWeight:900,color:C.text}}>{found.g.name}</div>
           <div style={{fontSize:13,color:C.muted,margin:"4px 0 10px"}}>{ppl(found.g)} אנשים{found.already?` · כבר נכנס ב-${new Date(found.already).toLocaleTimeString("he-IL",{hour:"2-digit",minute:"2-digit"})}`:" · ✓ סומן שהגיע"}</div>
           {tableOf(found.g)?<div style={{fontSize:44,fontWeight:900,color:C.blue,lineHeight:1}}>שולחן {tableOf(found.g).num}</div>:<div style={{fontSize:16,fontWeight:800,color:"#B45309"}}>עוד לא שובץ לשולחן</div>}
         </div>)}
-      <input value={q} onChange={e=>setQ(e.target.value)} placeholder="🔍 חיפוש אורח לפי שם או טלפון"
+      <input value={q} onChange={e=>setQ(e.target.value)} placeholder="חיפוש אורח לפי שם או טלפון"
         style={{width:"100%",boxSizing:"border-box",marginTop:14,padding:"12px 14px",borderRadius:12,border:`1.5px solid ${C.border}`,fontSize:15,fontFamily:"inherit",outline:"none",background:C.surface}}/>
       <div style={{marginTop:10}}>
         {shown.slice(0,30).map(g=>(
@@ -9185,7 +9200,7 @@ export function CheckinScreen({ event, guests, tables, onReload }) {
         ))}
         {qq&&!shown.length&&<div style={{textAlign:"center",color:C.muted,fontSize:13,padding:10}}>לא נמצא אורח</div>}
       </div>
-      <div style={{fontSize:12,color:C.muted,textAlign:"center",marginTop:12,lineHeight:1.7}}>💡 כל אורח שאישר הגעה רואה QR אישי בדף ההזמנה שלו. סורקים אותו בכניסה ורואים מיד את מספר השולחן.</div>
+      <div style={{fontSize:12,color:C.muted,textAlign:"center",marginTop:12,lineHeight:1.7}}>כל אורח שאישר הגעה רואה QR אישי בדף ההזמנה שלו. סורקים אותו בכניסה ורואים מיד את מספר השולחן.</div>
     </div>
   );
 }
@@ -9197,10 +9212,10 @@ export const VENDOR_CAT=Object.fromEntries(VENDOR_CATS.map(([k,i,l])=>[k,{icon:i
 export const normName=s=>String(s||"").trim().replace(/\s+/g," ").toLowerCase();
 export const medianOf=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2;};
 export const HEB_DAYS=["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"];
-export const EVENT_TYPE_LABELS={wedding:"💍 חתונה",bar_mitzvah:"✡️ בר/בת מצווה",brit:"👶 ברית",business:"💼 אירוע עסקי",other:"🎉 אחר"};
+export const EVENT_TYPE_LABELS={wedding:"חתונה",bar_mitzvah:"בר/בת מצווה",brit:"ברית",business:"אירוע עסקי",other:"אחר"};
 // קבוצות ימים שמשפיעות על המחיר באולמות
 export const dayGroup=d=>{const w=new Date(d+"T12:00:00").getDay();return w===4?"חמישי":w===5?"שישי":w===6?"מוצ״ש":"א׳–ד׳";};
-export const flagNote=r=>r.flagged&&<div style={{marginTop:6,display:"inline-flex",alignItems:"center",gap:6,background:"#FFF6E2",border:"1px solid #F3D9A4",color:"#8A5A00",borderRadius:10,padding:"4px 10px",fontSize:12,fontWeight:700}}>⚠️ בבדיקה: {r.flag_reason||"שונה מהותית מהדיווחים האחרים"}</div>;
+export const flagNote=r=>r.flagged&&<div style={{marginTop:6,display:"inline-flex",alignItems:"center",gap:6,background:"#FFF6E2",border:"1px solid #F3D9A4",color:"#8A5A00",borderRadius:10,padding:"4px 10px",fontSize:12,fontWeight:700}}><InIc id="warn"/>בבדיקה: {r.flag_reason||"שונה מהותית מהדיווחים האחרים"}</div>;
 
 // ─── ספקים רשומים (vendor_profiles): הרשמה כספק, פרופיל עסק, אישור מנהל, ספק מוביל ───
 export const BUSINESS_TYPES=[["patur","עוסק פטור"],["murshe","עוסק מורשה"],["company","חברה בע״מ"],["amuta","עמותה"]];
@@ -9221,8 +9236,8 @@ export const uploadVendorImage=async(userId,file,max)=>{
   if(error)throw error;
   return sb.storage.from("event-images").getPublicUrl(path).data.publicUrl;
 };
-export const LEAD_STATUS=[["new","🆕 חדשה","#B4236A","#FFE9F2"],["contacted","📞 חזרתי ללקוח","#1F6FB2","#E8F2FC"],["quoted","💰 נשלחה הצעה","#7A4E00","#FFF4DC"],["won","🤝 נסגרה עסקה","#1F7A4D","#EFFAF3"],["closed","✕ לא רלוונטי","#525A66","#F2F4F7"]];
-export const LEAD_FOR_CLIENT={new:"📨 נשלחה לספק",contacted:"📞 הספק יצר קשר",quoted:"💰 התקבלה הצעת מחיר",won:"🤝 סגרתם עם הספק",closed:"הפנייה נסגרה"};
+export const LEAD_STATUS=[["new","חדשה","#B4236A","#FFE9F2"],["contacted","חזרתי ללקוח","#1F6FB2","#E8F2FC"],["quoted","נשלחה הצעה","#7A4E00","#FFF4DC"],["won","נסגרה עסקה","#1F7A4D","#EFFAF3"],["closed","✕ לא רלוונטי","#525A66","#F2F4F7"]];
+export const LEAD_FOR_CLIENT={new:"נשלחה לספק",contacted:"הספק יצר קשר",quoted:"התקבלה הצעת מחיר",won:"סגרתם עם הספק",closed:"הפנייה נסגרה"};
 export function VendorLeads({ user, business }) {
   const [list,setList]=useState(null),[err,setErr]=useState(""),[filter,setFilter]=useState("open"),[quoting,setQuoting]=useState(null),[q,setQ]=useState({price:"",note:""}),[busy,setBusy]=useState(false);
   const load=()=>sb.from("vendor_leads").select("*").eq("vendor_id",user.id).order("created_at",{ascending:false}).limit(500).then(({data,error})=>{if(error)setErr(error.message);setList(data||[]);},()=>setList([]));
@@ -9250,7 +9265,7 @@ export function VendorLeads({ user, business }) {
   const fresh=cnt("new");
   return(
     <div className="vd-card vd-leads">
-      <div className="vd-h" style={{display:"flex",alignItems:"center",gap:8,flexWrap:"wrap"}}>📩 פניות והצעות מחיר{fresh>0&&<span className="vd-new">{fresh===1?"פנייה חדשה":`${fresh} חדשות`}</span>}</div>
+      <div className="vd-h" style={{display:"flex",alignItems:"center",gap:8,flexWrap:"wrap"}}><InIc id="invite"/>פניות והצעות מחיר{fresh>0&&<span className="vd-new">{fresh===1?"פנייה חדשה":`${fresh} חדשות`}</span>}</div>
       <div className="vd-stats">
         <div><b>{fresh}</b><span>פניות חדשות</span></div>
         <div><b>{cnt("new")+cnt("contacted")}</b><span>מחכות להצעה</span></div>
@@ -9274,12 +9289,12 @@ export function VendorLeads({ user, business }) {
               <span className="vd-lead-at">{new Date(l.created_at).toLocaleDateString("he-IL",{day:"numeric",month:"short"})}</span>
             </div>
             <div className="vd-lead-meta">
-              {l.event_date&&<span>📅 {new Date(l.event_date+"T00:00:00").toLocaleDateString("he-IL",{day:"numeric",month:"long",year:"numeric"})}</span>}
-              {l.guests>0&&<span>👥 {l.guests} אורחים</span>}
-              <span dir="ltr">📱 {l.phone}</span>
+              {l.event_date&&<span><InIc id="cal"/>{new Date(l.event_date+"T00:00:00").toLocaleDateString("he-IL",{day:"numeric",month:"long",year:"numeric"})}</span>}
+              {l.guests>0&&<span><InIc id="rsvp"/>{l.guests} אורחים</span>}
+              <span dir="ltr"><InIc id="sms"/>{l.phone}</span>
             </div>
             {l.message&&<p className="vd-lead-msg">{l.message}</p>}
-            {l.quote_price>0&&quoting!==l.id&&<div className="vd-quote">💰 ההצעה שלכם: <b>₪{Number(l.quote_price).toLocaleString()}</b>{l.quote_note&&<span> · {l.quote_note}</span>}</div>}
+            {l.quote_price>0&&quoting!==l.id&&<div className="vd-quote"><InIc id="budget"/>ההצעה שלכם: <b>₪{Number(l.quote_price).toLocaleString()}</b>{l.quote_note&&<span> · {l.quote_note}</span>}</div>}
             {quoting===l.id&&<div className="vd-qform">
               <div className="vd-qrow">
                 <label><span>מחיר (₪)</span><input value={q.price} onChange={e=>setQ(x=>({...x,price:e.target.value.replace(/\D/g,"").slice(0,8)}))} inputMode="numeric" placeholder="למשל 6500" autoFocus/></label>
@@ -9291,9 +9306,9 @@ export function VendorLeads({ user, business }) {
               </div>
             </div>}
             {quoting!==l.id&&<div className="vd-lead-acts">
-              <button type="button" onClick={()=>openQuote(l)} className="vd-lead-q">💰 {l.quote_price?"עדכון ההצעה":"שליחת הצעת מחיר"}</button>
+              <button type="button" onClick={()=>openQuote(l)} className="vd-lead-q"><InIc id="budget"/>{l.quote_price?"עדכון ההצעה":"שליחת הצעת מחיר"}</button>
               {wa&&<a className="vd-lead-wa" href={`${wa}?text=${encodeURIComponent(`היי ${first(l.name)}, כאן ${business||"הספק"}. קיבלנו את הפנייה שלך מ-Sidor-IL`)}`} target="_blank" rel="noopener noreferrer" onClick={()=>(l.status||"new")==="new"&&patch(l,{status:"contacted"})}><WaIcon size={15}/> וואטסאפ</a>}
-              <a className="vd-lead-btn" href={`tel:${l.phone}`} onClick={()=>(l.status||"new")==="new"&&patch(l,{status:"contacted"})}>📞 חיוג</a>
+              <a className="vd-lead-btn" href={`tel:${l.phone}`} onClick={()=>(l.status||"new")==="new"&&patch(l,{status:"contacted"})}><InIc id="phone"/>חיוג</a>
               <select value={l.status||"new"} onChange={e=>patch(l,{status:e.target.value})} aria-label={`שלב הטיפול בפנייה של ${l.name}`} className="vd-lead-sel">
                 {LEAD_STATUS.map(([k,t])=><option key={k} value={k}>{t}</option>)}
               </select>
@@ -9314,7 +9329,7 @@ export function MyVendorLeads({ user, vendors }) {
   return(
     <div className="ml-box">
       <button type="button" className="ml-head" onClick={()=>setOpen(o=>!o)} aria-expanded={open}>
-        <span>📩 הפניות שלי לספקים ({list.length}){quotes>0&&<em>{quotes===1?"הצעת מחיר אחת":`${quotes} הצעות מחיר`}</em>}</span>
+        <span><InIc id="invite"/>הפניות שלי לספקים ({list.length}){quotes>0&&<em>{quotes===1?"הצעת מחיר אחת":`${quotes} הצעות מחיר`}</em>}</span>
         <span aria-hidden="true">{open?"▲":"▼"}</span>
       </button>
       {open&&<div className="ml-list">{list.map(l=>{const v=byId[l.vendor_id];return(
@@ -9352,7 +9367,7 @@ export function SupplierDirectory({ ui, user, event }) {
     <div style={{display:"flex",gap:8,flexWrap:"wrap",marginBottom:14}}>
       <select value={cat} onChange={e=>setCat(e.target.value)} aria-label="תחום" style={sel}><option value="">כל התחומים</option>{SUPPLIER_CATS.map(([k,i,l])=><option key={k} value={k}>{i} {l}</option>)}</select>
       <select value={region} onChange={e=>setRegion(e.target.value)} aria-label="אזור" style={sel}><option value="">כל האזורים</option>{SUPPLIER_REGIONS.filter(([k])=>k!=="all").map(([k,l])=><option key={k} value={k}>{l}</option>)}</select>
-      <input value={q} onChange={e=>setQ(e.target.value)} placeholder="🔍 חיפוש לפי שם או עיר" style={sel}/>
+      <input value={q} onChange={e=>setQ(e.target.value)} placeholder="חיפוש לפי שם או עיר" style={sel}/>
     </div>
     {!shown.length?<div style={{...ui.card,textAlign:"center",color:"#6E6585"}}>{list.length?"לא נמצאו ספקים בסינון הזה":"עוד אין ספקים רשומים. בקרוב!"}</div>
       :<div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(220px,1fr))",gap:12}}>{shown.map(v=><SupplierCard key={v.user_id} v={v} onOpen={setOpen}/>)}</div>}
@@ -9376,7 +9391,7 @@ export function SupplierForm({ user, profile, priv, onSaved, onCancel }) {
     try{
       const urls=[];for(const file of list)urls.push(await uploadVendorImage(user.id,file,kind==="logo"?400:1400));
       if(kind==="logo")set("logo_url",urls[0]);else setF(x=>({...x,photos:[...x.photos,...urls].slice(0,6)}));
-    }catch(e){setErr("❌ ההעלאה נכשלה: "+(e.message||"שגיאה"));}
+    }catch(e){setErr("ההעלאה נכשלה: "+(e.message||"שגיאה"));}
     setBusy("");
   };
   const save=async()=>{
@@ -9394,13 +9409,13 @@ export function SupplierForm({ user, profile, priv, onSaved, onCancel }) {
     const{error:e1}=await sb.from("vendor_profiles").upsert(row);
     const{error:e2}=e1?{}:await sb.from("vendor_private").upsert({user_id:user.id,business_type:bt,business_id:id.padStart(9,"0")});
     setBusy("");
-    if(e1||e2)return setErr("❌ לא נשמר: "+(e1||e2).message);
+    if(e1||e2)return setErr("לא נשמר: "+(e1||e2).message);
     onSaved?.();
   };
   const grid2={display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(200px,1fr))",gap:12,marginBottom:12};
   return(
     <div style={{background:"#fff",borderRadius:20,padding:"20px",border:"1px solid #F0E8F8",boxShadow:"0 2px 12px rgba(155,107,255,.08)"}}>
-      <div style={{fontSize:13,fontWeight:900,color:"#2B1D3F",marginBottom:10}}>🏪 פרטי העסק</div>
+      <div style={{fontSize:13,fontWeight:900,color:"#2B1D3F",marginBottom:10}}>פרטי העסק</div>
       <div style={grid2}>
         <div>{lbl("שם העסק",1)}<input value={f.business_name} onChange={e=>set("business_name",e.target.value)} maxLength={80} placeholder="למשל: סטודיו אור לצילום" style={inp}/></div>
         <div>{lbl("תחום",1)}<select value={f.category} onChange={e=>set("category",e.target.value)} style={inp}><option value="">בחרו תחום…</option>{SUPPLIER_CATS.map(([k,i,l])=><option key={k} value={k}>{i} {l}</option>)}</select></div>
@@ -9420,18 +9435,18 @@ export function SupplierForm({ user, profile, priv, onSaved, onCancel }) {
         <div>{lbl("פייסבוק")}<input value={f.facebook} onChange={e=>set("facebook",e.target.value)} dir="ltr" maxLength={200} placeholder="facebook.com/…" style={{...inp,textAlign:"right"}}/></div>
       </div>
 
-      <div style={{fontSize:13,fontWeight:900,color:"#2B1D3F",margin:"18px 0 4px"}}>🧾 פרטים עסקיים</div>
+      <div style={{fontSize:13,fontWeight:900,color:"#2B1D3F",margin:"18px 0 4px"}}>פרטים עסקיים</div>
       <div style={{fontSize:12,color:"#7A6F8C",marginBottom:10}}>לא מוצג ללקוחות. משמש רק לאימות העסק, ואחרי הבדיקה יופיע בפרופיל "✓ עסק רשום".</div>
       <div style={grid2}>
         <div>{lbl("סוג העסק",1)}<select value={bt} onChange={e=>setBt(e.target.value)} style={inp}><option value="">בחרו…</option>{BUSINESS_TYPES.map(([k,l])=><option key={k} value={k}>{l}</option>)}</select></div>
         <div>{lbl(bt==="company"||bt==="amuta"?"מספר ח.פ":"מספר ע.מ",1)}<input value={bid} onChange={e=>setBid(e.target.value.replace(/\D/g,"").slice(0,9))} inputMode="numeric" dir="ltr" placeholder="9 ספרות" style={{...inp,textAlign:"right"}}/></div>
       </div>
 
-      <div style={{fontSize:13,fontWeight:900,color:"#2B1D3F",margin:"18px 0 8px"}}>🖼️ לוגו ותמונות</div>
+      <div style={{fontSize:13,fontWeight:900,color:"#2B1D3F",margin:"18px 0 8px"}}><InIc id="photo"/>לוגו ותמונות</div>
       <div style={{display:"flex",alignItems:"center",gap:12,flexWrap:"wrap",marginBottom:12}}>
         {f.logo_url?<img src={f.logo_url} alt="הלוגו" style={{width:64,height:64,borderRadius:14,objectFit:"cover",border:"1px solid #F0E8F8"}}/>:<span style={{width:64,height:64,borderRadius:14,background:"#F6F0FF",display:"inline-flex",alignItems:"center",justifyContent:"center",fontSize:26}}>🏷️</span>}
         <label style={{background:"#F6F0FF",color:"#3A2464",border:"1.5px solid #E6DDF5",borderRadius:12,padding:"9px 14px",fontSize:13,fontWeight:800,cursor:"pointer"}}>
-          {busy==="logo"?"מעלה…":f.logo_url?"🔄 החלפת לוגו":"📁 העלאת לוגו"}
+          {busy==="logo"?"מעלה…":f.logo_url?"החלפת לוגו":"העלאת לוגו"}
           <input type="file" accept="image/*" style={{display:"none"}} onChange={e=>{const fl=e.target.files;up(fl,"logo");e.target.value="";}}/>
         </label>
         {f.logo_url&&<button onClick={()=>set("logo_url","")} style={{background:"none",border:"none",color:"#A0AEC0",fontSize:12,cursor:"pointer",fontFamily:"inherit"}}>הסרה</button>}
@@ -9452,7 +9467,7 @@ export function SupplierForm({ user, profile, priv, onSaved, onCancel }) {
       {err&&<div role="alert" style={{marginTop:12,background:"#FFF5F5",border:"1px solid #FED7D7",color:"#C53030",borderRadius:12,padding:"9px 12px",fontSize:13,fontWeight:700}}>{err}</div>}
       <div style={{display:"flex",gap:8,marginTop:16,flexWrap:"wrap"}}>
         <button onClick={save} disabled={!!busy} className="sx-btn sx-btn-primary" style={{flex:"1 1 200px",background:GRAD,color:"#fff",border:"none",borderRadius:14,padding:"13px",fontSize:15,fontWeight:900,cursor:"pointer",fontFamily:"inherit",opacity:busy?.6:1}}>
-          {busy==="save"?"שומר…":profile?"💾 שמירת השינויים":"🚀 פרסום הפרופיל"}
+          {busy==="save"?"שומר…":profile?"שמירת השינויים":"פרסום הפרופיל"}
         </button>
         {onCancel&&<button onClick={onCancel} style={{background:"#fff",color:"#3A2464",border:"1.5px solid #E6DDF5",borderRadius:14,padding:"13px 18px",fontSize:14,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>ביטול</button>}
       </div>
@@ -9484,7 +9499,7 @@ export function SupplierHome({ user, onLogout, onEvents, onBackToLanding }) {
     setP(null);setPriv(null);setEdit(false);
   };
   const upgrade=()=>openContact(`היי, אני ${p?.business_name||"ספק"} (${SUPPLIER_CAT[p?.category]?.label||""}) ב-Sidor-IL ואשמח לשמוע על שדרוג לספק מוביל`,"שדרוג לספק מוביל");
-  const status=p&&({pending:{bg:"#FFF8E8",b:"#F5DDA6",c:"#8A5A00",t:"⏳ הפרופיל ממתין לאישור",s:"נבדוק את הפרטים בדרך כלל תוך יום-יומיים, ואז הפרופיל יופיע ללקוחות."},
+  const status=p&&({pending:{bg:"#FFF8E8",b:"#F5DDA6",c:"#8A5A00",t:"הפרופיל ממתין לאישור",s:"נבדוק את הפרטים בדרך כלל תוך יום-יומיים, ואז הפרופיל יופיע ללקוחות."},
     approved:{bg:"#E9FBF4",b:"#BDEFDD",c:"#17694F",t:"✓ הפרופיל מוצג ללקוחות",s:isFeatured(p)?`⭐ ספק מוביל${p.featured_until?` עד ${new Date(p.featured_until).toLocaleDateString("he-IL")}`:""}`:"זוגות ומשפחות שמתכננים אירוע רואים אתכם ברשימת הספקים."},
     rejected:{bg:"#FFF5F5",b:"#FED7D7",c:"#C53030",t:"✗ הפרופיל לא אושר",s:p.reject_reason||"תקנו את הפרטים ושלחו שוב."}}[p.status]);
   const navActs=inMenu=>(<>
@@ -9501,8 +9516,8 @@ export function SupplierHome({ user, onLogout, onEvents, onBackToLanding }) {
           <p>{!p&&activated?"החשבון שלך פתוח כחשבון ספק. נשאר צעד אחד: ממלאים כאן את פרטי העסק ולוחצים \"פרסום הפרופיל\". הפרופיל עולה מיד, ומהדף הזה מנהלים פניות והצעות מחיר."
             :!p?"ממלאים פעם אחת את פרטי העסק, והפרופיל עולה מיד לכל מי שמתכנן אירוע ב-Sidor-IL."
             :"כאן מנהלים את העסק: פניות מלקוחות, הצעות מחיר, והפרופיל כמו שהלקוחות רואים אותו."}</p>
-          {!p&&<div className="vd-chips">{activated?<><span>✓ החשבון הופעל</span><span>📝 פרטי העסק, פעם אחת</span><span>📩 פניות והצעות מחיר במקום אחד</span></>
-            :<><span>🆓 פרופיל עסק בחינם</span><span>💍 מול זוגות ומשפחות שמתכננים אירוע</span><span>⚡ הפרופיל עולה מיד</span></>}</div>}
+          {!p&&<div className="vd-chips">{activated?<><span>✓ החשבון הופעל</span><span>פרטי העסק, פעם אחת</span><span><InIc id="invite"/>פניות והצעות מחיר במקום אחד</span></>
+            :<><span>פרופיל עסק בחינם</span><span>מול זוגות ומשפחות שמתכננים אירוע</span><span>הפרופיל עולה מיד</span></>}</div>}
         </div>
       </section>
       <div className="vd-body">
@@ -9515,26 +9530,26 @@ export function SupplierHome({ user, onLogout, onEvents, onBackToLanding }) {
             <span>{status.s}</span>
           </div>
           {p.status==="approved"?<VendorLeads user={user} business={p.business_name}/>
-            :<div className="vd-card vd-leads"><div className="vd-h">📩 פניות והצעות מחיר</div><div className="vd-empty">אחרי שנאשר את הפרופיל, כאן יופיעו פניות מלקוחות, ומכאן שולחים להם הצעות מחיר ומנהלים את הטיפול.</div></div>}
+            :<div className="vd-card vd-leads"><div className="vd-h"><InIc id="invite"/>פניות והצעות מחיר</div><div className="vd-empty">אחרי שנאשר את הפרופיל, כאן יופיעו פניות מלקוחות, ומכאן שולחים להם הצעות מחיר ומנהלים את הטיפול.</div></div>}
           <div className="vd-grid">
             <div className="vd-card">
               <div className="vd-h">ככה הלקוחות רואים אתכם</div>
               <SupplierCard v={p} onOpen={setOpen}/>
               <div className="vd-acts">
-                <button onClick={()=>setEdit(true)} className="lp-btn lp-primary">✏️ עריכת הפרופיל</button>
-                <button onClick={()=>setOpen(p)} className="lp-btn lp-ghost">👁 תצוגה מלאה</button>
+                <button onClick={()=>setEdit(true)} className="lp-btn lp-primary"><InIc id="edit"/>עריכת הפרופיל</button>
+                <button onClick={()=>setOpen(p)} className="lp-btn lp-ghost"><InIc id="eye"/>תצוגה מלאה</button>
               </div>
               <button onClick={removeProfile} className="vd-del">מחיקת הפרופיל מהמדריך</button>
             </div>
             <div className="vd-card vd-up">
-              <div className="vd-h">⭐ שדרוג לספק מוביל</div>
+              <div className="vd-h"><InIc id="star"/>שדרוג לספק מוביל</div>
               <ul><li>מופיעים ראשונים ברשימת הספקים</li><li>מופיעים בדף הבית של Sidor-IL</li><li>תג "ספק מוביל" בולט על הכרטיס</li></ul>
               <button onClick={upgrade} className="vd-wa"><WaIcon size={17}/> דברו איתנו על שדרוג</button>
             </div>
           </div>
         </>}
         <div style={{textAlign:"center",marginTop:30}}>
-          <button onClick={onEvents} className="vd-link">📅 מתכננים גם אירוע? מעבר לאירועים שלי</button>
+          <button onClick={onEvents} className="vd-link"><InIc id="cal"/>מתכננים גם אירוע? מעבר לאירועים שלי</button>
         </div>
       </div>
       <SupplierDetails v={open} onClose={()=>setOpen(null)} own/>
@@ -9622,15 +9637,15 @@ export function VendorsScreen({ user, event, mobile }) {
   return(
     <div dir="rtl" style={{padding:mobile?14:24,maxWidth:1000,margin:"0 auto",fontFamily:"'Heebo',sans-serif",paddingBottom:90}}>
       <div style={{marginBottom:14}}>
-        <div style={{fontSize:22,fontWeight:900,color:"#2B1D3F"}}>💡 ספקים ומחירים</div>
+        <div style={{fontSize:22,fontWeight:900,color:"#2B1D3F"}}>ספקים ומחירים</div>
         <div style={{fontSize:13,color:"#6E6585",marginTop:2}}>מה שילמו זוגות אחרים, והמלצות על ספקים — מהקהילה של Sidor-IL. עוזר להשוות ולהתמקח.</div>
       </div>
       <div role="tablist" style={{display:"flex",gap:8,marginBottom:16,flexWrap:"wrap"}}>
-        {[["suppliers","🏪 ספקים"],["prices","🍽️ מחירי מנות"],["reviews","⭐ המלצות על ספקים"]].map(([k,l])=>(
+        {[["suppliers","ספקים"],["prices","מחירי מנות"],["reviews","המלצות על ספקים"]].map(([k,l])=>(
           <button key={k} role="tab" aria-selected={tab===k} onClick={()=>setTab(k)} style={{flex:mobile?1:"none",background:tab===k?"#2B1D3F":"#fff",color:tab===k?"#fff":"#2B1D3F",border:"1.5px solid #E2E8F0",borderRadius:12,padding:"10px 18px",fontSize:14,fontWeight:800,cursor:"pointer",fontFamily:"inherit",minHeight:44}}>{l}</button>
         ))}
       </div>
-      {err&&<div role="alert" style={{...card,color:"#C53030",marginBottom:12}}>⚠️ {err}</div>}
+      {err&&<div role="alert" style={{...card,color:"#C53030",marginBottom:12}}><InIc id="warn"/>{err}</div>}
       {tab==="suppliers"?<SupplierDirectory ui={{card,inp,lbl,btn,mobile}} user={user} event={event}/>
         :prices===null?<div style={{textAlign:"center",padding:40}}><Spinner size={32}/></div>
         :tab==="prices"?<PlatePrices user={user} event={event} prices={prices} onAdded={load} ui={{card,inp,lbl,btn,mobile}}/>
@@ -9669,8 +9684,8 @@ export function NameChoice({ anon, name, onChange, inp }) {
   return(<div>
     <div style={{fontSize:12,fontWeight:800,color:"#6E6585",marginBottom:5}}>איך לפרסם?</div>
     <div role="radiogroup" aria-label="איך לפרסם" style={{display:"flex",gap:8}}>
-      <button type="button" role="radio" aria-checked={anon} onClick={()=>onChange({anon:true,name})} style={pill(anon)}>🕶️ בעילום שם</button>
-      <button type="button" role="radio" aria-checked={!anon} onClick={()=>onChange({anon:false,name})} style={pill(!anon)}>👤 עם השם שלי</button>
+      <button type="button" role="radio" aria-checked={anon} onClick={()=>onChange({anon:true,name})} style={pill(anon)}>בעילום שם</button>
+      <button type="button" role="radio" aria-checked={!anon} onClick={()=>onChange({anon:false,name})} style={pill(!anon)}><InIc id="user"/>עם השם שלי</button>
     </div>
     {!anon&&<input value={name} onChange={e=>onChange({anon,name:e.target.value})} maxLength={30} placeholder="השם שיוצג (למשל: נועה)" aria-label="השם שיוצג" style={{...inp,marginTop:8}}/>}
   </div>);
@@ -9702,7 +9717,7 @@ export function PlatePrices({ user, event, prices, onAdded, ui }) {
     const{data,error}=await sb.from("plate_prices").insert({venue_name:f.venue_name.trim(),city:f.city.trim()||null,event_date:f.event_date,guests,price,event_type:f.event_type,includes:f.includes.trim()||null,author_name:f.anon?null:(f.author_name.trim().slice(0,30)||null),user_id:user.id}).select().single();
     setBusy(false);
     if(error){setMsg({err:true,t:"השמירה נכשלה: "+error.message});return;}
-    setMsg({err:false,t:data?.flagged?"✅ פורסם. המחיר שונה מהותית מהדיווחים האחרים, אז הוא מסומן \"בבדיקה\" עד שנעבור עליו.":"✅ תודה! המחיר פורסם ויעזור לזוגות אחרים."});
+    setMsg({err:false,t:data?.flagged?"✅ פורסם. המחיר שונה מהותית מהדיווחים האחרים, אז הוא מסומן \"בבדיקה\" עד שנעבור עליו.":"תודה! המחיר פורסם ויעזור לזוגות אחרים."});
     setOpen(false);setQ(f.venue_name.trim());onAdded();
   };
   return(<>
@@ -9732,7 +9747,7 @@ export function PlatePrices({ user, event, prices, onAdded, ui }) {
 
     {/* הערכת שוק לפי אזור (מפרסומים ברשת) */}
     <div style={{...card,marginBottom:14}}>
-      <div style={{fontSize:15,fontWeight:900,color:"#2B1D3F"}}>📊 מחיר מנה מקובל לפי אזור</div>
+      <div style={{fontSize:15,fontWeight:900,color:"#2B1D3F"}}><InIc id="import"/>מחיר מנה מקובל לפי אזור</div>
       <div style={{fontSize:12,color:"#6E6585",marginBottom:10}}>מתעדכן מדיווחי הקהילה: באזור עם {REGION_MIN_REPORTS} דיווחים ומעלה — הטווח לפי מה שזוגות שילמו בפועל. עד אז — הערכת שוק 2026 ממדריכי מחירים ברשת (אולם רגיל, עונת שיא).</div>
       <div style={{display:"grid",gridTemplateColumns:mobile?"1fr 1fr":"repeat(4,1fr)",gap:8}}>
         {Object.entries(regions).map(([k,m])=>(
@@ -9750,7 +9765,7 @@ export function PlatePrices({ user, event, prices, onAdded, ui }) {
           :<><b>₪{qv} בתוך הטווח המקובל ב{mk.label}</b> (₪{mk.lo}–{mk.hi}). אפשר לנסות לבקש תוספת בלי תשלום, כמו בר או קבלת פנים מורחבת.</>}
       </div>}
       <div style={{display:"flex",gap:6,flexWrap:"wrap",marginTop:10}}>
-        {["🗓️ א׳–ד׳ זול בדרך כלל ב-10%–25%","🔥 חמישי יקר יותר ב-15%–25%","❄️ בחורף (נובמבר–פברואר) הנחות של עד 20%–40%","🌳 גני אירועים ובוטיק — יקרים יותר"].map(t=>(
+        {["א׳–ד׳ זול בדרך כלל ב-10%–25%","חמישי יקר יותר ב-15%–25%","בחורף (נובמבר–פברואר) הנחות של עד 20%–40%","גני אירועים ובוטיק — יקרים יותר"].map(t=>(
           <span key={t} style={{background:"#FBF8FD",border:"1px solid #EFE8F7",borderRadius:100,padding:"4px 11px",fontSize:12,fontWeight:700,color:"#5B3C8C"}}>{t}</span>
         ))}
       </div>
@@ -9758,7 +9773,7 @@ export function PlatePrices({ user, event, prices, onAdded, ui }) {
     </div>
 
     {/* שיתוף מחיר */}
-    {!open?<button onClick={()=>{setOpen(true);setMsg(null);}} style={{...btn,width:"100%",marginBottom:14,minHeight:48}}>➕ שתפו כמה שילמתם למנה (אנונימי)</button>
+    {!open?<button onClick={()=>{setOpen(true);setMsg(null);}} style={{...btn,width:"100%",marginBottom:14,minHeight:48}}><InIc id="add"/>שתפו כמה שילמתם למנה (אנונימי)</button>
     :<div style={{...card,marginBottom:14,border:"1.5px solid #E9D8FD"}}>
       <div style={{fontSize:16,fontWeight:900,marginBottom:4}}>שיתוף מחיר מנה</div>
       <div style={{fontSize:12,color:"#6E6585",marginBottom:12}}>עוזר לזוגות אחרים להתמקח. בחרו אם להציג את השם הפרטי שלכם או לפרסם בעילום שם.</div>
@@ -9814,12 +9829,12 @@ export function VendorReviews({ user, reviews, onAdded, ui }) {
     const{data,error}=await sb.from("vendor_reviews").insert({category:f.category,vendor_name:f.vendor_name.trim(),city:f.city.trim()||null,rating:f.rating,body:f.body.trim()||null,author_name:f.anon?null:(f.author_name.trim().slice(0,30)||null),user_id:user.id}).select().single();
     setBusy(false);
     if(error){setMsg({err:true,t:"השמירה נכשלה: "+error.message});return;}
-    setMsg({err:false,t:data?.flagged?"✅ פורסם. הדירוג שונה מאוד משאר הדירוגים של הספק, אז הוא מסומן \"בבדיקה\" עד שנעבור עליו.":"✅ תודה! ההמלצה פורסמה."});
+    setMsg({err:false,t:data?.flagged?"✅ פורסם. הדירוג שונה מאוד משאר הדירוגים של הספק, אז הוא מסומן \"בבדיקה\" עד שנעבור עליו.":"תודה! ההמלצה פורסמה."});
     setOpen(false);setCat(f.category);setQ(f.vendor_name.trim());onAdded();
   };
   return(<>
     <div style={{...card,marginBottom:14}}>
-      <input value={q} onChange={e=>setQ(e.target.value)} placeholder="🔍 חיפוש לפי שם ספק או עיר" style={{...inp,marginBottom:10}}/>
+      <input value={q} onChange={e=>setQ(e.target.value)} placeholder="חיפוש לפי שם ספק או עיר" style={{...inp,marginBottom:10}}/>
       <div style={{display:"flex",gap:6,flexWrap:"wrap"}}>
         {[["all","🔎","הכל"],...VENDOR_CATS].map(([k,i,l])=>(
           <button key={k} onClick={()=>setCat(k)} aria-pressed={cat===k} style={{background:cat===k?"#9147D6":"#fff",color:cat===k?"#fff":"#5B3C8C",border:"1.5px solid #E9D8FD",borderRadius:100,padding:"7px 13px",fontSize:13,fontWeight:800,cursor:"pointer",fontFamily:"inherit",minHeight:36}}>{i} {l}</button>
@@ -9827,7 +9842,7 @@ export function VendorReviews({ user, reviews, onAdded, ui }) {
       </div>
     </div>
 
-    {!open?<button onClick={()=>{setOpen(true);setMsg(null);}} style={{...btn,width:"100%",marginBottom:14,minHeight:48}}>➕ המליצו על ספק שעבדתם איתו</button>
+    {!open?<button onClick={()=>{setOpen(true);setMsg(null);}} style={{...btn,width:"100%",marginBottom:14,minHeight:48}}><InIc id="add"/>המליצו על ספק שעבדתם איתו</button>
     :<div style={{...card,marginBottom:14,border:"1.5px solid #E9D8FD"}}>
       <div style={{fontSize:16,fontWeight:900,marginBottom:12}}>המלצה על ספק</div>
       <div style={{display:"grid",gridTemplateColumns:mobile?"1fr":"1fr 1fr",gap:10}}>
@@ -9858,7 +9873,7 @@ export function VendorReviews({ user, reviews, onAdded, ui }) {
                 <div style={{fontSize:12,color:"#6E6585"}}>{VENDOR_CAT[v.category]?.label}{v.city?` · ${v.city}`:""}</div>
               </div>
               <div style={{textAlign:"center"}}>
-                <div style={{fontSize:18,fontWeight:900,color:"#B07A12"}}>★ {v.avg.toFixed(1)}</div>
+                <div style={{fontSize:18,fontWeight:900,color:"#B07A12"}}>{v.avg.toFixed(1)}</div>
                 <div style={{fontSize:12,color:"#6E6585"}}>{v.list.length} המלצות</div>
               </div>
             </div>
@@ -9884,7 +9899,7 @@ export function GiftsScreen({ event, guests, onReload }) {
   const save=async(g,patch)=>{
     setList(l=>l.map(x=>x.id===g.id?{...x,...patch}:x));
     const{error}=await sb.from("guests").update(patch).eq("id",g.id);
-    if(error)alert("❌ לא נשמר: "+error.message);else onReload?.();
+    if(error)alert("לא נשמר: "+error.message);else onReload?.();
   };
   const gave=list.filter(g=>Number(g.gift)>0);
   const sum=gave.reduce((n,g)=>n+Number(g.gift),0);
@@ -9933,7 +9948,7 @@ export function GiftsScreen({ event, guests, onReload }) {
           <div style={{fontSize:15,color:"#5E5470"}}>{came.length?`נרשמה מתנה ל-${cameGave} מתוך ${came.length} שהגיעו או אישרו`:"רושמים כאן כמה כל אורח נתן, וזה מתעדכן גם בתקציב"}</div>
         </div>
         <button onClick={exportXlsx} disabled={!list.length} className="sx-btn"
-          style={{background:"#fff",color:"#4A2C8F",border:"none",borderRadius:100,padding:"10px 18px",fontSize:14,fontWeight:700,cursor:list.length?"pointer":"default",opacity:list.length?1:.5,boxShadow:"0 10px 22px -16px rgba(43,29,63,.55)"}}>⬇️ ייצוא לאקסל</button>
+          style={{background:"#fff",color:"#4A2C8F",border:"none",borderRadius:100,padding:"10px 18px",fontSize:14,fontWeight:700,cursor:list.length?"pointer":"default",opacity:list.length?1:.5,boxShadow:"0 10px 22px -16px rgba(43,29,63,.55)"}}><InIc id="download"/>ייצוא לאקסל</button>
       </div>
       <div className="hm-stats" style={{gridTemplateColumns:"repeat(3,1fr)",marginBottom:14}}>
         {[["gifts","סה״כ מתנות",fmtShekel(sum),"#DFF6EC",gave.length?`מ-${gave.length} אורחים`:"עוד לא נרשמו"],["invite","נתנו מתנה",gave.length,"#FFE3EE",`מתוך ${list.length} ברשימה`],["budget","ממוצע למתנה",gave.length?fmtShekel(Math.round(sum/gave.length)):"—","#EFE6FF","לפי מה שנרשם"]].map(([ic,l,v,bg,sub])=>(
@@ -9945,7 +9960,7 @@ export function GiftsScreen({ event, guests, onReload }) {
       {came.length>0&&<div aria-hidden="true" style={{height:10,borderRadius:99,background:"#F1ECF6",overflow:"hidden",marginBottom:16}}><div style={{height:"100%",width:`${Math.round(cameGave/came.length*100)}%`,background:"linear-gradient(90deg,#3CC8A0,#25A55F)",borderRadius:99}}/></div>}
       <div style={{display:"flex",gap:8,flexWrap:"wrap",alignItems:"center",marginBottom:14}}>
         <div style={{flex:"1 1 220px",background:"#fff",borderRadius:100,padding:"4px 6px 4px 16px",display:"flex",alignItems:"center",gap:8,boxShadow:"0 12px 26px -22px rgba(43,29,63,.6)"}}>
-          <span aria-hidden="true">🔍</span>
+          <span aria-hidden="true"><AppIc id="search" size={16}/></span>
           <input value={q} onChange={e=>setQ(e.target.value)} placeholder="חיפוש לפי שם" aria-label="חיפוש אורח" style={{flex:1,padding:"8px 4px",fontSize:15}} className="gf-search"/>
         </div>
         <div role="group" aria-label="סינון" style={{display:"flex",gap:6,flexWrap:"wrap"}}>
@@ -10001,7 +10016,7 @@ export function AISeatingScreen({ event, tables, guests, onApply, onClose, savin
     const settings={...(event.settings_json||{}),seat_rules:next};
     event.settings_json=settings;
     const{error}=await sb.from("events").update({settings_json:settings}).eq("id",event.id);
-    if(error)alert("❌ כללי ההושבה לא נשמרו: "+error.message);
+    if(error)alert("כללי ההושבה לא נשמרו: "+error.message);
   };
   const addRule=()=>{
     if(!ruleA||!ruleB||ruleA===ruleB)return;
@@ -10025,7 +10040,7 @@ export function AISeatingScreen({ event, tables, guests, onApply, onClose, savin
     <div style={{direction:"rtl",padding:24,maxWidth:700,margin:"0 auto"}}>
       <div style={{display:"flex",alignItems:"flex-start",gap:10,marginBottom:20}}>
         <div style={{flex:1}}>
-          <div style={{fontSize:20,fontWeight:900,color:"#1A202C",marginBottom:6}}>🤖 הושבה אוטומטית</div>
+          <div style={{fontSize:20,fontWeight:900,color:"#1A202C",marginBottom:6}}><InIc id="ai"/>הושבה אוטומטית</div>
           <div style={{fontSize:13,color:"#5F6B7D"}}>משבץ את האורחים שעוד לא יושבים, לפי קטגוריות ומקומות פנויים. אורחים שכבר שובצו לא זזים.</div>
         </div>
         {onClose&&<button onClick={onClose} aria-label="סגירה" style={{background:"#fff",border:"1.5px solid #E2E8F0",borderRadius:10,width:36,height:36,fontSize:16,cursor:"pointer",flexShrink:0}}>✕</button>}
@@ -10044,7 +10059,7 @@ export function AISeatingScreen({ event, tables, guests, onApply, onClose, savin
 
       {/* הגדרות */}
       <div style={{background:"#fff",border:"1.5px solid #E2E8F0",borderRadius:14,padding:20,marginBottom:20}}>
-        <div style={{fontSize:14,fontWeight:800,color:"#1A202C",marginBottom:14}}>⚙️ אפשרויות סידור</div>
+        <div style={{fontSize:14,fontWeight:800,color:"#1A202C",marginBottom:14}}><InIc id="user_settings"/>אפשרויות סידור</div>
         {[
           {key:"groupByRelation",label:"סדר לפי קטגוריות",desc:"הקטגוריות המסומנות יושבות ביחד — וליד מי שכבר יושב מאותה קטגוריה",val:groupByRelation,set:setGroupByRelation},
           {key:"fillEmpty",label:"מלא שולחנות ריקים קודם",desc:"קבוצה עוברת לשולחן ריק שהיא נכנסת אליו בשלמותה, ואז לשולחנות הכי פחות מלאים",val:fillEmpty,set:setFillEmpty},
@@ -10080,11 +10095,11 @@ export function AISeatingScreen({ event, tables, guests, onApply, onClose, savin
 
       {/* כללי הושבה */}
       <div style={{background:"#fff",border:"1.5px solid #E2E8F0",borderRadius:14,padding:20,marginBottom:20}}>
-        <div style={{fontSize:14,fontWeight:800,color:"#1A202C",marginBottom:4}}>🤝 כללי הושבה</div>
+        <div style={{fontSize:14,fontWeight:800,color:"#1A202C",marginBottom:4}}>כללי הושבה</div>
         <div style={{fontSize:12,color:"#5F6B7D",marginBottom:12}}>מי חייב לשבת ביחד ומי לא ליד מי, לפי שם או לפי קטגוריה שלמה. ההושבה האוטומטית תשמור עליהם.</div>
         {rules.filter(r=>nameOf(r.a)&&nameOf(r.b)).map((r,i)=>(
           <div key={r.a+r.b} style={{display:"flex",alignItems:"center",gap:8,padding:"7px 10px",marginBottom:6,borderRadius:10,background:r.type==="apart"?"#FFF5F5":"#F0FFF4",border:`1px solid ${r.type==="apart"?"#FED7D7":"#C6F6D5"}`,fontSize:13}}>
-            <span style={{flex:1}}><b>{nameOf(r.a)}</b> {r.type==="apart"?"🚫 לא ליד":"🤝 ביחד עם"} <b>{nameOf(r.b)}</b></span>
+            <span style={{flex:1}}><b>{nameOf(r.a)}</b> {r.type==="apart"?"לא ליד":"ביחד עם"} <b>{nameOf(r.b)}</b></span>
             <button onClick={()=>saveRules(rules.filter(x=>x!==r))} aria-label="מחיקת כלל" style={{background:"none",border:"none",cursor:"pointer",fontSize:14,color:"#A0AEC0"}}>✕</button>
           </div>
         ))}
@@ -10092,13 +10107,13 @@ export function AISeatingScreen({ event, tables, guests, onApply, onClose, savin
           {[[ruleA,setRuleA,"אורח / קטגוריה"],null,[ruleB,setRuleB,"אורח / קטגוריה"]].map((x,i)=>x?(
             <select key={i} value={x[0]} onChange={e=>x[1](e.target.value)} style={{flex:"1 1 140px",minWidth:0,padding:"8px 10px",borderRadius:10,border:"1.5px solid #E2E8F0",fontFamily:"inherit",fontSize:13,background:"#fff"}}>
               <option value="">{x[2]}</option>
-              <optgroup label="קטגוריות">{allCats.map(c=><option key={c} value={"c:"+c}>📂 {c}</option>)}</optgroup>
+              <optgroup label="קטגוריות">{allCats.map(c=><option key={c} value={"c:"+c}>{c}</option>)}</optgroup>
               <optgroup label="אורחים">{byName.map(g=><option key={g.id} value={String(g.id)}>{g.name}</option>)}</optgroup>
             </select>
           ):(
             <select key={i} value={ruleType} onChange={e=>setRuleType(e.target.value)} style={{flex:"0 0 auto",padding:"8px 10px",borderRadius:10,border:"1.5px solid #E2E8F0",fontFamily:"inherit",fontSize:13,fontWeight:700,background:"#fff"}}>
-              <option value="apart">🚫 לא ליד</option>
-              <option value="together">🤝 ביחד עם</option>
+              <option value="apart">לא ליד</option>
+              <option value="together">ביחד עם</option>
             </select>
           ))}
           <button onClick={addRule} disabled={!ruleA||!ruleB||ruleA===ruleB}
@@ -10108,7 +10123,7 @@ export function AISeatingScreen({ event, tables, guests, onApply, onClose, savin
 
       {/* קטגוריות קיימות */}
       <div style={{background:"#fff",border:"1.5px solid #E2E8F0",borderRadius:14,padding:20,marginBottom:20}}>
-        <div style={{fontSize:14,fontWeight:800,color:"#1A202C",marginBottom:12}}>📊 פילוח לפי קטגוריה</div>
+        <div style={{fontSize:14,fontWeight:800,color:"#1A202C",marginBottom:12}}><InIc id="import"/>פילוח לפי קטגוריה</div>
         <div style={{display:"flex",flexWrap:"wrap",gap:8}}>
           {Object.entries(
             [...guests,...tables.flatMap(t=>t.guests||[])].reduce((acc,g)=>{
@@ -10129,7 +10144,7 @@ export function AISeatingScreen({ event, tables, guests, onApply, onClose, savin
       {/* תוצאה */}
       {result&&(
         <div style={{background:"#F0FFF4",border:"1.5px solid #9AE6B4",borderRadius:14,padding:20,marginBottom:20}}>
-          <div style={{fontSize:15,fontWeight:800,color:"#276749",marginBottom:8}}>✅ {result.summary}</div>
+          <div style={{fontSize:15,fontWeight:800,color:"#276749",marginBottom:8}}><InIc id="ok"/>{result.summary}</div>
           <div style={{maxHeight:200,overflowY:"auto"}}>
             {result.assignments.slice(0,10).map((a,i)=>{
               const g=allGuests.find(x=>String(x.id)===String(a.guestId));
@@ -10154,11 +10169,11 @@ export function AISeatingScreen({ event, tables, guests, onApply, onClose, savin
       <div style={{display:"flex",gap:10}}>
         <button onClick={runSmartSeating} disabled={loading||guests.length===0}
           style={{flex:2,background:guests.length===0?"#E2E8F0":"#2B6CB0",color:guests.length===0?"#aaa":"#fff",border:"none",borderRadius:12,padding:"14px",fontSize:15,fontWeight:700,cursor:guests.length===0?"default":"pointer",fontFamily:"inherit"}}>
-          {loading?"מסדר...":"🚀 סדר אוטומטית"}
+          {loading?"מסדר...":"סדר אוטומטית"}
         </button>
         {result&&result.assignments.length>0&&<button onClick={()=>onApply(result.assignments)} disabled={saving}
           style={{flex:1,background:"#276749",color:"#fff",border:"none",borderRadius:12,padding:"14px",fontSize:14,fontWeight:700,cursor:saving?"default":"pointer",fontFamily:"inherit",opacity:saving?.6:1}}>
-          {saving?"שומר...":"✅ אשר והושב"}
+          {saving?"שומר...":"אשר והושב"}
         </button>}
       </div>
     </div>
@@ -10172,7 +10187,7 @@ export function AddTableModal({ onConfirm, onClose }) {
       <div onClick={e=>e.stopPropagation()} style={{background:"#fff",borderRadius:"24px 24px 0 0",padding:"24px 24px 40px",width:"100%",maxWidth:480,direction:"rtl"}}>
         <div style={{width:40,height:4,borderRadius:2,background:"#E5E7EB",margin:"0 auto 14px"}}/>
         <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:4}}>
-          <div style={{fontWeight:800,fontSize:18,color:"#2B1D3F"}}>➕ הוסף שולחן</div>
+          <div style={{fontWeight:800,fontSize:18,color:"#2B1D3F"}}><InIc id="add"/>הוסף שולחן</div>
           <button onClick={onClose} aria-label="סגירה" style={{background:"#F6F0FF",border:"1.5px solid #D6E0FF",color:"#2B1D3F",borderRadius:10,width:34,height:34,fontSize:15,cursor:"pointer",fontFamily:"inherit"}}>✕</button>
         </div>
         <div style={{fontSize:13,color:"#6E6585",marginBottom:18}}>בחר סוג שולחן ושם</div>
@@ -10288,34 +10303,34 @@ export function InviteSettings({ event, onUpdate }) {
   return(
     <div style={{padding:20,direction:"rtl",fontFamily:"'Heebo',sans-serif",paddingBottom:100}}>
       <Card style={{padding:16,marginBottom:20,border:`2px solid ${C.blueL}`}}>
-        <div style={{fontSize:14,fontWeight:800,color:C.text,marginBottom:4}}>🔗 לינק ההזמנה</div>
+        <div style={{fontSize:14,fontWeight:800,color:C.text,marginBottom:4}}><InIc id="link"/>לינק ההזמנה</div>
         <div style={{fontSize:12,color:C.muted,marginBottom:10}}>שלח לאורחים  -  יוכלו לאשר הגעה ולקבל פרטים</div>
         <div style={{background:C.blueXL,borderRadius:10,padding:"8px 6px",fontSize:12,color:C.blue,fontFamily:"monospace",marginBottom:12,wordBreak:"break-all",lineHeight:1.5}}>{inviteCode?inviteUrl:"טוען..."}</div>
         <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:8}}>
           <button onClick={copy} style={{background:copied?C.success:`linear-gradient(135deg,${C.blueM},${C.blueL})`,color:"#fff",border:"none",borderRadius:10,padding:"10px 6px",fontSize:12,fontWeight:700,cursor:"pointer",fontFamily:"inherit"}}>
-            {copied?"✓ הועתק":"📋 העתק"}
+            {copied?"✓ הועתק":"העתק"}
           </button>
           <button onClick={shareWA} style={{background:"#25D366",color:"#fff",border:"none",borderRadius:10,padding:"10px 6px",fontSize:12,fontWeight:700,cursor:"pointer",fontFamily:"inherit"}}>
-            💬 WhatsApp
+            <InIc id="whatsapp"/>WhatsApp
           </button>
           <button onClick={()=>window.open(inviteUrl,"_blank")} style={{background:C.blueXL,color:C.blue,border:`1px solid ${C.border}`,borderRadius:10,padding:"10px 6px",fontSize:12,fontWeight:700,cursor:"pointer",fontFamily:"inherit"}}>
-            👁️ תצוגה
+            <InIc id="eye"/>תצוגה
           </button>
         </div>
       </Card>
 
       <Card style={{padding:16,marginBottom:20,background:C.blueXL}}>
-        <div style={{fontSize:13,fontWeight:800,color:C.text,marginBottom:10}}>📋 פרטי האירוע בהזמנה</div>
+        <div style={{fontSize:13,fontWeight:800,color:C.text,marginBottom:10}}><InIc id="settings"/>פרטי האירוע בהזמנה</div>
         {[["📛",event.name],["📅",event.date?new Date(event.date).toLocaleDateString("he-IL",{day:"numeric",month:"long",year:"numeric"}):"לא הוגדר"],["🕐",event.event_time||"לא הוגדר"],["📍",event.venue||"לא הוגדר"],["🏠",event.venue_address||"לא הוגדר"]].map(([icon,val])=>(
           <div key={icon} style={{display:"flex",gap:8,marginBottom:6,fontSize:13,color:C.text}}><span>{icon}</span><span>{val}</span></div>
         ))}
         <div style={{fontSize:12,color:C.muted,marginTop:8}}>לשינוי הפרטים: מסך "פרטי האירוע" (השינויים נשמרים אוטומטית)</div>
       </Card>
 
-      <h2 style={{fontSize:18,fontWeight:700,color:C.text,margin:"0 0 4px"}}>🎨 סגנון ההזמנה</h2>
+      <h2 style={{fontSize:18,fontWeight:700,color:C.text,margin:"0 0 4px"}}>סגנון ההזמנה</h2>
       <div style={{fontSize:13,color:C.muted,marginBottom:12}}>צבעים, גופן וצורת הכפתורים בדף שהאורחים רואים. אפשר לשנות גם מפרטי האירוע.</div>
       <div style={{marginBottom:22}}><InviteStylePicker value={ivStyle} onChange={pickStyle} img={coverImgOf(event.event_type,templateId)} title={event.bride_name&&event.groom_name?`${event.groom_name} & ${event.bride_name}`:event.name}/></div>
-      <h2 style={{fontSize:18,fontWeight:700,color:C.text,margin:"0 0 12px"}}>🖼️ תמונת הפתיחה</h2>
+      <h2 style={{fontSize:18,fontWeight:700,color:C.text,margin:"0 0 12px"}}><InIc id="photo"/>תמונת הפתיחה</h2>
       <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:12,marginBottom:24}}>
         {templates.map(tmpl=>(
           <div key={tmpl.id} onClick={()=>pickTemplate(tmpl.id)} style={{cursor:"pointer",borderRadius:14,overflow:"hidden",border:`3px solid ${templateId===tmpl.id?C.blueL:"transparent"}`,boxShadow:templateId===tmpl.id?`0 4px 16px ${C.blueL}44`:"none",transition:"all .2s"}}>
@@ -10331,8 +10346,8 @@ export function InviteSettings({ event, onUpdate }) {
       </div>
 
       <div role="status" aria-live="polite" style={{textAlign:"center",fontSize:13,fontWeight:800,color:saveErr?C.danger:saved?C.success:C.muted}}>
-        {saveErr?<button onClick={()=>pickTemplate(templateId)} title={saveErr} style={{background:"#FFF5F5",color:"#C53030",border:"1.5px solid #FEB2B2",borderRadius:10,padding:"8px 14px",fontSize:13,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>⚠️ העיצוב לא נשמר · נסו שוב</button>
-          :saving?"⏳ שומר...":saved?"✓ העיצוב נשמר":"העיצוב שתבחרו נשמר אוטומטית"}
+        {saveErr?<button onClick={()=>pickTemplate(templateId)} title={saveErr} style={{background:"#FFF5F5",color:"#C53030",border:"1.5px solid #FEB2B2",borderRadius:10,padding:"8px 14px",fontSize:13,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}><InIc id="warn"/>העיצוב לא נשמר · נסו שוב</button>
+          :saving?"שומר...":saved?"✓ העיצוב נשמר":"העיצוב שתבחרו נשמר אוטומטית"}
       </div>
     </div>
   );
@@ -10348,7 +10363,7 @@ export const WIZ_TYPES=[
   ["business","אירוע עסקי","כנס, השקה או ערב חברה","/img/u/1511578314322-379afb476865_700.webp"],
   ["other","אירוע אחר","יום הולדת, אירוסין ועוד",null],
 ];
-export const WIZ_COUPLE_ICON={mf:"🤵 👰",mm:"🤵 🤵",ff:"👰 👰"};
+export const WIZ_COUPLE_ICON={mf:"👰",mm:"🤵",ff:"👰"};
 export const WIZ_CSS=`
 .wz-ov{position:fixed;inset:0;z-index:200;background:rgba(43,29,63,.42);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:18px}
 .wz{width:100%;max-width:1220px;min-height:min(760px,94vh);max-height:94vh;overflow:auto;border-radius:34px;background:radial-gradient(700px 420px at 100% 0%,#EFE4FF,rgba(239,228,255,0) 60%),radial-gradient(600px 420px at 0% 100%,#FFE4F0,rgba(255,228,240,0) 60%),#FFFBF7;box-shadow:0 40px 90px -30px rgba(43,29,63,.55);display:grid;grid-template-columns:1fr 400px;font-synthesis-weight:none;direction:rtl}
@@ -10510,7 +10525,7 @@ export function CreateEventWizard({ form, setForm, evName, autoName, creating, o
               <div className="wz-row3">
                 <div className="wz-f"><span>תאריך האירוע</span>
                   <DateField value={form.date} onChange={v=>set("date",v)} style={{width:"100%",border:"1.5px solid #E6DDF5",borderRadius:100,padding:"13px 18px",fontSize:16,fontFamily:"inherit",boxSizing:"border-box",background:"#fff"}}/>
-                  {hebrewDateStr(form.date)&&<span style={{display:"inline-block",marginTop:6,fontSize:13,color:"#4A2C8F",fontWeight:700}}>✡️ {hebrewDateStr(form.date,true)}</span>}
+                  {hebrewDateStr(form.date)&&<span style={{display:"inline-block",marginTop:6,fontSize:13,color:"#4A2C8F",fontWeight:700}}>{hebrewDateStr(form.date,true)}</span>}
                 </div>
                 <label className="wz-f"><span>קבלת פנים</span><input type="time" dir="ltr" value={form.reception_time} onChange={e=>set("reception_time",e.target.value)}/></label>
                 <label className="wz-f"><span>{wedding?"חופה":"תחילת האירוע"}</span><input type="time" dir="ltr" value={form.event_time} onChange={e=>set("event_time",e.target.value)}/></label>
@@ -10518,16 +10533,16 @@ export function CreateEventWizard({ form, setForm, evName, autoName, creating, o
               <div className="wz-f"><span>שם האולם / מקום האירוע</span>
                 <VenueInput value={form.venue} onChange={v=>setForm(f=>({...f,venue:v,venue_address:""}))} onPick={v=>setForm(f=>({...f,venue:v.name,venue_address:v.address||""}))} placeholder="אולמי הגן, תל אביב"
                   inputStyle={{width:"100%",border:"1.5px solid #E6DDF5",borderRadius:100,padding:"13px 18px",fontSize:16,outline:"none",fontFamily:"inherit",boxSizing:"border-box",background:"#fff"}}/>
-                {form.venue_address&&<span style={{display:"block",marginTop:6,fontSize:13,color:"#5E5470"}}>📍 {form.venue_address}</span>}
+                {form.venue_address&&<span style={{display:"block",marginTop:6,fontSize:13,color:"#5E5470"}}><InIc id="pin"/>{form.venue_address}</span>}
               </div>
             </>}
 
             {st.id==="design"&&<>
               <h2>איך ההזמנה תיראה?</h2>
               <p className="wz-sub">בוחרים תמונת פתיחה וסגנון. אפשר לשנות בכל רגע, וגם להעלות תמונה משלכם אחרי היצירה</p>
-              <div style={{fontFamily:"'Fredoka','Heebo',sans-serif",fontSize:16,fontWeight:700,color:"#2B1D3F",margin:"0 0 8px"}}>🖼️ תמונת הפתיחה</div>
+              <div style={{fontFamily:"'Fredoka','Heebo',sans-serif",fontSize:16,fontWeight:700,color:"#2B1D3F",margin:"0 0 8px"}}><InIc id="photo"/>תמונת הפתיחה</div>
               <InviteCoverPicker eventType={form.event_type} value={form.template_id} onChange={v=>set("template_id",v)}/>
-              <div style={{fontFamily:"'Fredoka','Heebo',sans-serif",fontSize:16,fontWeight:700,color:"#2B1D3F",margin:"18px 0 8px"}}>🎨 סגנון ההזמנה</div>
+              <div style={{fontFamily:"'Fredoka','Heebo',sans-serif",fontSize:16,fontWeight:700,color:"#2B1D3F",margin:"18px 0 8px"}}>סגנון ההזמנה</div>
               <InviteStylePicker value={form.invite_style||"classic"} onChange={v=>set("invite_style",v)} img={coverImgOf(form.event_type,form.template_id)} title={wedding?`${nameA} & ${nameB}`:(form.groom_name.trim()||evName)}/>
             </>}
 
@@ -10542,8 +10557,8 @@ export function CreateEventWizard({ form, setForm, evName, autoName, creating, o
               </label>
               <div style={{background:"#fff",borderRadius:22,padding:"14px 18px",fontSize:15,color:"#3E3555",lineHeight:1.8,boxShadow:"0 12px 26px -22px rgba(43,29,63,.6)"}}>
                 <b style={{fontFamily:"'Fredoka','Heebo',sans-serif",color:"#2B1D3F"}}>{evName||"האירוע שלכם"}</b><br/>
-                {form.date?`📅 ${dateStr}`:"📅 בלי תאריך עדיין"}{form.event_time?` · ${form.event_time}`:""}<br/>
-                {form.venue?`📍 ${form.venue}`:"📍 בלי מקום עדיין"}
+                {form.date?`📅 ${dateStr}`:"בלי תאריך עדיין"}{form.event_time?` · ${form.event_time}`:""}<br/>
+                {form.venue?`📍 ${form.venue}`:"בלי מקום עדיין"}
               </div>
             </>}
           </div>
@@ -10557,7 +10572,7 @@ export function CreateEventWizard({ form, setForm, evName, autoName, creating, o
               ?<button type="button" className="wz-btn p" onClick={next}>המשך ←</button>
               :<div style={{display:"flex",gap:8,flexWrap:"wrap",justifyContent:"flex-end"}}>
                 <button type="button" className="wz-btn g" disabled={creating||!evName} onClick={()=>onCreate(true)}>צור והמשך לפרטים המלאים</button>
-                <button type="button" className="wz-btn p" disabled={creating||!evName} onClick={()=>onCreate(false)}>{creating?"יוצר...":"✨ צור אירוע"}</button>
+                <button type="button" className="wz-btn p" disabled={creating||!evName} onClick={()=>onCreate(false)}>{creating?"יוצר...":"צור אירוע"}</button>
               </div>}
           </div>
         </div>
@@ -10572,7 +10587,7 @@ export function CreateEventWizard({ form, setForm, evName, autoName, creating, o
             <div className="bd" style={{background:ivs.id==="evening"?"#2A1A3E":ivs.card,color:ivs.ink}}>
               <div className="dt" style={{fontFamily:ivs.font}}>{dateStr}</div>
               <div className="ln">{[form.reception_time&&`קבלת פנים ${form.reception_time}`,form.event_time&&`${wedding?"חופה":"תחילה"} ${form.event_time}`].filter(Boolean).join(" · ")||"השעות יופיעו כאן"}</div>
-              <div className="ln">{form.venue?`📍 ${form.venue}`:"📍 המקום יופיע כאן"}</div>
+              <div className="ln">{form.venue?`📍 ${form.venue}`:"המקום יופיע כאן"}</div>
               <span className="pl" style={{background:ivs.accent,color:ivs.id==="evening"?"#241433":"#fff"}}>אישור הגעה</span>
             </div>
           </div>
@@ -10725,7 +10740,7 @@ export function CreateEventScreen({ user, onSelect, onLogout, onBackToLanding, o
         <div style={{display:"flex",alignItems:"center",gap:8}}>
           {onVendor&&<button onClick={onVendor} className="sx-btn"
             style={{background:"#FFF4D6",color:"#7A4E00",border:"none",borderRadius:100,padding:"9px 14px",fontSize:13,fontWeight:700,cursor:"pointer",whiteSpace:"nowrap"}}>
-            🏪 אזור הספקים</button>}
+            אזור הספקים</button>}
           {onBackToLanding&&<button onClick={onBackToLanding} className="sx-btn"
             style={{background:"#fff",color:"#4A2C8F",border:"none",borderRadius:100,padding:"9px 16px",fontSize:13,fontWeight:700,cursor:"pointer",whiteSpace:"nowrap",boxShadow:"0 10px 22px -14px rgba(43,29,63,.45)"}}>
             דף הבית
@@ -10814,7 +10829,7 @@ export function CreateEventScreen({ user, onSelect, onLogout, onBackToLanding, o
             </div>
             {statsReady&&attn.length>0&&(
               <div style={{background:"#FFF8F1",border:"1.5px solid #FBD38D",borderRadius:16,padding:"14px 16px",marginBottom:20}}>
-                <div style={{fontSize:14,fontWeight:900,color:"#9C4221",marginBottom:8}}>⚠️ דורשים טיפול ב-30 הימים הקרובים</div>
+                <div style={{fontSize:14,fontWeight:900,color:"#9C4221",marginBottom:8}}><InIc id="warn"/>דורשים טיפול ב-30 הימים הקרובים</div>
                 {attn.map(({e,d,issues})=>(
                   <div key={e.id} onClick={()=>onSelect(e)} role="button" style={{display:"flex",alignItems:"center",gap:10,padding:"8px 10px",borderRadius:10,cursor:"pointer",background:"#fff",marginBottom:6,border:"1px solid #FEEBC8"}}>
                     <span style={{fontSize:12,fontWeight:900,color:d<=7?"#C53030":"#9C4221",minWidth:58}}>{d===0?"היום":`עוד ${d} ימים`}</span>
@@ -10831,7 +10846,7 @@ export function CreateEventScreen({ user, onSelect, onLogout, onBackToLanding, o
         {/* מפיק: לוח בקרה בטבלה (אפשר לעבור לכרטיסים) */}
         {isProducer&&events.length>0&&(
           <div style={{display:"flex",gap:8,flexWrap:"wrap",alignItems:"center",marginBottom:16}}>
-            {[["table","📋 טבלה"],["cards","🗂️ כרטיסים"]].map(([k,l])=>(
+            {[["table","טבלה"],["cards","כרטיסים"]].map(([k,l])=>(
               <button key={k} onClick={()=>setView(k)} aria-pressed={(view||"table")===k} style={{background:(view||"table")===k?"#2B1D3F":"#fff",color:(view||"table")===k?"#fff":"#2B1D3F",border:"1.5px solid #E2E8F0",borderRadius:10,padding:"7px 14px",fontSize:13,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>{l}</button>
             ))}
           </div>
@@ -10849,7 +10864,7 @@ export function CreateEventScreen({ user, onSelect, onLogout, onBackToLanding, o
                 {[["upcoming","קרובים"],["past","עברו"],["all","הכל"]].map(([k,l])=>(
                   <button key={k} onClick={()=>setRange(k)} aria-pressed={range===k} style={{background:range===k?"#9147D6":"#fff",color:range===k?"#fff":"#9147D6",border:"1.5px solid #E9D8FD",borderRadius:100,padding:"5px 14px",fontSize:12,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>{l}</button>
                 ))}
-                <input value={q} onChange={e=>setQ(e.target.value)} placeholder="🔍 חיפוש אירוע, אולם או שם" style={{flex:"1 1 200px",border:"1.5px solid #E2E8F0",borderRadius:10,padding:"7px 12px",fontSize:13,fontFamily:"inherit",outline:"none"}}/>
+                <input value={q} onChange={e=>setQ(e.target.value)} placeholder="חיפוש אירוע, אולם או שם" style={{flex:"1 1 200px",border:"1.5px solid #E2E8F0",borderRadius:10,padding:"7px 12px",fontSize:13,fontFamily:"inherit",outline:"none"}}/>
               </div>
               <div style={{overflowX:"auto"}}>
                 <table style={{width:"100%",borderCollapse:"collapse",fontSize:13,minWidth:820,fontVariantNumeric:"tabular-nums"}}>
@@ -10940,9 +10955,9 @@ export function CreateEventScreen({ user, onSelect, onLogout, onBackToLanding, o
                   <span style={{color:"#7A3FBF",fontWeight:800}}>{daysLeft===null?"":daysLeft>0?`עוד ${daysLeft} ימים`:daysLeft===0?"היום!":"האירוע עבר"}</span>
                   <span style={{display:"flex",alignItems:"center",gap:6}}>
                     <button type="button" className="sx-btn" onClick={e=>{e.stopPropagation();editEvent(ev);}} aria-label={`עריכת פרטי ${ev.name}`}
-                      style={{background:"#F6F0FF",color:"#4A2C8F",border:"none",borderRadius:100,padding:"7px 12px",fontSize:13,fontWeight:700,cursor:"pointer"}}>✏️ עריכה</button>
+                      style={{background:"#F6F0FF",color:"#4A2C8F",border:"none",borderRadius:100,padding:"7px 12px",fontSize:13,fontWeight:700,cursor:"pointer"}}><InIc id="edit"/>עריכה</button>
                     {!ev._shared&&ev.user_id===user.id&&<button type="button" className="sx-btn" onClick={e=>{e.stopPropagation();setDelErr("");setDelEv(ev);}} aria-label={`מחיקת ${ev.name}`}
-                      style={{background:"#FFEFF2",color:"#B42318",border:"none",borderRadius:100,padding:"7px 12px",fontSize:13,fontWeight:700,cursor:"pointer"}}>🗑️ מחיקה</button>}
+                      style={{background:"#FFEFF2",color:"#B42318",border:"none",borderRadius:100,padding:"7px 12px",fontSize:13,fontWeight:700,cursor:"pointer"}}><InIc id="trash"/>מחיקה</button>}
                     <span style={{color:"#2B1D3F",fontWeight:800,marginRight:4}}>לאירוע ←</span>
                   </span>
                 </div>
@@ -10960,7 +10975,7 @@ export function CreateEventScreen({ user, onSelect, onLogout, onBackToLanding, o
         {delEv&&(
           <div style={{position:"fixed",inset:0,zIndex:260,background:"rgba(43,29,63,.45)",backdropFilter:"blur(6px)",display:"flex",alignItems:"center",justifyContent:"center",padding:16}} onClick={e=>{if(e.target===e.currentTarget&&!delBusy)setDelEv(null);}}>
             <div role="alertdialog" aria-modal="true" aria-labelledby="del-h" aria-describedby="del-d" className="evs-form" style={{background:"#fff",borderRadius:30,padding:"26px 24px",width:"100%",maxWidth:440,direction:"rtl",boxShadow:"0 30px 70px -20px rgba(43,29,63,.5)"}}>
-              <div aria-hidden="true" style={{width:58,height:58,borderRadius:"50%",background:"#FFEFF2",display:"flex",alignItems:"center",justifyContent:"center",fontSize:28,margin:"0 auto 12px"}}>🗑️</div>
+              <div aria-hidden="true" style={{width:58,height:58,borderRadius:"50%",background:"#FFEFF2",display:"flex",alignItems:"center",justifyContent:"center",fontSize:28,margin:"0 auto 12px"}}><AppIc id="trash" size={16}/></div>
               <h2 id="del-h" style={{fontSize:21,fontWeight:700,color:"#2B1D3F",textAlign:"center",margin:"0 0 8px"}}>למחוק את "{delEv.name}"?</h2>
               <div id="del-d" style={{fontSize:14,color:"#3E3555",lineHeight:1.7,background:"#FFF6F7",borderRadius:18,padding:"12px 16px",marginBottom:16}}>
                 המחיקה סופית ואי אפשר לשחזר אותה. יימחקו גם:
@@ -10968,7 +10983,7 @@ export function CreateEventScreen({ user, onSelect, onLogout, onBackToLanding, o
                 <br/>• השולחנות וסידור ההושבה
                 <br/>• יתרת SMS ווואטסאפ שנקנתה לאירוע הזה
               </div>
-              {delErr&&<div role="alert" style={{fontSize:13,color:"#B42318",fontWeight:700,marginBottom:10,textAlign:"center"}}>⚠️ {delErr}</div>}
+              {delErr&&<div role="alert" style={{fontSize:13,color:"#B42318",fontWeight:700,marginBottom:10,textAlign:"center"}}><InIc id="warn"/>{delErr}</div>}
               <div style={{display:"flex",gap:10}}>
                 <button type="button" onClick={()=>setDelEv(null)} disabled={delBusy} autoFocus
                   style={{flex:1,background:"#fff",color:"#4A2C8F",border:"none",boxShadow:"inset 0 0 0 1.5px #E6DDF5",borderRadius:100,padding:"13px",fontSize:15,fontWeight:700,cursor:"pointer"}}>ביטול</button>
@@ -11000,7 +11015,7 @@ export function AdminLogin({ onSuccess, onClose }) {
     const{data,error}=await sb.auth.signInWithPassword({email:email.trim(),password:pass});
     setLoad(false);
     if(error){setErr(authErrorText(error));return;}
-    if(!isAdminUser(data.user)){await sb.auth.signOut();setErr("⛔ לחשבון הזה אין הרשאת אדמין");return;}
+    if(!isAdminUser(data.user)){await sb.auth.signOut();setErr("לחשבון הזה אין הרשאת אדמין");return;}
     onSuccess(data.user);
   };
 
@@ -11078,7 +11093,7 @@ export function AdminSecure({ user, onLogout }) {
         </>}
         {st==="enroll"&&<>
           <div style={{...muted,marginBottom:16}}>פעם אחת בלבד: מחברים אפליקציית אימות (Google Authenticator או Microsoft Authenticator). מעכשיו הכניסה לאדמין תדרוש גם קוד מהאפליקציה.</div>
-          {factor?.uri&&<a href={factor.uri} style={{display:"block",background:"#238636",color:"#fff",borderRadius:12,padding:"12px",fontSize:15,fontWeight:800,textDecoration:"none",marginBottom:10}}>📲 פתיחה באפליקציית האימות (בטלפון)</a>}
+          {factor?.uri&&<a href={factor.uri} style={{display:"block",background:"#238636",color:"#fff",borderRadius:12,padding:"12px",fontSize:15,fontWeight:800,textDecoration:"none",marginBottom:10}}>פתיחה באפליקציית האימות (בטלפון)</a>}
           {factor?.qr&&<div style={{background:"#fff",borderRadius:14,padding:12,width:196,margin:"6px auto 8px"}}><img src={factor.qr} alt="קוד QR לחיבור אפליקציית האימות" width="172" height="172" style={{display:"block",width:172,height:172}}/></div>}
           <div style={{...muted,fontSize:12}}>במחשב: סורקים את הקוד באפליקציה. בטלפון: לוחצים על הכפתור הירוק.</div>
           <button type="button" onClick={()=>setShowKey(v=>!v)} style={link}>{showKey?"הסתרת המפתח":"אין סריקה? הקלדת מפתח ידנית"}</button>
@@ -11145,16 +11160,16 @@ export function AdminCustomerCard({ user, stats, balances, pkgs, onOpenEvent, on
         </div>
         <div style={{padding:20,display:"flex",flexDirection:"column",gap:16}}>
           <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
-            {phones.map(p=><a key={p} href={`https://wa.me/972${normPhone(p).slice(1)}`} target="_blank" rel="noopener noreferrer" style={{background:"#25D366",color:"#fff",borderRadius:10,padding:"7px 12px",fontSize:13,fontWeight:800,textDecoration:"none",direction:"ltr"}}>💬 {p}</a>)}
-            {user.email&&<a href={`mailto:${user.email}`} style={{background:C.blueXL,color:C.blue,borderRadius:10,padding:"7px 12px",fontSize:13,fontWeight:800,textDecoration:"none"}}>📧 מייל</a>}
+            {phones.map(p=><a key={p} href={`https://wa.me/972${normPhone(p).slice(1)}`} target="_blank" rel="noopener noreferrer" style={{background:"#25D366",color:"#fff",borderRadius:10,padding:"7px 12px",fontSize:13,fontWeight:800,textDecoration:"none",direction:"ltr"}}><InIc id="whatsapp"/>{p}</a>)}
+            {user.email&&<a href={`mailto:${user.email}`} style={{background:C.blueXL,color:C.blue,borderRadius:10,padding:"7px 12px",fontSize:13,fontWeight:800,textDecoration:"none"}}><InIc id="invite"/>מייל</a>}
             {!phones.length&&<span style={{fontSize:12,color:C.muted,alignSelf:"center"}}>לא הוזן נייד בפרטי האירוע</span>}
           </div>
           <div>
-            <div style={{fontSize:13,fontWeight:900,marginBottom:6}}>📦 חבילות</div>
+            <div style={{fontSize:13,fontWeight:900,marginBottom:6}}><InIc id="packages"/>חבילות</div>
             <div style={{display:"flex",gap:6,flexWrap:"wrap"}}>{pkgs.length?pkgs.map(p=><span key={p} style={{background:C.blueXL,borderRadius:100,padding:"3px 10px",fontSize:12,fontWeight:800}}>{pkgName(p)}</span>):<span style={{fontSize:12,color:C.muted}}>חינם (בלי חבילה)</span>}</div>
           </div>
           <div>
-            <div style={{fontSize:13,fontWeight:900,marginBottom:6}}>📅 אירועים ({user.events.length})</div>
+            <div style={{fontSize:13,fontWeight:900,marginBottom:6}}><InIc id="cal"/>אירועים ({user.events.length})</div>
             {user.events.map(ev=>{const s=stats[ev.id]||{},pct=s.people?Math.round(s.confirmed/s.people*100):0;return(
               <div key={ev.id} style={{border:`1px solid ${C.border}`,borderRadius:14,padding:"10px 12px",marginBottom:8}}>
                 <div style={{display:"flex",alignItems:"center",gap:8,flexWrap:"wrap"}}>
@@ -11162,7 +11177,7 @@ export function AdminCustomerCard({ user, stats, balances, pkgs, onOpenEvent, on
                     <div style={{fontWeight:900,fontSize:14}}>{ev.name}</div>
                     <div style={{fontSize:12,color:C.muted}}>{ev.date?fmt(ev.date):"ללא תאריך"}{ev.venue?` · ${ev.venue}`:""}</div>
                   </div>
-                  <button onClick={()=>onOpenEvent(ev)} className="sx-btn" style={{background:GRAD,color:"#fff",border:"none",borderRadius:10,padding:"6px 12px",fontSize:12,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>📅 פתח אירוע</button>
+                  <button onClick={()=>onOpenEvent(ev)} className="sx-btn" style={{background:GRAD,color:"#fff",border:"none",borderRadius:10,padding:"6px 12px",fontSize:12,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}><InIc id="cal"/>פתח אירוע</button>
                 </div>
                 <div style={{display:"flex",gap:6,flexWrap:"wrap",marginTop:8,fontSize:12}}>
                   {[[`${s.people||0} מוזמנים`],[`${s.confirmed||0} אישרו (${pct}%)`],[`${s.pending||0} ממתינים`],[`${s.seated||0}/${s.rows||0} הושבו`],[`SMS: ${balances[ev.id]?.balance??0}`]].map(([t])=>(
@@ -11175,12 +11190,12 @@ export function AdminCustomerCard({ user, stats, balances, pkgs, onOpenEvent, on
           </div>
           <div>
             <div style={{display:"flex",alignItems:"center",marginBottom:6}}>
-              <div style={{flex:1,fontSize:13,fontWeight:900}}>📝 הערות פנימיות <span style={{fontWeight:500,color:C.muted}}>(רק אתה רואה)</span></div>
+              <div style={{flex:1,fontSize:13,fontWeight:900}}>הערות פנימיות <span style={{fontWeight:500,color:C.muted}}>(רק אתה רואה)</span></div>
               {saved==="saved"&&<span style={{fontSize:12,color:C.success,fontWeight:800}}>✓ נשמר</span>}
             </div>
             {note===null?<Spinner size={18}/>:<textarea value={note} onChange={e=>setNote(e.target.value)} onBlur={saveNote} placeholder={"לדוגמה: שילם בביט 15.10 · מעדיף שיחה בערב"}
               style={{width:"100%",minHeight:90,border:`1.5px solid ${C.border}`,borderRadius:12,padding:"10px 12px",fontSize:14,fontFamily:"inherit",outline:"none",resize:"vertical",boxSizing:"border-box"}}/>}
-            {err&&<div role="alert" style={{fontSize:12,color:C.danger,marginTop:4}}>❌ {err}</div>}
+            {err&&<div role="alert" style={{fontSize:12,color:C.danger,marginTop:4}}><InIc id="no"/>{err}</div>}
           </div>
         </div>
       </div>
@@ -11209,19 +11224,19 @@ export function AdminVendorData({ card }) {
           <button key={k} onClick={()=>setShow(k)} style={{...b,background:show===k?"#2B1D3F":"#F4EEFC",color:show===k?"#fff":"#2B1D3F"}}>{l}</button>
         ))}
       </div>
-      {err&&<div style={{color:"#C53030",fontSize:13,marginBottom:8}}>⚠️ {err}</div>}
+      {err&&<div style={{color:"#C53030",fontSize:13,marginBottom:8}}><InIc id="warn"/>{err}</div>}
       {!list.length&&<div style={{color:"#6E6585",fontSize:14}}>אין פריטים כאן.</div>}
       {list.map(x=>(
         <div key={x._t+x.id} style={{borderTop:"1px solid #F0EAF7",padding:"10px 0"}}>
           <div style={{fontSize:14,fontWeight:800}}>
-            {x._t==="plate_prices"?<>🍽️ {x.venue_name} · ₪{x.price} למנה · {x.guests} אורחים · {x.event_date}</>:<>⭐ {VENDOR_CAT[x.category]?.label}: {x.vendor_name} · {x.rating}/5</>}
+            {x._t==="plate_prices"?<>{x.venue_name} · ₪{x.price} למנה · {x.guests} אורחים · {x.event_date}</>:<><InIc id="star"/>{VENDOR_CAT[x.category]?.label}: {x.vendor_name} · {x.rating}/5</>}
           </div>
           {x.body&&<div style={{fontSize:13,color:"#555",marginTop:3}}>{x.body}</div>}
           {x.flag_reason&&<div style={{fontSize:12,color:"#8A5A00",marginTop:3}}>סיבה: {x.flag_reason}</div>}
           <div style={{display:"flex",gap:6,marginTop:6,flexWrap:"wrap"}}>
             {x.flagged&&<button onClick={()=>upd(x,{flagged:false,flag_reason:null})} style={{...b,background:"#E9FBF4",color:"#1F8F6C"}}>✓ תקין</button>}
-            <button onClick={()=>upd(x,{hidden:!x.hidden})} style={{...b,background:"#FFF6E2",color:"#8A5A00"}}>{x.hidden?"👁 החזר":"🙈 הסתר"}</button>
-            <button onClick={()=>del(x)} style={{...b,background:"#FFF0F0",color:"#C53030"}}>🗑 מחק</button>
+            <button onClick={()=>upd(x,{hidden:!x.hidden})} style={{...b,background:"#FFF6E2",color:"#8A5A00"}}>{x.hidden?"החזר":"הסתר"}</button>
+            <button onClick={()=>del(x)} style={{...b,background:"#FFF0F0",color:"#C53030"}}><InIc id="trash"/>מחק</button>
           </div>
         </div>
       ))}
@@ -11249,7 +11264,7 @@ export function AdminBackups({ card, events }) {
   return(
     <div style={{display:"flex",flexDirection:"column",gap:12}}>
       <div style={{...card,padding:16}}>
-        <div style={{fontWeight:900,fontSize:15,marginBottom:4}}>💾 גיבוי יומי אוטומטי</div>
+        <div style={{fontWeight:900,fontSize:15,marginBottom:4}}><InIc id="save"/>גיבוי יומי אוטומטי</div>
         <div style={{fontSize:12,color:C.muted}}>כל לילה בשעה 03:00–04:00 נשמר עותק של כל האירועים, האורחים והשולחנות. נשמרים 14 ימים אחורה.</div>
       </div>
       <div style={{...card,padding:16}}>
@@ -11272,7 +11287,7 @@ export function AdminBackups({ card, events }) {
             </div>
           :<div style={{marginTop:12,fontSize:13,color:C.muted}}>האירוע לא היה קיים בגיבוי הזה.</div>)}
         {msg&&<div style={{marginTop:10,color:"#1F8F6C",fontWeight:800,fontSize:14}}>{msg}</div>}
-        {err&&<div style={{marginTop:10,color:"#C53030",fontSize:13}}>⚠️ {err}</div>}
+        {err&&<div style={{marginTop:10,color:"#C53030",fontSize:13}}><InIc id="warn"/>{err}</div>}
       </div>
       <div style={{...card,padding:"8px 16px"}}>
         {!list.length&&<div style={{padding:30,textAlign:"center",color:C.muted}}>עוד אין גיבויים. הראשון ייווצר הלילה.</div>}
@@ -11318,7 +11333,7 @@ export function AdminSuppliers({ card }) {
           <button key={k} onClick={()=>setShow(k)} style={{...b,background:show===k?"#2B1D3F":"#F4EEFC",color:show===k?"#fff":"#2B1D3F"}}>{l}</button>
         ))}
       </div>
-      {err&&<div style={{color:"#C53030",fontSize:13,marginBottom:8}}>⚠️ {err}</div>}
+      {err&&<div style={{color:"#C53030",fontSize:13,marginBottom:8}}><InIc id="warn"/>{err}</div>}
       {!list.length&&<div style={{color:"#6E6585",fontSize:14}}>אין ספקים כאן.</div>}
       {list.map(v=>{const p=priv[v.user_id],cat=SUPPLIER_CAT[v.category]||SUPPLIER_CAT.other;return(
         <div key={v.user_id} style={{display:"flex",gap:12,alignItems:"flex-start",borderTop:"1px solid #F0EAF7",padding:"12px 0",flexWrap:"wrap"}}>
@@ -11327,18 +11342,18 @@ export function AdminSuppliers({ card }) {
             <div style={{fontSize:15,fontWeight:900}}>{v.admin_seen===false&&<span style={{background:"#F0609E",color:"#fff",borderRadius:100,padding:"1px 8px",fontSize:12,fontWeight:900,marginLeft:6}}>חדש</span>}{v.business_name} <span style={{fontSize:12,color:"#6E6585",fontWeight:600}}>· {cat.label}{v.region?` · ${SUPPLIER_REGION[v.region]}`:""}</span></div>
             <div style={{fontSize:12,color:"#555",marginTop:2,direction:"ltr",textAlign:"right"}}>{v.phone}{v.email?` · ${v.email}`:""}</div>
             <div style={{fontSize:12,color:p?(validIsraeliId(p.business_id)?"#1F8F6C":"#C53030"):"#C53030",marginTop:2,fontWeight:700}}>
-              🧾 {p?`${BUSINESS_TYPES.find(([k])=>k===p.business_type)?.[1]||""} ${p.business_id} ${validIsraeliId(p.business_id)?"(ספרת ביקורת תקינה)":"(ספרת ביקורת לא תקינה!)"}`:"חסרים פרטים עסקיים"}
+              {p?`${BUSINESS_TYPES.find(([k])=>k===p.business_type)?.[1]||""} ${p.business_id} ${validIsraeliId(p.business_id)?"(ספרת ביקורת תקינה)":"(ספרת ביקורת לא תקינה!)"}`:"חסרים פרטים עסקיים"}
             </div>
             <div style={{fontSize:12,color:"#6E6585",marginTop:2}}>נרשם {new Date(v.created_at).toLocaleDateString("he-IL")} · {(v.photos||[]).length} תמונות{leadN[v.user_id]?` · 📩 ${leadN[v.user_id].n} פניות${leadN[v.user_id].won?` (${leadN[v.user_id].won} עסקאות)`:""}`:""}{v.reject_reason?` · סיבת דחייה: ${v.reject_reason}`:""}{isFeatured(v)&&v.featured_until?` · מוביל עד ${new Date(v.featured_until).toLocaleDateString("he-IL")}`:""}</div>
           </div>
           <div style={{display:"flex",gap:6,flexWrap:"wrap"}}>
-            <button onClick={()=>setOpen(v)} style={{...b,background:"#F4EEFC",color:"#2B1D3F"}}>👁 צפייה</button>
+            <button onClick={()=>setOpen(v)} style={{...b,background:"#F4EEFC",color:"#2B1D3F"}}><InIc id="eye"/>צפייה</button>
             {v.admin_seen===false&&v.status==="approved"&&<button onClick={()=>upd(v,{admin_seen:true,verified:v.verified||(!!p&&validIsraeliId(p.business_id))})} style={{...b,background:"#E9FBF4",color:"#1F8F6C"}}>✓ ראיתי, תקין</button>}
             {v.status!=="approved"&&<button onClick={()=>upd(v,{status:"approved",admin_seen:true,reject_reason:null,verified:!!p&&validIsraeliId(p.business_id)})} style={{...b,background:"#E9FBF4",color:"#1F8F6C"}}>✓ אישור</button>}
             {v.status!=="rejected"&&<button onClick={()=>reject(v)} style={{...b,background:"#FFF6E2",color:"#8A5A00"}}>✗ דחייה</button>}
             {v.status==="approved"&&<button onClick={()=>upd(v,{verified:!v.verified})} style={{...b,background:"#F0F9FF",color:"#0E7490"}}>{v.verified?"הסר \"עסק רשום\"":"✓ עסק רשום"}</button>}
-            {v.status==="approved"&&<button onClick={()=>feature(v)} style={{...b,background:isFeatured(v)?"#FFF0F6":"#FFF6E2",color:isFeatured(v)?"#B13B72":"#8A5A00"}}>{isFeatured(v)?"⭐ הסר מוביל":"⭐ מוביל"}</button>}
-            <button onClick={()=>del(v)} style={{...b,background:"#FFF0F0",color:"#C53030"}}>🗑</button>
+            {v.status==="approved"&&<button onClick={()=>feature(v)} style={{...b,background:isFeatured(v)?"#FFF0F6":"#FFF6E2",color:isFeatured(v)?"#B13B72":"#8A5A00"}}>{isFeatured(v)?"הסר מוביל":"מוביל"}</button>}
+            <button onClick={()=>del(v)} style={{...b,background:"#FFF0F0",color:"#C53030"}}><AppIc id="trash" size={16}/></button>
           </div>
         </div>
       );})}
@@ -11365,13 +11380,13 @@ export function AdminReferrals({ card, refs, users, packages, onCustomer }) {
   return(
     <div style={{display:"flex",flexDirection:"column",gap:12}}>
       <div style={{...card,padding:16}}>
-        <div style={{fontWeight:900,fontSize:15,marginBottom:4}}>🔗 קישור לשותף חדש</div>
+        <div style={{fontWeight:900,fontSize:15,marginBottom:4}}><InIc id="link"/>קישור לשותף חדש</div>
         <div style={{fontSize:12,color:C.muted,marginBottom:10}}>כתבו שם באנגלית (למשל olamei-hagan), ותנו לאולם או למפיק את הקישור. כל מי שנרשם דרכו יופיע כאן.</div>
         <div style={{display:"flex",gap:8,flexWrap:"wrap",alignItems:"center"}}>
           <input value={name} onChange={e=>setName(e.target.value)} placeholder="שם השותף באנגלית" dir="ltr"
             style={{flex:"1 1 200px",border:`1.5px solid ${C.border}`,borderRadius:10,padding:"9px 12px",fontSize:14,fontFamily:"inherit",outline:"none"}}/>
           {link&&<span style={{fontSize:13,fontWeight:700,direction:"ltr",color:C.text}}>{link}</span>}
-          {link&&<button onClick={()=>copy(link)} className="sx-btn" style={{background:GRAD,color:"#fff",border:"none",borderRadius:10,padding:"8px 14px",fontSize:13,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>{copied===link?"✓ הועתק":"📋 העתקה"}</button>}
+          {link&&<button onClick={()=>copy(link)} className="sx-btn" style={{background:GRAD,color:"#fff",border:"none",borderRadius:10,padding:"8px 14px",fontSize:13,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>{copied===link?"✓ הועתק":"העתקה"}</button>}
         </div>
       </div>
       {!rows.length&&<div style={{...card,padding:40,textAlign:"center",color:C.muted}}><div style={{fontSize:40}}>🎯</div><div style={{fontWeight:800,marginTop:6}}>עוד אין נרשמים דרך קישורי הפניה</div></div>}
@@ -11391,7 +11406,7 @@ export function AdminReferrals({ card, refs, users, packages, onCustomer }) {
               <span style={{flex:1,direction:"ltr",textAlign:"right"}}>{u.email||u.user_id.slice(0,8)}</span>
               <span style={{color:C.muted}}>{u.events?.length||0} אירועים</span>
               {paid(u)&&<span style={{color:C.success,fontWeight:800}}>💳</span>}
-              <button onClick={()=>onCustomer(u.user_id)} style={{background:"none",border:"none",color:C.blue,fontWeight:800,fontSize:12,cursor:"pointer",fontFamily:"inherit"}}>👤 כרטיס לקוח</button>
+              <button onClick={()=>onCustomer(u.user_id)} style={{background:"none",border:"none",color:C.blue,fontWeight:800,fontSize:12,cursor:"pointer",fontFamily:"inherit"}}><InIc id="user"/>כרטיס לקוח</button>
             </div>
           ))}
         </div>
@@ -11424,18 +11439,18 @@ export function AdminVenues({ card }) {
   return(
     <div style={{display:"flex",flexDirection:"column",gap:12}}>
       <div style={{...card,padding:16}}>
-        <div style={{fontWeight:900,fontSize:15,marginBottom:4}}>🏛️ הוספת אולם לרשימה</div>
+        <div style={{fontWeight:900,fontSize:15,marginBottom:4}}>הוספת אולם לרשימה</div>
         <div style={{fontSize:12,color:C.muted,marginBottom:10}}>האולמות ברשימה מוצעים ללקוחות כשהם מקלידים את שם המקום, והכתובת מתמלאת לבד. לקוח תמיד יכול גם להקליד מקום שלא ברשימה.</div>
         <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
           <input value={name} onChange={e=>setName(e.target.value)} placeholder="שם המקום" aria-label="שם המקום" style={{...inp,flex:"1 1 180px"}}/>
           <input value={address} onChange={e=>setAddress(e.target.value)} placeholder="כתובת מלאה (לניווט)" aria-label="כתובת" style={{...inp,flex:"2 1 240px"}}/>
           <button onClick={()=>add(name,address)} disabled={!name.trim()||busy} className="sx-btn" style={{background:name.trim()?GRAD:"#E2E8F0",color:name.trim()?"#fff":"#999",border:"none",borderRadius:10,padding:"9px 18px",fontSize:14,fontWeight:900,cursor:name.trim()?"pointer":"default",fontFamily:"inherit"}}>הוסף</button>
         </div>
-        {err&&<div role="alert" style={{color:C.danger,fontSize:13,fontWeight:700,marginTop:8}}>❌ {err}</div>}
+        {err&&<div role="alert" style={{color:C.danger,fontSize:13,fontWeight:700,marginTop:8}}><InIc id="no"/>{err}</div>}
       </div>
 
       {cands.length>0&&<div style={{...card,padding:16}}>
-        <div style={{fontWeight:900,fontSize:15,marginBottom:4}}>💡 מקומות מהאירועים של הלקוחות ({cands.length})</div>
+        <div style={{fontWeight:900,fontSize:15,marginBottom:4}}>מקומות מהאירועים של הלקוחות ({cands.length})</div>
         <div style={{fontSize:12,color:C.muted,marginBottom:10}}>עוד לא ברשימה. מקום שלקוח אחד בלבד הקליד מוצג רק לו, כדי לא לחשוף כתובת פרטית. הוסיפו את מה שהוא אולם אמיתי.</div>
         {cands.map(c=>(
           <div key={c.name} style={{display:"flex",alignItems:"center",gap:10,padding:"8px 0",borderTop:`1px solid ${C.border}`,flexWrap:"wrap"}}>
@@ -11443,22 +11458,22 @@ export function AdminVenues({ card }) {
               <div style={{fontWeight:800,fontSize:14}}>{c.name}</div>
               <div style={{fontSize:12,color:C.muted}}>{c.address||"בלי כתובת"} · {c.users} לקוחות</div>
             </div>
-            <button onClick={()=>add(c.name,c.address)} className="sx-btn" style={{background:"#fff",border:`1.5px solid ${C.blueL}`,color:C.blue,borderRadius:10,padding:"6px 12px",fontSize:12,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>➕ הוסף לרשימה</button>
+            <button onClick={()=>add(c.name,c.address)} className="sx-btn" style={{background:"#fff",border:`1.5px solid ${C.blueL}`,color:C.blue,borderRadius:10,padding:"6px 12px",fontSize:12,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}><InIc id="add"/>הוסף לרשימה</button>
           </div>
         ))}
       </div>}
 
       <div style={{...card,padding:16}}>
         <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:10,flexWrap:"wrap"}}>
-          <div style={{flex:1,fontWeight:900,fontSize:15}}>📋 הרשימה ({(list||[]).length})</div>
-          <input value={q} onChange={e=>setQ(e.target.value)} placeholder="🔍 חיפוש" style={{...inp,width:180}}/>
+          <div style={{flex:1,fontWeight:900,fontSize:15}}><InIc id="settings"/>הרשימה ({(list||[]).length})</div>
+          <input value={q} onChange={e=>setQ(e.target.value)} placeholder="חיפוש" style={{...inp,width:180}}/>
         </div>
         {list===null?<Spinner size={20}/>:!shown.length?<div style={{color:C.muted,fontSize:13,padding:10,textAlign:"center"}}>{list.length?"לא נמצא":"הרשימה ריקה. הוסיפו את האולמות שאתם עובדים איתם."}</div>
           :shown.map(v=>(
           <div key={v.id} style={{display:"flex",gap:8,padding:"7px 0",borderTop:`1px solid ${C.border}`,flexWrap:"wrap",alignItems:"center"}}>
             <input key={"n"+v.id+v.name} defaultValue={v.name} aria-label="שם" onBlur={e=>{const n=e.target.value.trim();if(n&&n!==v.name)update(v,{name:n});}} style={{...inp,flex:"1 1 160px",fontWeight:800}}/>
             <input key={"a"+v.id+(v.address||"")} defaultValue={v.address||""} placeholder="כתובת" aria-label="כתובת" onBlur={e=>{const a=e.target.value.trim()||null;if(a!==(v.address||null))update(v,{address:a});}} style={{...inp,flex:"2 1 220px"}}/>
-            <button onClick={()=>remove(v)} aria-label={`הסרת ${v.name}`} style={{background:"none",border:"none",color:"#A0AEC0",fontSize:15,cursor:"pointer"}}>🗑️</button>
+            <button onClick={()=>remove(v)} aria-label={`הסרת ${v.name}`} style={{background:"none",border:"none",color:"#A0AEC0",fontSize:15,cursor:"pointer"}}><AppIc id="trash" size={16}/></button>
           </div>
         ))}
       </div>
@@ -11474,11 +11489,11 @@ export function CredentialsBox({ email, password, onClose }) {
   const [copied,setCopied]=useState(false);
   return(
     <div style={{background:"#F0FFF4",border:"1.5px solid #9AE6B4",borderRadius:14,padding:14,marginTop:12}}>
-      <div style={{fontWeight:900,color:"#276749",marginBottom:8}}>✅ מוכן. פרטי ההתחברות (מוצגים רק עכשיו):</div>
+      <div style={{fontWeight:900,color:"#276749",marginBottom:8}}><InIc id="ok"/>מוכן. פרטי ההתחברות (מוצגים רק עכשיו):</div>
       <div style={{direction:"ltr",textAlign:"left",fontFamily:"monospace",fontSize:14,background:"#fff",borderRadius:10,padding:"8px 12px",marginBottom:10}}>{email}<br/>{password}</div>
       <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
-        <button onClick={()=>{navigator.clipboard?.writeText(text).then(()=>{setCopied(true);setTimeout(()=>setCopied(false),2000);});}} className="sx-btn" style={{background:"#fff",border:"1.5px solid #9AE6B4",color:"#276749",borderRadius:10,padding:"8px 14px",fontSize:13,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>{copied?"✓ הועתק":"📋 העתק הודעה"}</button>
-        <a href={waShareUrl(text)} target="_blank" rel="noopener noreferrer" style={{background:"#25D366",color:"#fff",borderRadius:10,padding:"8px 14px",fontSize:13,fontWeight:800,textDecoration:"none"}}>💬 שלח בוואטסאפ</a>
+        <button onClick={()=>{navigator.clipboard?.writeText(text).then(()=>{setCopied(true);setTimeout(()=>setCopied(false),2000);});}} className="sx-btn" style={{background:"#fff",border:"1.5px solid #9AE6B4",color:"#276749",borderRadius:10,padding:"8px 14px",fontSize:13,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>{copied?"✓ הועתק":"העתק הודעה"}</button>
+        <a href={waShareUrl(text)} target="_blank" rel="noopener noreferrer" style={{background:"#25D366",color:"#fff",borderRadius:10,padding:"8px 14px",fontSize:13,fontWeight:800,textDecoration:"none"}}><InIc id="whatsapp"/>שלח בוואטסאפ</a>
         {onClose&&<button onClick={onClose} style={{background:"none",border:"none",color:C.muted,fontSize:13,cursor:"pointer",fontFamily:"inherit"}}>סגור</button>}
       </div>
     </div>
@@ -11500,13 +11515,13 @@ export function AdminCreateUser({ card, onDone }) {
     setDone({email:data.email,password});setEmail("");setPassword(randomPassword());setPkgs([]);onDone?.();
   };
   if(!open)return(
-    <button onClick={()=>setOpen(true)} className="sx-btn" style={{...card,padding:14,fontSize:15,fontWeight:900,color:C.blue,cursor:"pointer",fontFamily:"inherit",textAlign:"center"}}>➕ פתיחת משתמש חדש</button>
+    <button onClick={()=>setOpen(true)} className="sx-btn" style={{...card,padding:14,fontSize:15,fontWeight:900,color:C.blue,cursor:"pointer",fontFamily:"inherit",textAlign:"center"}}><InIc id="add"/>פתיחת משתמש חדש</button>
   );
   const inp={border:`1.5px solid ${C.border}`,borderRadius:10,padding:"10px 12px",fontSize:14,fontFamily:"inherit",outline:"none",direction:"ltr",minWidth:0};
   return(
     <div style={{...card,padding:16}}>
       <div style={{display:"flex",alignItems:"center",marginBottom:10}}>
-        <div style={{flex:1,fontWeight:900,fontSize:15}}>➕ פתיחת משתמש חדש</div>
+        <div style={{flex:1,fontWeight:900,fontSize:15}}><InIc id="add"/>פתיחת משתמש חדש</div>
         <button onClick={()=>{setOpen(false);setDone(null);setErr("");}} aria-label="סגירה" style={{background:"none",border:"none",fontSize:16,cursor:"pointer",color:C.muted}}>✕</button>
       </div>
       <div style={{fontSize:12,color:C.muted,marginBottom:10}}>הלקוח יוכל להיכנס מיד עם המייל והסיסמה, בלי מייל אישור. אם הוא יתחבר עם גוגל באותו מייל, זה אותו חשבון.</div>
@@ -11522,7 +11537,7 @@ export function AdminCreateUser({ card, onDone }) {
             style={{background:on?p.color+"18":"#fff",border:`1.5px solid ${on?p.color:C.border}`,color:on?p.color:C.muted,borderRadius:100,padding:"5px 12px",fontSize:12,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>{on?"✓":"+"} {p.icon} {p.name}</button>
         );})}
       </div>
-      {err&&<div role="alert" style={{background:"#FFF2F4",color:C.danger,borderRadius:10,padding:"8px 12px",fontSize:13,fontWeight:700,marginBottom:10}}>❌ {err}</div>}
+      {err&&<div role="alert" style={{background:"#FFF2F4",color:C.danger,borderRadius:10,padding:"8px 12px",fontSize:13,fontWeight:700,marginBottom:10}}><InIc id="no"/>{err}</div>}
       <button onClick={create} disabled={!valid||busy} className="sx-btn sx-btn-primary"
         style={{background:valid?GRAD:"#E2E8F0",color:valid?"#fff":"#999",border:"none",borderRadius:12,padding:"11px 20px",fontSize:14,fontWeight:900,cursor:valid?"pointer":"default",fontFamily:"inherit"}}>{busy?"פותח...":"פתח משתמש"}</button>
       {done&&<CredentialsBox email={done.email} password={done.password} onClose={()=>setDone(null)}/>}
@@ -11543,14 +11558,14 @@ export function AdminPasswordModal({ user, onClose }) {
   return(
     <div style={{position:"fixed",inset:0,zIndex:400,background:"rgba(43,29,63,.5)",display:"flex",alignItems:"center",justifyContent:"center",padding:16}} onClick={onClose}>
       <div onClick={e=>e.stopPropagation()} dir="rtl" style={{background:"#fff",borderRadius:18,padding:20,width:"100%",maxWidth:440}}>
-        <div style={{fontWeight:900,fontSize:16,marginBottom:4}}>🔑 סיסמה חדשה</div>
+        <div style={{fontWeight:900,fontSize:16,marginBottom:4}}>סיסמה חדשה</div>
         <div style={{fontSize:13,color:C.muted,marginBottom:12,direction:"ltr",textAlign:"right"}}>{user.email}</div>
         {!done?<>
           <div style={{display:"flex",gap:8,marginBottom:10}}>
             <input value={password} onChange={e=>setPassword(e.target.value)} aria-label="סיסמה חדשה" style={{flex:1,minWidth:0,border:`1.5px solid ${C.border}`,borderRadius:10,padding:"10px 12px",fontSize:14,fontFamily:"monospace",direction:"ltr",outline:"none"}}/>
             <button onClick={()=>setPassword(randomPassword())} title="סיסמה אקראית" style={{background:"#fff",border:`1.5px solid ${C.border}`,borderRadius:10,padding:"0 12px",fontSize:16,cursor:"pointer"}}>🎲</button>
           </div>
-          {err&&<div role="alert" style={{color:C.danger,fontSize:13,fontWeight:700,marginBottom:10}}>❌ {err}</div>}
+          {err&&<div role="alert" style={{color:C.danger,fontSize:13,fontWeight:700,marginBottom:10}}><InIc id="no"/>{err}</div>}
           <div style={{display:"flex",gap:8}}>
             <button onClick={save} disabled={busy||password.length<8} style={{flex:1,background:password.length>=8?GRAD:"#E2E8F0",color:"#fff",border:"none",borderRadius:12,padding:11,fontSize:14,fontWeight:900,cursor:"pointer",fontFamily:"inherit"}}>{busy?"שומר...":"החלף סיסמה"}</button>
             <button onClick={onClose} style={{background:"#fff",border:`1.5px solid ${C.border}`,borderRadius:12,padding:"11px 16px",fontSize:14,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>ביטול</button>
@@ -11848,7 +11863,7 @@ export function AdminDashboard({ user, onLogout }) {
               </div>
               :<div style={{fontSize:13,color:"#8A5A00"}}>{provider.configured===false?"⚠️ החיבור ל-019 עוד לא הוגדר (SMS019_USERNAME / SMS019_TOKEN)":`⚠️ ${provider.error||"019 החזיר שגיאה"}${provider.provider_status!=null?` (סטטוס ${provider.provider_status})`:""}`}</div>}
           </div>
-          <button onClick={loadProvider} className="sx-btn" style={{background:"#fff",color:C.blue,border:`1.5px solid ${C.border}`,borderRadius:12,padding:"8px 12px",fontSize:13,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>🔄 בדוק שוב</button>
+          <button onClick={loadProvider} className="sx-btn" style={{background:"#fff",color:C.blue,border:`1.5px solid ${C.border}`,borderRadius:12,padding:"8px 12px",fontSize:13,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>בדוק שוב</button>
         </div>
   );
 
@@ -11863,12 +11878,12 @@ export function AdminDashboard({ user, onLogout }) {
             <div className="adm-sub">{user.email}{updatedAt&&` · עודכן ${updatedAt.toLocaleTimeString("he-IL",{hour:"2-digit",minute:"2-digit"})}`}</div>
           </div>
         </div>
-        <label className="adm-search"><span aria-hidden="true">🔍</span>
+        <label className="adm-search"><span aria-hidden="true"><AppIc id="search" size={16}/></span>
           <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="חיפוש לפי מייל או שם אירוע" aria-label="חיפוש לפי מייל או שם אירוע"/>
         </label>
         <div className="adm-actions">
           <button onClick={()=>{window.location.hash="";}} className="adm-btn">לאתר</button>
-          <button onClick={refreshAll} className="adm-btn">🔄 רענון</button>
+          <button onClick={refreshAll} className="adm-btn">רענון</button>
           <button onClick={onLogout} className="adm-btn danger">יציאה</button>
         </div>
       </header>
@@ -11914,8 +11929,8 @@ export function AdminDashboard({ user, onLogout }) {
 
             <div className="adm-grid2">
               <section className="adm-card" aria-labelledby="adm-h-att">
-                <div className="adm-card-h"><h2 id="adm-h-att">🔔 צריך טיפול</h2>{urgent.length>0&&<button className="adm-link" onClick={()=>setTab("attention")}>הכל ({urgent.length})</button>}</div>
-                {!urgent.length?<div className="adm-empty">✅ אין כרגע שום דבר שדורש טיפול</div>
+                <div className="adm-card-h"><h2 id="adm-h-att"><InIc id="bell"/>צריך טיפול</h2>{urgent.length>0&&<button className="adm-link" onClick={()=>setTab("attention")}>הכל ({urgent.length})</button>}</div>
+                {!urgent.length?<div className="adm-empty"><InIc id="ok"/>אין כרגע שום דבר שדורש טיפול</div>
                   :urgent.slice(0,5).map((a,i)=>(
                   <div key={i} className="adm-li" style={{"--c":lvlColor(a.lvl)}}>
                     <span className="adm-li-ic" aria-hidden="true">{a.icon}</span>
@@ -11926,7 +11941,7 @@ export function AdminDashboard({ user, onLogout }) {
                 ))}
               </section>
               <section className="adm-card" aria-labelledby="adm-h-up">
-                <div className="adm-card-h"><h2 id="adm-h-up">📅 אירועים ב-30 הימים הקרובים</h2><button className="adm-link" onClick={()=>setTab("events")}>כל האירועים</button></div>
+                <div className="adm-card-h"><h2 id="adm-h-up"><InIc id="cal"/>אירועים ב-30 הימים הקרובים</h2><button className="adm-link" onClick={()=>setTab("events")}>כל האירועים</button></div>
                 {!upcoming.length?<div className="adm-empty">אין אירועים בחודש הקרוב</div>
                   :upcoming.slice(0,6).map(ev=>{const st=stats[ev.id]||{},d=daysTo(ev.date),pct=st.people?Math.round((st.confirmed||0)/st.people*100):0;return(
                   <div key={ev.id} className="adm-li">
@@ -11947,7 +11962,7 @@ export function AdminDashboard({ user, onLogout }) {
 
             <div className="adm-grid2">
               <section className="adm-card" aria-labelledby="adm-h-nu">
-                <div className="adm-card-h"><h2 id="adm-h-nu">👋 משתמשים חדשים</h2><button className="adm-link" onClick={()=>setTab("users")}>כל המשתמשים</button></div>
+                <div className="adm-card-h"><h2 id="adm-h-nu">משתמשים חדשים</h2><button className="adm-link" onClick={()=>setTab("users")}>כל המשתמשים</button></div>
                 {!recentUsers.length?<div className="adm-empty">אין עדיין משתמשים</div>
                   :recentUsers.map(u=>(
                   <div key={u.user_id} className="adm-li">
@@ -11958,7 +11973,7 @@ export function AdminDashboard({ user, onLogout }) {
                 ))}
               </section>
               <section className="adm-card" aria-labelledby="adm-h-tx">
-                <div className="adm-card-h"><h2 id="adm-h-tx">🧾 תנועות SMS אחרונות</h2><button className="adm-link" onClick={()=>setTab("log")}>ליומן המלא</button></div>
+                <div className="adm-card-h"><h2 id="adm-h-tx">תנועות SMS אחרונות</h2><button className="adm-link" onClick={()=>setTab("log")}>ליומן המלא</button></div>
                 {!txs.length?<div className="adm-empty">אין עדיין תנועות SMS</div>
                   :txs.slice(0,5).map(t=>(
                   <div key={t.id} className="adm-li">
@@ -11982,8 +11997,8 @@ export function AdminDashboard({ user, onLogout }) {
                 {done?<button onClick={()=>unmarkSeen(a.k)} className="sx-btn" style={{background:"#fff",border:`1.5px solid ${C.border}`,color:C.text,borderRadius:10,padding:"7px 12px",fontSize:12,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>↩ החזרה לרשימה</button>
                 :<>{a.go&&<button onClick={()=>handle(a)} className="sx-btn" style={{background:GRAD,color:"#fff",border:"none",borderRadius:10,padding:"7px 14px",fontSize:13,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>לטיפול ←</button>}
                 <button onClick={()=>markSeen(a.k)} className="sx-btn" title="מסמן כמטופל ומוריד מהרשימה" style={{background:"#EFFAF3",border:"1.5px solid #BDEFDD",color:"#1F7A4D",borderRadius:10,padding:"7px 12px",fontSize:12,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>✓ טופל</button></>}
-                {a.ev&&<button onClick={()=>setCustFor(a.ev.user_id)} className="sx-btn" style={{background:"#fff",border:`1.5px solid ${C.border}`,color:C.text,borderRadius:10,padding:"7px 12px",fontSize:12,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>👤 כרטיס לקוח</button>}
-                {a.ev&&<button onClick={()=>openEvent(a.ev)} className="sx-btn" style={{background:"#fff",border:`1.5px solid ${C.border}`,color:C.text,borderRadius:10,padding:"7px 12px",fontSize:12,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>📅 פתח אירוע</button>}
+                {a.ev&&<button onClick={()=>setCustFor(a.ev.user_id)} className="sx-btn" style={{background:"#fff",border:`1.5px solid ${C.border}`,color:C.text,borderRadius:10,padding:"7px 12px",fontSize:12,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}><InIc id="user"/>כרטיס לקוח</button>}
+                {a.ev&&<button onClick={()=>openEvent(a.ev)} className="sx-btn" style={{background:"#fff",border:`1.5px solid ${C.border}`,color:C.text,borderRadius:10,padding:"7px 12px",fontSize:12,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}><InIc id="cal"/>פתח אירוע</button>}
               </div>
             );})}
             {seenItems.length>0&&<button onClick={()=>setShowSeen(v=>!v)} style={{alignSelf:"center",background:"none",border:"none",color:C.muted,fontSize:13,fontWeight:700,cursor:"pointer",fontFamily:"inherit",textDecoration:"underline",padding:8}}>
@@ -11994,13 +12009,13 @@ export function AdminDashboard({ user, onLogout }) {
             {waPendingReqs.length===0&&<div style={{...card,padding:40,textAlign:"center",color:C.muted}}><div style={{fontSize:40}}>✅</div><div style={{fontWeight:800,marginTop:6}}>אין בקשות WhatsApp ממתינות</div></div>}
             {waPendingReqs.map(r=>{const ev=eventOf(r.event_id);return(
               <div key={r.id} className="adm-row" style={{...card,padding:"14px 16px",display:"flex",alignItems:"center",gap:14,flexWrap:"wrap",borderRight:`4px solid ${WA_GREEN}`}}>
-                <div style={{width:48,height:48,borderRadius:14,background:"#E9FBF4",display:"flex",alignItems:"center",justifyContent:"center",fontSize:22}}>💬</div>
+                <div style={{width:48,height:48,borderRadius:14,background:"#E9FBF4",display:"flex",alignItems:"center",justifyContent:"center",fontSize:22}}><AppIc id="whatsapp" size={16}/></div>
                 <div style={{flex:1,minWidth:200}}>
                   <div style={{fontWeight:900,fontSize:16}}>{r.records.toLocaleString()} רשומות WhatsApp · ₪{r.price??"—"}</div>
                   <div style={{fontSize:13,color:C.muted}}>{ev?.name||"אירוע"} · {emailOf(r.user_id)} · {fmtDate(r.created_at)}</div>
                 </div>
                 <span style={chip("#E9FBF4","#276749")}>יתרה כרגע: {waBalances[r.event_id]??0}</span>
-                <button onClick={()=>ev&&openAdd(ev,{id:r.id,amount:r.records,price:r.price,channel:"wa"})} className="sx-btn" style={{background:WA_GREEN,color:"#fff",border:"none",borderRadius:12,padding:"9px 16px",fontSize:14,fontWeight:900,cursor:"pointer",fontFamily:"inherit"}}>✅ אשר תשלום והטען</button>
+                <button onClick={()=>ev&&openAdd(ev,{id:r.id,amount:r.records,price:r.price,channel:"wa"})} className="sx-btn" style={{background:WA_GREEN,color:"#fff",border:"none",borderRadius:12,padding:"9px 16px",fontSize:14,fontWeight:900,cursor:"pointer",fontFamily:"inherit"}}><InIc id="ok"/>אשר תשלום והטען</button>
                 <button onClick={()=>rejectWa(r)} className="sx-btn" style={{background:"#fff",color:C.danger,border:`1.5px solid #F4C7CD`,borderRadius:12,padding:"9px 14px",fontSize:13,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>דחה</button>
               </div>
             );})}
@@ -12029,7 +12044,7 @@ export function AdminDashboard({ user, onLogout }) {
                   <div style={{fontSize:13,color:C.muted}}>{ev?.name||"אירוע"} · {emailOf(r.user_id)} · {fmtDate(r.created_at)}</div>
                 </div>
                 <span style={chip(C.blueXL,C.muted)}>יתרה כרגע: {balances[r.event_id]?.balance??0}</span>
-                <button onClick={()=>ev&&openAdd(ev,r)} className="sx-btn sx-btn-primary" style={{background:GRAD,color:"#fff",border:"none",borderRadius:12,padding:"9px 16px",fontSize:14,fontWeight:900,cursor:"pointer",fontFamily:"inherit"}}>✅ אשר תשלום והטען</button>
+                <button onClick={()=>ev&&openAdd(ev,r)} className="sx-btn sx-btn-primary" style={{background:GRAD,color:"#fff",border:"none",borderRadius:12,padding:"9px 16px",fontSize:14,fontWeight:900,cursor:"pointer",fontFamily:"inherit"}}><InIc id="ok"/>אשר תשלום והטען</button>
                 <button onClick={()=>reject(r)} className="sx-btn" style={{background:"#fff",color:C.danger,border:`1.5px solid #F4C7CD`,borderRadius:12,padding:"9px 14px",fontSize:13,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>דחה</button>
               </div>
             );})}
@@ -12057,13 +12072,13 @@ export function AdminDashboard({ user, onLogout }) {
                   </div>
                   <span style={chip(ev.invite_active?"#E9FBF4":"#FDECEE",ev.invite_active?C.success:C.danger)}>{ev.invite_active?"הזמנה פעילה":"כבויה"}</span>
                 </div>
-                <button onClick={()=>openEventAsAdmin(ev)} className="sx-btn" style={{alignSelf:"stretch",display:"inline-flex",alignItems:"center",justifyContent:"center",gap:6,background:"#F4EEFF",color:"#5B2FA8",border:"1.5px solid #E2D4F5",borderRadius:12,padding:"9px 12px",fontSize:13,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>🔍 כניסה לאירוע</button>
+                <button onClick={()=>openEventAsAdmin(ev)} className="sx-btn" style={{alignSelf:"stretch",display:"inline-flex",alignItems:"center",justifyContent:"center",gap:6,background:"#F4EEFF",color:"#5B2FA8",border:"1.5px solid #E2D4F5",borderRadius:12,padding:"9px 12px",fontSize:13,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}><InIc id="search"/>כניסה לאירוע</button>
                 <div style={{display:"flex",gap:6,flexWrap:"wrap",fontSize:12}}>
-                  <span style={chip(C.blueXL,C.text)}>📅 {ev.date?fmtDate(ev.date):"ללא תאריך"}</span>
-                  <span style={chip(C.blueXL,C.text)}>🎊 {guestCount[ev.id]||0} אורחים</span>
+                  <span style={chip(C.blueXL,C.text)}><InIc id="cal"/>{ev.date?fmtDate(ev.date):"ללא תאריך"}</span>
+                  <span style={chip(C.blueXL,C.text)}>{guestCount[ev.id]||0} אורחים</span>
                 </div>
                 <div style={{display:"flex",alignItems:"center",gap:10,background:C.blueXL,borderRadius:14,padding:"10px 12px"}}>
-                  <div style={{fontSize:22}}>📱</div>
+                  <div style={{fontSize:22}}><AppIc id="sms" size={16}/></div>
                   <div style={{flex:1}}>
                     <div style={{fontSize:20,fontWeight:900,lineHeight:1}}>{(b?.balance??0).toLocaleString()}</div>
                     <div style={{fontSize:12,color:C.muted,fontWeight:700}}>יתרת SMS · נשלחו {b?.total_sent??0}</div>
@@ -12074,14 +12089,14 @@ export function AdminDashboard({ user, onLogout }) {
                   </div>
                 </div>
                 <div style={{display:"flex",alignItems:"center",gap:10,background:"#F0FFF4",borderRadius:14,padding:"10px 12px"}}>
-                  <div style={{fontSize:22}}>💬</div>
+                  <div style={{fontSize:22}}><AppIc id="whatsapp" size={16}/></div>
                   <div style={{flex:1}}>
                     <div style={{fontSize:20,fontWeight:900,lineHeight:1}}>{(waBalances[ev.id]??0).toLocaleString()}</div>
                     <div style={{fontSize:12,color:C.muted,fontWeight:700}}>רשומות WhatsApp (4 הודעות לרשומה){waUsedAdm[ev.id]?` · נוצלו ${waUsedAdm[ev.id]}`:""}</div>
                   </div>
                   <button onClick={()=>openAdd(ev,null,"wa")} className="sx-btn" style={{background:WA_GREEN,color:"#fff",border:"none",borderRadius:12,padding:"9px 14px",fontSize:13,fontWeight:900,cursor:"pointer",fontFamily:"inherit"}}>+ הוסף WhatsApp</button>
                 </div>
-                <button onClick={()=>deleteEvent(ev)} disabled={saving==="del-"+ev.id} style={{alignSelf:"flex-start",background:"none",border:"none",color:C.danger,fontSize:12,fontWeight:800,cursor:"pointer",fontFamily:"inherit",padding:"2px 0"}}>{saving==="del-"+ev.id?"מוחק…":"🗑 מחיקת האירוע"}</button>
+                <button onClick={()=>deleteEvent(ev)} disabled={saving==="del-"+ev.id} style={{alignSelf:"flex-start",background:"none",border:"none",color:C.danger,fontSize:12,fontWeight:800,cursor:"pointer",fontFamily:"inherit",padding:"2px 0"}}>{saving==="del-"+ev.id?"מוחק…":"מחיקת האירוע"}</button>
               </div>
             );})}
             {fEvents.length===0&&<div style={{...card,padding:30,textAlign:"center",color:C.muted}}>לא נמצאו אירועים</div>}
@@ -12097,18 +12112,18 @@ export function AdminDashboard({ user, onLogout }) {
                     <div style={{fontWeight:900,fontSize:15,direction:"ltr",textAlign:"right"}}>{u.email||u.user_id}</div>
                     <div style={{fontSize:12,color:C.muted}}>הצטרף {fmtDate(u.created_at)} · כניסה אחרונה {fmtDate(u.last_sign_in_at)}{refs[u.user_id]&&<> · 🎯 הגיע דרך <b>{refs[u.user_id]}</b></>}</div>
                     {[...new Set(u.events.map(e=>e.host_phone).filter(p=>normPhone(p)))].map(p=>(
-                      <a key={p} href={`https://wa.me/972${normPhone(p).slice(1)}`} target="_blank" rel="noopener noreferrer" style={{display:"inline-block",fontSize:12,fontWeight:800,color:"#15803D",textDecoration:"none",marginTop:3,marginLeft:10,direction:"ltr"}}>💬 {p}</a>
+                      <a key={p} href={`https://wa.me/972${normPhone(p).slice(1)}`} target="_blank" rel="noopener noreferrer" style={{display:"inline-block",fontSize:12,fontWeight:800,color:"#15803D",textDecoration:"none",marginTop:3,marginLeft:10,direction:"ltr"}}><InIc id="whatsapp"/>{p}</a>
                     ))}
                   </div>
                   <span style={chip(C.blueXL,C.text)}>{u.events.length} אירועים</span>
                   <span style={chip(C.blueXL,C.text)}>{u.guests} אורחים</span>
-                  <button onClick={()=>setCustFor(u.user_id)} className="sx-btn" style={{background:GRAD,color:"#fff",border:"none",borderRadius:10,padding:"5px 10px",fontSize:12,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>👤 כרטיס לקוח</button>
-                  <button onClick={()=>setPwFor(u)} className="sx-btn" style={{background:"#fff",border:`1.5px solid ${C.border}`,color:C.text,borderRadius:10,padding:"5px 10px",fontSize:12,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>🔑 סיסמה חדשה</button>
+                  <button onClick={()=>setCustFor(u.user_id)} className="sx-btn" style={{background:GRAD,color:"#fff",border:"none",borderRadius:10,padding:"5px 10px",fontSize:12,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}><InIc id="user"/>כרטיס לקוח</button>
+                  <button onClick={()=>setPwFor(u)} className="sx-btn" style={{background:"#fff",border:`1.5px solid ${C.border}`,color:C.text,borderRadius:10,padding:"5px 10px",fontSize:12,fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>סיסמה חדשה</button>
                 </div>
                 {u.events.length>0&&<div style={{display:"flex",alignItems:"center",gap:6,flexWrap:"wrap",background:"#FBF8FF",borderRadius:14,padding:"8px 10px",marginBottom:12}}>
                   <span style={{fontSize:12,fontWeight:800,color:C.muted}}>כניסה לאירועים שלו:</span>
                   {u.events.map(e=>(
-                    <button key={e.id} onClick={()=>openEventAsAdmin(e)} className="sx-btn" title="נפתח בלשונית חדשה" style={{background:"#fff",color:"#5B2FA8",border:"1.5px solid #E2D4F5",borderRadius:100,padding:"5px 12px",fontSize:12,fontWeight:800,cursor:"pointer",fontFamily:"inherit",maxWidth:240,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>🔍 {e.name||"אירוע"}</button>
+                    <button key={e.id} onClick={()=>openEventAsAdmin(e)} className="sx-btn" title="נפתח בלשונית חדשה" style={{background:"#fff",color:"#5B2FA8",border:"1.5px solid #E2D4F5",borderRadius:100,padding:"5px 12px",fontSize:12,fontWeight:800,cursor:"pointer",fontFamily:"inherit",maxWidth:240,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}><InIc id="search"/>{e.name||"אירוע"}</button>
                   ))}
                   <button onClick={()=>{setSearch(u.email||"");setTab("events");}} style={{background:"none",border:"none",color:"#5B2FA8",fontSize:12,fontWeight:800,cursor:"pointer",fontFamily:"inherit",textDecoration:"underline"}}>יתרות ופרטי האירועים</button>
                 </div>}
@@ -12186,7 +12201,7 @@ export function AdminDashboard({ user, onLogout }) {
               style={{width:"100%",boxSizing:"border-box",background:C.blueXL,border:`1.5px solid ${C.border}`,borderRadius:12,padding:"10px 12px",fontSize:18,fontWeight:900,color:C.text,outline:"none",fontFamily:"inherit",marginBottom:10,textAlign:"center"}}/>
             {addFor.channel!=="wa"&&providerShort(+addAmount||0)>0&&(
               <div style={{background:"#FDECEE",border:"1px solid #F4C7CD",color:C.danger,borderRadius:12,padding:"8px 12px",fontSize:12,fontWeight:800,marginBottom:10}}>
-                ⚠️ אחרי ההוספה יחסרו ב-019 {providerShort(+addAmount).toLocaleString()} הודעות. כדאי לטעון את חשבון ה-019 קודם.
+                <InIc id="warn"/>אחרי ההוספה יחסרו ב-019 {providerShort(+addAmount).toLocaleString()} הודעות. כדאי לטעון את חשבון ה-019 קודם.
               </div>
             )}
             <input value={addNote} onChange={e=>setAddNote(e.target.value)} placeholder="הערה (למשל: שולם ב-Bit)"
