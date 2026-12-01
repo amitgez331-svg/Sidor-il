@@ -9355,7 +9355,8 @@ export const ML_CSS=`
 
 // רשימת הספקים המאושרים (בתוך המערכת): סינון לפי תחום ואזור, מובילים קודם ואז החדשים
 export function SupplierDirectory({ ui, user, event }) {
-  const [list,setList]=useState(null),[cat,setCat]=useState(""),[region,setRegion]=useState(""),[q,setQ]=useState(""),[open,setOpen]=useState(null);
+  // קטגוריה שנבחרה בדף הבית (צלמים, אולמות...) נפתחת כאן מסוננת, פעם אחת
+  const [list,setList]=useState(null),[cat,setCat]=useState(()=>{try{const c=sessionStorage.getItem("sidor_vendor_cat")||"";sessionStorage.removeItem("sidor_vendor_cat");return c;}catch{return "";}}),[region,setRegion]=useState(""),[q,setQ]=useState(""),[open,setOpen]=useState(null);
   useEffect(()=>{sb.from("vendor_profiles").select("*").eq("status","approved").then(({data})=>setList(data||[]));},[]);
   if(!list)return <div style={{textAlign:"center",padding:40}}><Spinner size={30}/></div>;
   const shown=list.filter(v=>(!cat||v.category===cat)&&(!region||v.region===region||v.region==="all")&&(!q.trim()||(v.business_name+" "+(v.description||"")+" "+(v.city||"")).includes(q.trim())))

@@ -2236,12 +2236,12 @@ function EventJourney({onStart}){
 
 // ─── ספקים ומחירים: טקסט ודוגמת מחיר בצד אחד, ורשת ישרה של סוגי ספקים עם תמונה בצד השני ───
 const VC_TILES=[
-  {id:"1519225421980-715cb0215aed",l:"אולמות וגנים",d:"מחיר מנה לפי יום בשבוע"},
-  {id:"1414235077428-338989a2e8c0",l:"קייטרינג",d:"מחיר מנה וסוג הגשה"},
-  {id:"1546805022-9c4e4ab7e3a3",l:"צלמים",d:"מחיר חבילה ושעות צילום"},
-  {id:"1571266028243-d220c6a7edbf",l:"תקליטנים",d:"מחיר לערב והמלצות"},
-  {id:"1521543832500-49e69fb2bea2",l:"עיצוב ופרחים",d:"עיצוב אולם וחופה"},
-  {id:"1535254973040-607b474cb50d",l:"עוגות וקינוחים",d:"מחיר לעוגה ולסועד"},
+  {id:"1519225421980-715cb0215aed",c:"venue",l:"אולמות וגנים",d:"מחיר מנה לפי יום בשבוע"},
+  {id:"1414235077428-338989a2e8c0",c:"catering",l:"קייטרינג",d:"מחיר מנה וסוג הגשה"},
+  {id:"1546805022-9c4e4ab7e3a3",c:"photo",l:"צלמים",d:"מחיר חבילה ושעות צילום"},
+  {id:"1571266028243-d220c6a7edbf",c:"dj",l:"תקליטנים",d:"מחיר לערב והמלצות"},
+  {id:"1521543832500-49e69fb2bea2",c:"design",l:"עיצוב ופרחים",d:"עיצוב אולם וחופה"},
+  {id:"1535254973040-607b474cb50d",c:"cake",l:"עוגות וקינוחים",d:"מחיר לעוגה ולסועד"},
 ];
 function VendorCompare({onOpen,cta}){
   return(
@@ -2256,11 +2256,11 @@ function VendorCompare({onOpen,cta}){
           <div className="lp-vr-days"><span>א׳–ד׳ <b>₪265</b></span><span>חמישי <b>₪285</b></span><span>שישי <b>₪345</b></span></div>
           <div className="lp-vr-tip">ההצעה שלכם גבוהה ב-14% מהמקובל? בדקו אם יום אחר זול יותר.</div>
         </div>
-        <button onClick={onOpen} className="lp-btn lp-primary" style={{padding:"15px 32px",fontSize:16}}>{cta}</button>
+        <button onClick={()=>onOpen()} className="lp-btn lp-primary" style={{padding:"15px 32px",fontSize:16}}>{cta}</button>
       </div>
       <div className="lp-vc-grid" data-reveal>
         {VC_TILES.map(t=>(
-          <button key={t.id} type="button" className="lp-vc-t" onClick={onOpen} aria-label={`${t.l}: ${t.d}`}>
+          <button key={t.id} type="button" className="lp-vc-t" onClick={()=>onOpen(t.c)} aria-label={`${t.l}: ${t.d}`}>
             <span className="lp-vc-ph"><img src={VR_U(t.id)} alt="" loading="lazy" decoding="async" width="240" height="240"/></span>
             <span className="lp-vc-l"><b>{t.l}</b><small>{t.d}</small></span>
           </button>
@@ -2943,7 +2943,7 @@ function LandingPage({ onOpenAuth, onLogout, loggedIn=false }) {
       {/* ─── ספקים ומחירים מהקהילה (פיצ'ר למשתמשים רשומים) ─── */}
       <section id="vendors" className="lp-sheet">
         <div className="lp-wrap">
-          <VendorCompare onOpen={()=>onOpenAuth("vendors")} cta={loggedIn?"לספקים ולמחירים":"נרשמים בחינם ומשווים"}/>
+          <VendorCompare onOpen={c=>{try{c?sessionStorage.setItem("sidor_vendor_cat",c):sessionStorage.removeItem("sidor_vendor_cat");}catch{}onOpenAuth("vendors");}} cta={loggedIn?"לספקים ולמחירים":"נרשמים בחינם ומשווים"}/>
           <div style={{marginTop:56}}><FeaturedSuppliers onJoin={openJoin}/></div>
         </div>
       </section>
@@ -4256,7 +4256,8 @@ export default function App() {
       if(mode==="join"||mode==="producer"||mode==="vendor"){openJoin();return;}
       // "לספקים ולמחירים": מחובר עם אירוע פתוח — ישר למסך הספקים של האירוע; לא מחובר — הרשמה
       if(mode==="vendors"){
-        if(user&&event)setPendingScreen("vendors");
+        // גם אחרי הרשמה / בחירת אירוע: נפתח מסך הספקים (עם הקטגוריה שנבחרה בדף הבית)
+        setPendingScreen("vendors");
         if(!user)setAuthMode("register");
         return;
       }
