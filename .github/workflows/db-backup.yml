@@ -1,0 +1,73 @@
+# גיבוי יומי של מסד הנתונים (Supabase) — חינמי, מוצפן
+# כל לילה: העתק של כל הנתונים (אירועים, אורחים, שולחנות, חשבונות) נשמר כקובץ מוצפן ב-AES-256,
+# כ-Artifact של GitHub למשך 30 יום. בלי מפתח ההצפנה (BACKUP_PASSPHRASE) אי אפשר לפתוח אותו.
+# שום נתון לא נשמר במאגר הקוד עצמו, ושום נתון לא מודפס ללוג.
+#
+# צריך להגדיר פעם אחת ב-Settings → Secrets and variables → Actions:
+#   SUPABASE_DB_URL    — כתובת החיבור (Session pooler) מ-Supabase, עם הסיסמה של מסד הנתונים
+#   BACKUP_PASSPHRASE  — סיסמה ארוכה להצפנת הגיבוי (שומרים אותה במקום בטוח!)
+# הוראות שחזור: docs/BACKUP.md
+
+name: גיבוי מסד נתונים
+
+on:
+  schedule:
+    - cron: "15 0 * * *"   # כל לילה ב-00:15 UTC (02:15/03:15 שעון ישראל)
+  workflow_dispatch: {}     # הפעלה ידנית מלשונית Actions
+
+permissions:
+  contents: read
+
+concurrency:
+  group: db-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: בדיקה שהסודות הוגדרו
+        env:
+          DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          PASS: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          if [ -z "$DB_URL" ] || [ -z "$PASS" ]; then
+            echo "::error::חסר SUPABASE_DB_URL או BACKUP_PASSPHRASE ב-Secrets של המאגר"
+            exit 1
+          fi
+          if [ ${#PASS} -lt 16 ]; then
+            echo "::error::BACKUP_PASSPHRASE קצר מדי (לפחות 16 תווים)"
+            exit 1
+          fi
+
+      - name: יצירת גיבוי מוצפן
+        env:
+          DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          PASS: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          umask 077
+          STAMP=$(date -u +%Y-%m-%d)
+          # pg_dump בגרסה של השרת (Postgres 17): הסכמות של האפליקציה והחשבונות
+          docker run --rm -e PGURL="$DB_URL" postgres:17 \
+            sh -c 'pg_dump "$PGURL" --schema=public --schema=auth --no-owner --no-privileges --format=custom' > db.dump
+          SIZE=$(stat -c %s db.dump)
+          if [ "$SIZE" -lt 10000 ]; then
+            echo "::error::הגיבוי קטן מדי ($SIZE בתים), כנראה שהחיבור נכשל"
+            exit 1
+          fi
+          printf '%s' "$PASS" > pass.txt
+          gpg --batch --yes --pinentry-mode loopback --passphrase-file pass.txt \
+              --symmetric --cipher-algo AES256 -o "sidor-db-$STAMP.dump.gpg" db.dump
+          shred -u db.dump pass.txt
+          echo "STAMP=$STAMP" >> "$GITHUB_ENV"
+          echo "גיבוי מוצפן נוצר: $(stat -c %s "sidor-db-$STAMP.dump.gpg") בתים"
+
+      - name: שמירת הגיבוי (30 יום)
+        uses: actions/upload-artifact@v4
+        with:
+          name: sidor-db-${{ env.STAMP }}
+          path: sidor-db-${{ env.STAMP }}.dump.gpg
+          retention-days: 30
+          if-no-files-found: error
