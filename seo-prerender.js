@@ -3,7 +3,7 @@
 // גוגל אמנם מריץ JS, אבל לאט ולא תמיד, ופייסבוק/וואטסאפ/לינקדאין לא מריצים בכלל. כאן, בסוף הבנייה,
 // נוצר לכל מדריך ולכל דף נחיתה קובץ HTML משלו: כותרת, תיאור, כתובת קנונית, תגיות שיתוף, נתונים מובנים,
 // והתוכן עצמו (כותרות ופסקאות) כבר בתוך הדף. כשהאתר נטען, React מחליף את התוכן הזה בדף המעוצב הרגיל.
-// בנוסף נוצרים sitemap.xml (מתוך אותם נתונים, כך שמדריך חדש נכנס אליו לבד) ו-404.html.
+// בנוסף נוצר sitemap.xml מתוך אותם נתונים, כך שמדריך חדש נכנס אליו לבד.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { GUIDES, EVENT_LANDINGS } from './src/seo-content.js'
@@ -143,9 +143,7 @@ export function seoPrerender() {
         writeFileSync(file, render(base, pg))
       }
       writeFileSync(join(outDir, 'sitemap.xml'), sitemap(list))
-      // כתובת שלא קיימת (למשל מדריך שנמחק): האתר מציג "לא נמצא", והשרת מחזיר 404 כדי שגוגל לא יאנדקס אותה
-      writeFileSync(join(outDir, '404.html'), base.replace(/(<meta name="viewport"[^>]*>)/, '$1\n    <meta name="robots" content="noindex">'))
-      console.log(`seo-prerender: ${list.length} דפים ציבוריים נוצרו כ-HTML מוכן, ועוד sitemap.xml ו-404.html`)
+      console.log(`seo-prerender: ${list.length} דפים ציבוריים נוצרו כ-HTML מוכן, ועוד sitemap.xml`)
     },
   }
 }
