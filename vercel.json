@@ -1,6 +1,9 @@
 {
   "rewrites": [
     { "source": "/invite/:code", "destination": "/" },
+    { "source": "/guides", "destination": "/guides/index.html" },
+    { "source": "/guides/:slug", "destination": "/guides/:slug/index.html" },
+    { "source": "/events/:slug", "destination": "/events/:slug/index.html" },
     { "source": "/((?!api/).*)", "destination": "/" }
   ],
   "headers": [
