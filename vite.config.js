@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { createHash } from 'node:crypto'
+import { seoPrerender } from './seo-prerender.js'
 
 // הורדה במקביל: main.jsx בוחר בזמן ריצה איזה קובץ לטעון (האתר או דף ההזמנה לאורחים), ולכן הדפדפן
 // היה מגלה אותו רק אחרי שהקובץ הקטן הראשון ירד ורץ. כאן מוסיפים לדף הוראה להתחיל להוריד את הקובץ הנכון
@@ -64,7 +65,7 @@ function cspMeta() {
 }
 
 export default defineConfig({
-  plugins: [react(), preloadEntry(), cspMeta()],
+  plugins: [react(), preloadEntry(), cspMeta(), seoPrerender()],
   build: {
     rollupOptions: {
       output: {
